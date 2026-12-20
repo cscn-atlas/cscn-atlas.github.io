@@ -33,12 +33,19 @@ for v in read('zoom'):
 assert list(map(len,small))==[186,146,159]
 groups=[[None] for _ in roles]
 hub=read('hubs')
+labels={r['group']:r for r in read('theme-summary')}
+assert len(labels)==29
+# Keep the source identifiers separate when a displayed name varies across bylines.
+people[idx['author_cfe30f63afb15d36']][0]='T. Cai [15d36]'
 for t in read('topics'):
     r=roles.index(t['role'])
     assert len(groups[r])==int(t['group'])
     leaders=[idx[h['author_id']] for h in hub if h['role']==t['role'] and h['group']==t['group']]
     assert len(leaders)==2
-    groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['roster']),leaders,t['phrase'],int(t['users'])])
+    details=labels[t['role']+t['group']]
+    assert details['topic']==t['topic']
+    evidence=[int(details[i]) for i in ['in_hits','in_total','out_hits','out_total','h1','total1','h2','total2']]
+    groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['roster']),leaders,t['phrase'],int(t['users']),details['chinese'],evidence])
 flows=[[int(v[str(i)]) for i in range(1,10)] for v in read('roles')]
 assert sum(map(sum,flows))==13064
 layout=[[idx[v['author_id']],round(float(v['x']),5),round(float(v['y']),5)] for v in read('layout')]

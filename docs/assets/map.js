@@ -69,11 +69,14 @@ function rail(){
    str+='<div class="tablehead">'+(!r&&!space?L('Frequent coauthors','常合作的作者'):L('Nearest in latent space','潜在空间近邻'))+'</div>'+nearest.join('');
   }
  }else if(group){
-  const [title,n,missing,roster,hubs,phrase,users]=group;
+  const [title,n,missing,roster,hubs,phrase,users,local,evidence]=group;
+  const [inside,eligible,outside,other]=evidence;
   const supported=shared[r].filter(i=>info(i,r)[2]===k).length;
   str+='<div class="kicker">'+dot(r,k)+' '+('ZUV'[r])+k+' · '+role(r)+'</div><h2>'+topic(r,k)+'</h2><div class="metrics">'+measure(fmt(n),L('Members','成员'))+measure(pc(n/full[r].length),L('Of active authors','占活跃作者'))+'</div>'+
-  '<p>'+L('Titles with “'+esc(phrase)+'” occur in the work of '+fmt(users)+' group members.',fmt(users)+' 位成员的论文标题中出现 “'+esc(phrase)+'”。')+'</p>'+
-  '<div class="tablehead">'+L('Hubs by distinct peers','按不同同行人数选出的枢纽')+'</div>'+hubs.map(i=>personLink(i,r,fmt(info(i,r)[4]))).join('')+
+  '<div class="tablehead">'+L('Papers without either hub','去掉两位枢纽的论文后')+'</div>'+
+  '<p>'+L('Among authors with papers left, <b>'+pc(inside/eligible)+'</b> in this group ('+fmt(inside)+' of '+fmt(eligible)+') used terms from this field in a title, compared with <b>'+pc(outside/other)+'</b> elsewhere.', '在仍有论文的作者中，组内 <b>'+pc(inside/eligible)+'</b>（'+fmt(inside)+' / '+fmt(eligible)+'）的标题含该方向的词，组外为 <b>'+pc(outside/other)+'</b>。')+'</p>'+
+  '<div class="tablehead">'+L('Hubs · matching titles / total','枢纽作者 · 命中标题数 / 总篇数')+'</div>'+hubs.map((i,j)=>personLink(i,r,evidence[4+2*j]+' / '+evidence[5+2*j])).join('')+
+  '<p>'+L('For example, “'+esc(phrase)+'” appears in titles by '+fmt(users)+' of the '+fmt(n)+' members, including all papers.', '以具体词组 “'+esc(phrase)+'” 为例，计入所有论文后，'+fmt(n)+' 位成员中有 '+fmt(users)+' 位的标题用过该词组。')+'</p>'+
   '<div class="tablehead">'+L('What gets left out?','哪些作者会消失？')+'</div><h2 class="figure" style="color:'+cols(r,k)+'">'+pc(missing/n)+'</h2><p>'+L('of these authors have no '+(r?'citation with at most two authors per side.':'two-author team.'),'的成员没有'+(r?'两侧均不超过两人的引用记录。':'两人合作记录。'))+'</p>'+
   (roster?'<p>'+L('Only complete teams inside the roster keep ','完整团队小图中，名单内该组活跃人数为 ')+'<b>'+supported+' / '+roster+'</b>'+L(' active in this role.','。')+'</p>':'');
   if(r&&flowMap){
@@ -304,7 +307,7 @@ function flowCanvas(){
  const denom=[0,flows.map(row=>row.reduce((a,b)=>a+b,0)),flows.map((_,i)=>flows.reduce((s,row)=>s+row[i],0))];
  function build(){
   const W=wrap.clientWidth,H=wrap.clientHeight;if(!W||!H)return;
-  const compact=W<745,sm=W<520,fs=sm?10:compact?11.5:13, margin=sm?50:compact?62:Math.min(210,W*.237);
+  const compact=W<790,sm=W<520,fs=sm?10:compact?11.5:Math.min(13,W*.0146), margin=sm?50:compact?62:Math.min(242,W*.28);
   const x=margin,y=W-margin,bend=(y-x)*.455,pad=sm?90:113,step=(H-pad-(sm?38:70))/9;
   const cy=k=>pad+(k+.5)*step,unit=.79*step/Math.max(...denom[1],...denom[2]);
   const top=(j,i)=>cy(i)-denom[j][i]*unit/2;

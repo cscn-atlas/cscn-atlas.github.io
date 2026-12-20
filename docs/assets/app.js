@@ -13,10 +13,7 @@ const roleN=r=>L(['Coauthors','Citing authors','Authors cited'][r],['合作者',
 const palette=[['#8294ad','#8c9fff','#46e1d4','#ff9283','#cd8cff','#89db99','#ffc566','#52baf7','#fa94c6','#e7d573','#5fd2ff','#c2aeff'],
 ['#8294ad','#72b8ff','#ff8eaa','#ffcb73','#49dec6','#abd77a','#b293ff','#56d1ff','#ff9360','#ed95d8']];
 const cols=(r,k)=>palette[+!!r][k]||palette[0][0];
-const chinese=[['','部分线性模型','强化学习','单细胞研究','随机试验','序贯蒙特卡洛','面板数据','点过程','自适应估计','试验设计','非参数贝叶斯','函数型数据'],
-['','谱聚类','随机试验','蒙特卡洛','单细胞研究','时空模型','时间序列','函数型数据','降维','捕获再捕获'],
-['','错误发现率','竞争风险','蒙特卡洛','单细胞研究','时空模型','时间序列','函数型数据','降维','捕获再捕获']];
-const topic=(r,k)=>!k?L('No record','无记录'):G[r][k]?L(G[r][k][0],chinese[r][k]):L('Smaller groups','其余小组');
+const topic=(r,k)=>!k?L('No record','无记录'):G[r][k]?L(G[r][k][0],G[r][k][7]):L('Smaller groups','其余小组');
 const dot=(r,k)=>'<span class="dot" style="--c:'+cols(r,k)+'"></span>';
 const paths={
  search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',

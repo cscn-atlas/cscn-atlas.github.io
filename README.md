@@ -16,6 +16,7 @@ The site uses only relative assets. For GitHub Pages, use [Deploy from a branch]
 * **Citations** shows the same authors in two roles. The ribbon width counts authors. Select the badge on a ribbon or browse all combinations from either group panel. Cited and citing coordinates have separate views.
 * **Compare** follows a fixed 233-person roster. Select a researcher to compare the small fit and the corresponding subset of the full fit. Ranks and neighbors are computed over common active authors. An optional overlay includes roster members missing from the restricted fit.
 * **Findings** explores sensitivity to team size and reports member recovery for one paired holdout. Both fits used SCALE. These comparisons do not establish superiority over other sampling designs.
+* **Community details** compare the shares of authors with matching titles inside and outside a group after excluding all papers by its two hubs. For each hub, the counts use their own titles in the displayed role. For labels that combine areas, a match on either vocabulary counts once.
 * **About** explains the underlying data, interaction weights, community labels and limitations.
 
 ## Data and scope
@@ -26,6 +27,6 @@ The hosted files contain data needed for the interactive analysis. They omit pri
 
 ## Development
 
-The published directory is self-contained. To rebuild the HTML shells use `python3 tools/pages.py`. The optional `tools/build_data.py` takes the SCALE v2 result tables directory and the complete prepared coauthorship NPZ as positional arguments. It requires NumPy. These analysis inputs are separate from the site. The script checks all team-incidence counts and shared roster sizes before writing the display bundles.
+The published directory is self-contained. To rebuild the HTML shells use `python3 tools/pages.py`. The optional `tools/build_data.py` takes the SCALE v3 result tables directory (including `theme-summary.csv`) and the complete prepared coauthorship NPZ as positional arguments. It requires NumPy. These analysis inputs are separate from the site. The script checks all team-incidence counts and shared roster sizes before writing the display bundles.
 
 With Playwright and Chrome installed, run `node tools/check.cjs` to serve a temporary project subpath on loopback and test navigation, linked views, bilingual deep links and small screens. No account or remote API is required.
