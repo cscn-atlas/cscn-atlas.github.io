@@ -1,5 +1,7 @@
 # CSCN Atlas
 
+[Explore in English](https://cscn-atlas.github.io/) · [中文图谱](https://cscn-atlas.github.io/cn/)
+
 Explore the Cross-Statistics Citation Network in English or Chinese. The atlas links coauthorship teams, directed citation roles and two-dimensional SCALE estimates for a registry of 27,663 authors. It runs entirely in the browser with no service credentials, tracking scripts or external runtime assets.
 
 ## Open the site
