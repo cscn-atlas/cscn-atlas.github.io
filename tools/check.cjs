@@ -24,11 +24,11 @@ const server=http.createServer((req,res)=>{
  const nav=async name=>{await click('nav a[href="#'+name+'"]');await wait('body.'+name)};
  await p.goto(start);await wait('#teamN');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
- assert.equal(await text('#rail .stat strong'),'22,781');
+ assert.equal(await text('#rail .stat strong'),'23,043');
  await p.locator('#teamN').press('Home');
  assert.equal(await text('#rail .stat strong'),'10,384');
  assert.equal(await text('#rail .stat+.stat strong'),'10,094');
- assert.equal(await text('.groupRow[data-k="3"] small'),'1,501');
+ assert.equal(await text('.groupRow[data-k="3"] small'),'574');
  await click('#replay');await p.waitForFunction(()=>document.getElementById('teamN').value==='3');await click('#replay');
  await p.locator('#teamN').press('Home');
  await click('#in');await p.waitForFunction(()=>document.querySelector('#reset').textContent==='132%');
@@ -38,15 +38,15 @@ const server=http.createServer((req,res)=>{
  await click('#fit');await p.locator('#teamN').press('End');
  await click('.groupRow[data-k="1"]');await wait('.evidence');
  await click('.evidence > summary');await click('.evidence details > summary');
- assert.equal(await p.locator('.evidence details').first().locator('li').count(),36);
+ assert.equal(await p.locator('.evidence details').first().locator('li').count(),38);
  await click('#return');await wait('#tour');
  await click('#tour');await click('#next');await click('#prev');await click('#jump');await wait('#paired0');
  assert.equal(await text('#main h2'),'Peter Hall');
  assert.equal(await text('#sum0'),'41');assert.equal(await text('#sum1'),'95');
  await click('#lang');await wait('#paired1');
  await click('.controlRow .chips a:nth-child(2)');await p.waitForFunction(()=>document.querySelector('#main h2')?.textContent==='Aviv Regev');
- assert.equal(await text('#sum0'),'6');assert.equal(await text('#sum1'),'108');
- await p.locator('[data-limit=n]').press('End');assert.equal(await text('#sum0'),'108');
+ assert.equal(await text('#sum0'),'6');assert.equal(await text('#sum1'),'131');
+ await p.locator('[data-limit=n]').press('End');assert.equal(await text('#sum0'),'131');
  await click('.controlRow .chips a:nth-child(4)');await wait('[data-limit=a]');
  assert.equal(await text('#sum0'),'684');assert.equal(await text('#sum1'),'2,483');
  await p.locator('[data-limit=a]').press('End');assert.equal(await text('#sum0'),'1,231');
@@ -87,13 +87,47 @@ const server=http.createServer((req,res)=>{
  assert.equal(await p.locator('.localDot').count(),800);
  assert.equal(await p.locator('.localPlot').count(),2);
  assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['3','25','25']);
+ // Reconstruct each of the 4,310 ordered neighbor pairs from the team files.
+ const contactAudit=await p.evaluate(()=>{
+   return ['Z','U','V'].map((label,r)=>{
+     const {people,missing}=window.CSCN.local[label];
+     const roster=new Set([...people.map(t=>t.i),...missing]);
+     const index=new Map(people.map(t=>[t.i,contactStages(t.i,r,roster)]));
+     let count=0,focal=0,indirect=0;
+     for(const t of people){
+       let changed=false;
+       t.large[1].forEach((v,j)=>{
+         const shared=sharedContacts(index.get(t.i),index.get(v),roster,t.trace[j]);
+         if(shared.length&&!shared.some(a=>a.start===0)){
+           changed=true;count++;
+           if(shared.some(a=>a.outside))indirect++;
+         }
+       });
+       if(changed)focal++;
+     }
+     return [label,people.length*5,count,focal,indirect];
+   });
+ });
+ assert.deepEqual(contactAudit,[['Z',2000,421,244,240],['U',1150,512,188,467],['V',1160,293,151,226]]);
+ await click('#hiddenCase');
+ await p.waitForFunction(()=>document.querySelector('#bridgeSteps button')?.getAttribute('aria-pressed')==='true');
+ await click('#bridgePlay');
+ assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['0','7','7']);
+ await click('#bridgeSteps [data-stage="1"]');
+ assert.equal(await p.locator('.bridgePoint').count(),7);
+ await p.fill('#bridgeFind','Gaorong Li');await click('#bridgeNames button');
+ await click('#witness summary');
+ assert.match(await text('#witness>div'),/Heng Peng/);
+ await click('#searchLocal');await p.fill('#query','Raymond J. Carroll');await p.press('#query','Enter');
+ await p.waitForFunction(()=>document.querySelector('.localResult')?.textContent.includes('Raymond J. Carroll'));
  assert.equal(await p.locator('#localControl').count(),0);
  assert.match(await text('.localLead'),/1,061,406,500/);
  await click('#localContext');await click('#lang');await wait('#localContext');assert(!(await p.locator('#localContext').isChecked()));
  await click('#lang');await wait('#localPerson');
- await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===410);
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['9','118','696']);
- await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===444);
+ await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===460);
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['14','118','696']);
+ await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===464);
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['7','45','259']);
  await click('.localPeer');await wait('#localPerson');
  assert(await p.evaluate(()=>location.hash.includes('author=')));
  await nav('findings');await wait('#order');

@@ -58,7 +58,7 @@ expected={n+'.csv' for n in ['authors']+direct+local+tables}
 assert {p.name for p in release.glob('*.csv')}==expected
 assert sum(int(v['both55']) for v in read('coverage'))==12512
 assert sum(int(v['both22']) for v in read('coverage'))==5988
-assert len(read('topics'))==29 and len(read('hubs'))==58
+assert len(read('topics'))==28 and len(read('hubs'))==56
 assert all(int(v['retained'])==5 for v in read('theme-sensitivity'))
 (release/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n'
     for p in sorted(release.glob('*.csv'))),encoding='ascii')

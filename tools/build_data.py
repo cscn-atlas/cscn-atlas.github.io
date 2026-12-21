@@ -28,7 +28,7 @@ def position(t,r):
     return [round(float(t[r+'_x']),6),round(float(t[r+'_y']),6),int(t[r+'_group'][1:]),
             int(t[r+'_support']),int(t[r+'_distinct_peers'])]
 people=[[t['display'],t['author_id'][7:],int(t['appendix']=='True'),*[position(t,r) for r in 'ZUV']] for t in authors]
-assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[22781,16577,16163]
+assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[23043,16577,16163]
 assert sum(p[2] for p in people)==52
 groups=[[None] for r in 'ZUV']
 hub=read('hubs')
@@ -52,17 +52,17 @@ for t in read('topics'):
         support.append([[v['title'],v['matches'],v['doi']] for v in docs])
     groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['peers_cap2']),leaders,
                       detail['key'],int(t['peers']),detail['chinese'],evidence,support])
-assert len(groups[0])==12 and len(groups[1])==len(groups[2])
+assert len(groups[0])==11 and len(groups[1])==len(groups[2])
 q=len(groups[1])-1
 flows=[[int(v[str(i)]) for i in range(1,q+1)] for v in read('roles')]
 both=Counter((p[4][2],p[5][2]) for p in people if p[4] and p[5])
 assert flows==[[both[i,j] for j in range(1,q+1)] for i in range(1,q+1)]
 layout=[[idx[v['author_id']],round(float(v['x']),5),round(float(v['y']),5)] for v in read('layout')]
-assert len(layout)==len(set(t[0] for t in layout))==18556
+assert len(layout)==len(set(t[0] for t in layout))==18347
 with np.load(root/'prepared/C.npz',allow_pickle=False) as g:
     assert g['authors'].tolist()==list(idx)
-    teams=[e for k in range(2,10) for e in g[str(k)].tolist()]
-assert len(teams)==23821
+    teams=[e for k in range(2,11) for e in g[str(k)].tolist()]
+assert len(teams)==23928
 freq=Counter(i for team in teams for i in team)
 assert all(freq[i]==(p[3][3] if p[3] else 0) for i,p in enumerate(people))
 directed=[]
@@ -95,7 +95,8 @@ for t in read('balanced-summary'):
     times=sorted(float(y['seconds']) for y in fits if int(y['max_team'])==cap)
     assert len(times)==1 and cap==(2 if r else 4)
     assert len(subset)==int(t['n'])==(256 if r else 400)
-    assert set(Counter(p['sector'] for p in subset).values())=={64 if r else 50}
+    sectors=Counter(int(p['sector']) for p in subset)
+    assert [sectors[t+1] for t in range(len(sectors))]==[[50]*8,[73,32,32,119],[75,32,32,117]][r]
     in_both={idx[p['author_id']] for p in subset if int(p['small_incidence'])}
     assert len(in_both)==int(t['common'])
     selected={idx[p['author_id']] for p in subset}

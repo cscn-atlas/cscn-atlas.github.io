@@ -161,3 +161,81 @@ footer{display:flex;justify-content:space-between;color:#91a2b8;font-size:12.5px
 .evidenceStory .localCounts>div{position:relative;flex:1}
 .evidenceStory .localCounts>div+div:before{position:absolute;left:-19%;top:12px;content:"→";color:#6695a7;font-size:23px}
 @media(max-width:600px){.evidenceStory{padding:14px}.evidenceStory .localCounts>div+div:before{font-size:14px;left:-17%}.evidenceStory .localCounts span{font-size:11px}}
+
+/* Local comparisons and staged access to observed contacts. */
+#playGrowth{display:flex;align-items:center;gap:8px;flex:none}
+.localPicker #localPerson{min-width:0;flex:1 1 170px}
+#searchLocal{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:8px;color:#bed0e7;border:1px solid #344258}
+#searchLocal:hover{color:var(--sea)}
+#connections{scroll-margin-top:calc(var(--top) + 12px);padding:clamp(14px,2.1vw,30px);border:1px solid #264652;border-radius:18px;background:linear-gradient(130deg,#102434,#11192b 70%);margin:8px 0 30px}
+.connectionHeading{gap:16px;flex-wrap:wrap}
+.connectionHeading h2{font-size:clamp(23px,2.6vw,35px);line-height:1.12;margin:8px 0}
+#bridgePlay{display:flex;align-items:center;justify-content:center;gap:9px;min-width:130px}
+.endpoints,.endpoints label,.endpoints span{display:flex;gap:10px;align-items:center;min-width:0}
+.endpoints{margin:14px 0 18px;flex-wrap:wrap;justify-content:space-between}
+.endpoints em{font:600 13px system-ui;color:#8bdccf;border:1px solid #305058;background:#133039;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;flex:none}
+.connectionDir{font:500 15px system-ui;letter-spacing:2px;color:#a7bed2}
+#bridgePeer{font-size:15px;padding:6px 12px;border:1px solid #405671;background:#172941;border-radius:6px;min-width:0;max-width:340px}
+.bridgeGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);gap:16px}
+.constellation,.connectionList{border:1px solid #2d425c;border-radius:12px;background:#091727;overflow:hidden}
+.constellation{padding:14px 17px;background:radial-gradient(ellipse at 50% 60%,#16344c,#091624 70%)}
+.constellation .between{font-size:14px;color:#c6d8f0;gap:8px}
+#bridgeTotal{font-variant-numeric:tabular-nums;white-space:nowrap;color:#dbf7fc}
+#bridgeDiagram svg{width:100%;display:block;max-height:226px}
+.movingLink{stroke-dasharray:5 12;animation:flowLink 1.3s linear infinite}
+@keyframes flowLink{to{stroke-dashoffset:-34}}
+.bridgePoint{cursor:pointer;animation:inkIn .4s ease-out var(--delay) backwards}
+.bridgePoint:hover{stroke:white;stroke-width:2px}
+@keyframes inkIn{from{opacity:0}}
+.bridgeIdentity,#bridgeLegend{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;text-align:center}
+.bridgeIdentity{font-size:16px}
+.bridgeIdentity small{font-size:12px;color:#b3c1d7}
+#bridgeLegend{font-size:12px;gap:18px;margin-top:10px}
+#bridgeLegend i,#bridgeNames i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;margin-right:7px}
+.connectionList{display:flex;flex-direction:column}
+.connectionList label{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid #253952;color:#92aeca}
+#bridgeFind{min-width:0;width:100%;background:none;border:0;color:white;font-size:14px;padding:2px}
+#bridgeFind::placeholder{color:#aabdd8}
+#bridgeNames{position:relative;height:235px;flex:auto;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#466787 transparent;padding:6px}
+#bridgeNames button,#bridgeNames>span{display:flex;align-items:center;width:100%;font-size:13px;text-align:start;padding:7px 10px;border-radius:6px;color:#bfd1e9}
+#bridgeNames button:hover,#bridgeNames button[aria-pressed=true]{background:#1c394b;color:white}
+#bridgeSteps{max-width:none;margin:18px 0 10px;gap:12px}
+#bridgeSteps button{flex:1;min-width:0;text-align:left;color:var(--accent);padding:9px 15px 13px;border-radius:4px 4px 9px 9px;background:#0a1726;border-top:2px solid #345064;transition:background .3s}
+#bridgeSteps button[aria-pressed=true],#bridgeSteps button:hover{border-color:var(--accent);background:#21344c}
+#bridgeSteps button span{font-size:13px}
+#bridgeSteps button b{color:var(--accent);line-height:1.18}
+#bridgeReadout{font-size:15px;margin-bottom:12px;color:#d3e3f4}
+#witness{font-size:14px;color:#b9cde3;overflow-wrap:anywhere}
+#witness summary{color:var(--sea);cursor:pointer}
+#witness>div{line-height:1.75;padding-top:9px}
+#witness .middleName{color:#88ece4}#witness .endName{color:white}
+#connections .bridgeHelp,#witness p{font-size:13px;margin:14px 0 0}
+@media(max-width:800px){
+ .bridgeGrid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .connectionDir{display:none!important}
+ #bridgeNames{height:99px}
+ .endpoints{font-size:14px;margin:9px 0}
+ #bridgePeer{max-width:calc(100vw - 123px);font-size:14px}
+ #bridgeSteps{gap:5px;margin:10px 0}
+ #bridgeSteps button{padding:7px}
+ #bridgeSteps button span{font-size:11px;display:block}
+ .connectionHeading{gap:6px}
+ #bridgeLegend{gap:8px;font-size:10px}
+ .constellation{padding:10px}
+ .constellation .between{font-size:12px}
+ .bridgeIdentity{font-size:13px}
+ #bridgePlay{min-height:35px;padding:6px 10px}
+ #searchLocal{font-size:13px}
+ #playGrowth{flex:auto;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.bridgePoint,.movingLink{animation:none}}
+.localPicker #playGrowth,.connectionHeading #bridgePlay{width:auto}
+#bridgeNames button{justify-content:flex-start}
+#bridgeSteps button{display:block}
+#bridgeSteps button b{margin-right:10px}
+@media(max-width:800px){.connectionHeading #bridgePlay{width:100%}}
+.revealCase{display:flex;gap:15px;align-items:center;margin-top:20px;border-top:1px solid #2d435e;padding-top:17px;justify-content:space-between}
+.revealCase .tour{margin:0;max-width:340px;justify-content:flex-start;flex:none}
+.revealCase small{display:block;color:#bcd3df;font-weight:400;font-size:13px}
+.revealCase p{font-size:15px;max-width:640px;margin:7px 0}
+@media(max-width:800px){.revealCase{display:block}.revealCase .tour{width:100%;margin-top:8px;max-width:none}}

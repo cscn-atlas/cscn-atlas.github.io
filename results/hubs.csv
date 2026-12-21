@@ -1,26 +1,24 @@
 role,group,rank,author_id,name,peers,support,peers_cap2,topic
-Z,1,1,author_17b0e5609ff1aeeb,Raymond J. Carroll,168,109,14,Longitudinal data & measurement error
-Z,1,2,author_madstat_17976,Joseph G. Ibrahim,134,92,10,Longitudinal data & measurement error
-Z,2,1,author_6ca423f5d0019ea0,Michael I. Jordan,130,91,13,Machine learning
-Z,2,2,author_ca6d756f8bac62fa,Robert Tibshirani,82,61,21,Machine learning
-Z,3,1,author_aefa0c3f263ecc18,Peter Hall,95,84,41,Nonparametric methods
-Z,3,2,author_031126daee36943e,Holger Dette,77,89,32,Nonparametric methods
-Z,4,1,author_00315c06ac02978c,Aviv Regev,108,37,6,Computational biology
-Z,4,2,author_0b41d8ccd762979f,Rob Knight,75,28,1,Computational biology
-Z,5,1,author_c3a56be371974cc6,Dylan S. Small,105,88,19,Biostatistics
-Z,5,2,author_622846d4b7720dcf,Tianxi Cai,91,78,13,Biostatistics
-Z,6,1,author_madstat_10089,Arnaud Doucet,62,41,4,Bayesian computation
-Z,6,2,author_3f5e948a63c187dd,Håvard Rue,53,33,9,Bayesian computation
-Z,7,1,author_e3efb9c2872a19ad,Éric Moulines,47,34,7,Statistical theory
-Z,7,2,author_1ec2aa8b68fda1e6,Francis R. Bach,47,29,8,Statistical theory
-Z,8,1,author_697b555968419edd,Sylvia Richardson,48,22,3,Public health
-Z,8,2,author_c90d65ca4a465bde,Daniela De Angelis,39,18,0,Public health
-Z,9,1,author_fb92bf3f1fcc656a,Brian Caffo,73,40,1,Functional data
-Z,9,2,author_madstat_8084,Ciprian M. Crainiceanu,69,52,3,Functional data
-Z,10,1,author_b963f1e6ae33ede9,Marc A. Suchard,58,29,3,Infectious diseases
-Z,10,2,author_b7e94fc384fed1e9,M. Elizabeth Halloran,53,27,2,Infectious diseases
-Z,11,1,author_665dee511656cd4a,Peter Müller,79,55,6,Bayesian modeling
-Z,11,2,author_a1aa84f5b303e368,Marina Vannucci,55,33,4,Bayesian modeling
+Z,1,1,author_6ca423f5d0019ea0,Michael I. Jordan,130,91,13,Machine learning
+Z,1,2,author_895e12375c16dda4,Bernhard Schölkopf,69,40,3,Machine learning
+Z,2,1,author_madstat_17976,Joseph G. Ibrahim,137,93,10,High-dimensional data
+Z,2,2,author_8aabdcd10b3a49f8,Hongtu Zhu,124,92,10,High-dimensional data
+Z,3,1,author_00315c06ac02978c,Aviv Regev,131,43,6,Computational biology
+Z,3,2,author_0b41d8ccd762979f,Rob Knight,92,32,1,Computational biology
+Z,4,1,author_aefa0c3f263ecc18,Peter Hall,95,84,41,Nonparametric methods
+Z,4,2,author_031126daee36943e,Holger Dette,77,89,32,Nonparametric methods
+Z,5,1,author_d07d119fe9a01cd8,Yee Whye Teh,72,40,9,Bayesian computation
+Z,5,2,author_madstat_10089,Arnaud Doucet,62,41,4,Bayesian computation
+Z,6,1,author_6d184e8bcc0568df,Jing Qin [568df],87,69,14,Biostatistics
+Z,6,2,author_ba9f36dd3a31891e,Xihong Lin,78,56,11,Biostatistics
+Z,7,1,author_c3a56be371974cc6,Dylan S. Small,105,88,19,Biostatistics
+Z,7,2,author_622846d4b7720dcf,Tianxi Cai,91,78,13,Biostatistics
+Z,8,1,author_17b0e5609ff1aeeb,Raymond J. Carroll,174,111,14,Spatial statistics
+Z,8,2,author_0914e00d43ddb5d9,Marc G. Genton,86,75,27,Spatial statistics
+Z,9,1,author_e3efb9c2872a19ad,Éric Moulines,47,34,7,Statistical theory
+Z,9,2,author_madstat_41029,Alexandre B. Tsybakov,42,30,8,Statistical theory
+Z,10,1,author_fb92bf3f1fcc656a,Brian Caffo,73,40,1,Functional data
+Z,10,2,author_madstat_8084,Ciprian M. Crainiceanu,69,52,3,Functional data
 U,1,1,author_f61dfa99d12ff2f3,Trevor Hastie,2483,2438,684,High-dimensional data
 U,1,2,author_0a3a31b16e123e0a,Hui Zou,2397,2794,1033,High-dimensional data
 U,2,1,author_6ca423f5d0019ea0,Michael I. Jordan,1399,1033,93,Bayesian modeling

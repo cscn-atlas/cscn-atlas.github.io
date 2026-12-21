@@ -1,16 +1,16 @@
 'use strict';
-const spots=[null,[528,363,153,1.1,-.36],[242,303,145,1.12,.42],[854,263,138,1.05,-.4],[760,518,100,1.14,.39],[451,126,85,1.28,-.31],[295,548,84,1.12,-.22],[141,119,66,1.17,-.65],[105,506,65,1.19,.7],[957,472,67,1.05,-.55],[679,130,65,1.17,.46],[530,605,64,1.22,.15]];
+const spots=[null,[528,363,153,1.1,-.36],[242,303,145,1.12,.42],[854,263,138,1.05,-.4],[760,518,100,1.14,.39],[451,126,85,1.28,-.31],[295,548,84,1.12,-.22],[141,119,66,1.17,-.65],[105,506,65,1.19,.7],[957,472,67,1.05,-.55],[679,130,65,1.17,.46]];
 const coord=Array(P.length),adj=P.map(()=>new Map()),teamSizes=new Uint16Array(P.length);
 for(const team of teams)for(const i of team){teamSizes[i]|=1<<team.length;for(const j of team)if(i!==j)adj[i].set(j,(adj[i].get(j)||0)+1)}
 const cutoff=i=>31-Math.clz32(teamSizes[i]&-teamSizes[i]);
 const minTeam=new Map();
 for(const team of teams)for(const i of team)for(const j of team)if(j>i&&!minTeam.has(i*30000+j))minTeam.set(i*30000+j,team.length);
-const inclusion=Array.from({length:10},(_,m)=>{
- const counts=Array(12).fill(0);
+const inclusion=Array.from({length:orders.length+2},(_,m)=>{
+ const counts=Array(G[0].length).fill(0);
  for(const [i] of layout)if(cutoff(i)<=m)counts[info(i,0)[2]]++;
  return counts
 });
-const local=Array.from({length:12},()=>[]),joins=Array.from({length:144},()=>[]);
+const local=Array.from({length:G[0].length},()=>[]),joins=Array.from({length:G[0].length**2},()=>[]);
 for(const [i,x,y] of layout){
  const k=info(i,0)[2],[cx,cy,R,ex,tilt]=spots[k],angle=Math.atan2(y,x),t=Math.hypot(x,y);
  const u=angle+.2*Math.sin(3*t+k),d=R*(t**1.22)*(.98+.17*Math.sin(3*u+k)+.05*Math.cos(5*u-k));
@@ -19,7 +19,7 @@ for(const [i,x,y] of layout){
 }
 for(const [i] of layout)for(const j of adj[i].keys()){
  if(i>=j||!coord[j])continue;
- const a=info(i,0)[2],b=info(j,0)[2];if(a===b)local[a].push([i,j,minTeam.get(i*30000+j)]);else joins[Math.min(a,b)*12+Math.max(a,b)].push([...(a<b?[i,j]:[j,i]),minTeam.get(i*30000+j)])
+ const a=info(i,0)[2],b=info(j,0)[2];if(a===b)local[a].push([i,j,minTeam.get(i*30000+j)]);else joins[Math.min(a,b)*G[0].length+Math.max(a,b)].push([...(a<b?[i,j]:[j,i]),minTeam.get(i*30000+j)])
 }
 const hex=(s,a)=>s+Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
 function resetSelection(){go(view.page,{...(view.r?{r:'ZUV'[view.r]}:{}),...(view.space?{view:'space'}:{}),...(view.hide?{labels:'off'}:{})})}
@@ -55,11 +55,11 @@ function rail(){
  if(id==null&&!k&&!flow){
  let total=G[r].slice(1).reduce((n,g)=>n+g[1],0);
  str='<div class="kicker"><span class="spark"></span>v2.0.0 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
- '<div class="metrics">'+measure(fmt(!r?22781:flowMap?19865:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?167298:23821),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
- str+=localLink(r);
+ '<div class="metrics">'+measure(fmt(!r?23043:flowMap?19865:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?167298:23928),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
+ str+='<a class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+L('Play network growth','播放网络扩展')+ic('arrow',16)+'</a>';
  if(flowMap)str+='<div class="seg roleSwitch">'+[1,2].map(j=>'<button data-rr="'+j+'" class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
  str+='<div class="between tablehead"><span>'+L('Community','社区主题')+'</span><span>'+L('Authors','作者数')+'</span></div><div class="groupList">'+G[r].slice(1).map((g,i)=>groupRow(r,i+1,g[1])).join('')+'</div>';
- str+='<p class="note">'+(space?L('Gray points belong to smaller groups.','灰点属于其余小组。'):flowMap?L('Bands show the same authors in both roles. Select a band to see who they are.','色带连接同一批作者。点击色带查看成员。'):L('Showing '+fmt(total)+' authors in the 11 largest groups.','展示 11 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
+ str+='<p class="note">'+(space?L('Gray points belong to smaller groups.','灰点属于其余小组。'):flowMap?L('Bands show the same authors in both roles. Select a band to see who they are.','色带连接同一批作者。点击色带查看成员。'):L('Showing '+fmt(total)+' authors in the 10 largest groups.','展示 10 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
  str+='<button id="tour" class="tour">'+ic('play',14)+L('Take a guided tour','跟随导览')+ic('arrow',17)+'</button>';
  }else{
  str='<button class="back" id="return">'+ic('back',16)+L('All communities','全部社区')+'</button>';
@@ -141,7 +141,7 @@ function atlas(){
  const {r,space,id,k}=view,isFlow=!!r&&!space;
  const modes=r?[[0,'flow',L('Role flows','角色流向')],[1,'scatter',L('Cited','被引空间')],[2,'scatter',L('Citing','施引空间')]]:[[0,'network',L('Network','关系图')],[1,'scatter',L('Latent space','潜在空间')]];
  $('main').innerHTML='<section class="atlas"><aside id="rail"></aside><section id="stage"><div id="plot"></div>'+
- '<div class="mapTop"><div class="seg mapModes">'+modes.map(([j,icn,t])=>'<button data-mode="'+j+'" class="'+(j===(space?r||1:0)?'chosen':'')+'">'+ic(icn,17)+t+'</button>').join('')+'</div>'+(!r&&!space&&id==null&&!k?'<div class="teamCaps"><button id="replay" title="'+L('Play team sizes','逐阶播放')+'" aria-label="'+L('Play team sizes','逐阶播放')+'">'+ic('play',14)+'</button><label for="teamN">'+L('Team size','团队规模')+' <b id="teamVal"></b></label><input id="teamN" type="range" min="2" max="9" step="1" value="'+view.n+'"></div>':'')+'<div class="actions">'+
+ '<div class="mapTop"><div class="seg mapModes">'+modes.map(([j,icn,t])=>'<button data-mode="'+j+'" class="'+(j===(space?r||1:0)?'chosen':'')+'">'+ic(icn,17)+t+'</button>').join('')+'</div>'+(!r&&!space&&id==null&&!k?'<div class="teamCaps"><button id="replay" title="'+L('Play team sizes','逐阶播放')+'" aria-label="'+L('Play team sizes','逐阶播放')+'">'+ic('play',14)+'</button><label for="teamN">'+L('Team size','团队规模')+' <b id="teamVal"></b></label><input id="teamN" type="range" min="2" max="10" step="1" value="'+view.n+'"></div>':'')+'<div class="actions">'+
  (!isFlow?btn('label','labels',L('Show or hide names','显示或隐藏姓名'),view.hide?'':'lit'):'')+
  btn('link','share',L('Copy view link','复制视图链接'))+btn('expand','wide',L('Expand map','展开图谱'))+'</div></div>'+
  '<div class="mapFoot"><div id="hint">'+ic(isFlow?'flow':'mouse',16)+(isFlow?L('Select a band to inspect the authors','点击色带查看作者'):(matchMedia('(pointer:coarse)').matches||innerWidth<801?L('Pinch to zoom · Tap an author','双指缩放 · 点选作者'):L('Scroll to zoom · Drag to pan · Select an author','滚轮缩放 · 拖动平移 · 点击作者')))+'</div>'+
@@ -181,7 +181,7 @@ function scatter(){
  function paint(){
   booking=null;if(!W||!H||disposed)return;
   ctx.clearRect(0,0,W,H);
-  const cap=$('teamN')?view.n:9;
+  const cap=$('teamN')?view.n:10;
   const z=view.z,scale=b*z,k=hover||view.k,mark=id!=null&&allPos[id]&&info(id,r);
   originX=W*(.5+view.dx);originY=H*(.50+view.dy);
   const xy=(v)=>space?[originX+v[0]*scale,originY-v[1]*scale]:[originX+(v[0]-528)*scale,originY+(v[1]-350)*scale];
@@ -200,14 +200,14 @@ function scatter(){
     }
     a.setLineDash([]);a.strokeStyle='#a0c0d970';a.beginPath();a.moveTo(originX,60);a.lineTo(originX,H-56);a.moveTo(8,originY);a.lineTo(W-6,originY);a.stroke()
   }else{
-    for(let j=1;j<12;j++){
+    for(let j=1;j<G[0].length;j++){
      const [x,y]=centers[j],rad=spots[j][2]*scale*1.6,g=a.createRadialGradient(x,y,0,x,y,rad);
      g.addColorStop(0,hex(cols(0,j),k&&k!==j?.028:.155));g.addColorStop(1,hex(cols(0,j),0));a.fillStyle=g;a.fillRect(x-rad,y-rad,2*rad,2*rad)
     }
     a.globalCompositeOperation='lighter';
     for(let p=0;p<joins.length;p++){
      if(!joins[p].length)continue;
-     let j=Math.floor(p/12),l=p%12,one=centers[j],two=centers[l];
+     let j=Math.floor(p/G[0].length),l=p%G[0].length,one=centers[j],two=centers[l];
      const grad=a.createLinearGradient(...one,...two);
      const op=mark?.015:k&&k!==j&&k!==l?.009:k?.15:.078;
      grad.addColorStop(0,hex(cols(0,j),op));grad.addColorStop(.5,hex('#899bad',op*.6));grad.addColorStop(1,hex(cols(0,l),op));
@@ -219,7 +219,7 @@ function scatter(){
        a.beginPath();a.moveTo(x1,y1);a.bezierCurveTo(x1*.42+cx*.58,y1*.42+cy*.58,x2*.42+cx*.58,y2*.42+cy*.58,x2,y2);a.stroke()
      }
     }
-    for(let j=1;j<12;j++){
+    for(let j=1;j<G[0].length;j++){
      a.strokeStyle=hex(cols(0,j),mark||k&&k!==j?.015:.145);
      a.lineWidth=Math.min(1.6,.53*Math.sqrt(z)*Math.min(1,b*1.65));
      for(const [i,o,m] of local[j]){if(m>cap)continue;
@@ -304,7 +304,7 @@ function scatter(){
   const i=point(e);canvas.style.cursor=i==null?'grab':'pointer';
   const d=info(i,r);showTip(e,i==null?'':'<b>'+nameOf(i)+'</b><span>'+dot(r,d[2])+topic(r,d[2])+'</span><span>'+fmt(d[4])+' '+roleN(r)+'</span>')
  };
- canvas.onpointerup=e=>{const click=drag&&!skip;touches.delete(e.pointerId);drag=null;canvas.style.cursor='grab';if(click){const i=point(e);if(i!=null){showTip(e);view.id=i;view.k=0;if(!space&&view.n<9){view.n=9;toast(L('Author profiles use the full network','作者详情展示完整网络'))}syncUrl(false);return}if(id!=null||view.k){resetSelection();return}}syncUrl()};
+ canvas.onpointerup=e=>{const click=drag&&!skip;touches.delete(e.pointerId);drag=null;canvas.style.cursor='grab';if(click){const i=point(e);if(i!=null){showTip(e);view.id=i;view.k=0;if(!space&&view.n<10){view.n=10;toast(L('Author profiles use the full network','作者详情展示完整网络'))}syncUrl(false);return}if(id!=null||view.k){resetSelection();return}}syncUrl()};
  canvas.onpointercancel=e=>{drag=null;touches.clear()};canvas.onpointerleave=()=>showTip();
  canvas.addEventListener('wheel',e=>{e.preventDefault();showTip();box=canvas.getBoundingClientRect();change(Math.exp(-e.deltaY*.0026),e.clientX-box.left,e.clientY-box.top)},{passive:false});
  $('in').onclick=()=>change(1.32);$('out').onclick=()=>change(.76);
@@ -317,7 +317,7 @@ function scatter(){
    $('teamN').value=cap;$('teamVal').textContent=cap===2?'2':'2–'+cap;
    const sums=$$('#rail .stat strong');sums[0].textContent=fmt(w[2]);sums[1].textContent=fmt(orders.slice(0,cap-1).reduce((s,v)=>s+v[1],0));
    $$('#rail .groupRow small').forEach((el,i)=>el.textContent=fmt(q[i+1]));
-   document.querySelector('#rail .note').textContent=L('Showing '+fmt(tot)+' authors in the 11 largest full-network groups.','展示固定的 11 个主要社区中的 '+fmt(tot)+' 位活跃作者。');
+   document.querySelector('#rail .note').textContent=L('Showing '+fmt(tot)+' authors in the 10 largest full-network groups.','展示固定的 10 个主要社区中的 '+fmt(tot)+' 位活跃作者。');
    syncUrl();request()
  }
  function stop(){clearInterval(timeline);timeline=0;if($('replay'))$('replay').innerHTML=ic('play',14)}
@@ -326,7 +326,7 @@ function scatter(){
    $('teamN').oninput=e=>{stop();view.n=+e.target.value;refreshCap()};
    $('replay').onclick=()=>{if(timeline){stop();return}
     view.n=2;refreshCap();$('replay').innerHTML='<span>Ⅱ</span>';
-    timeline=setInterval(()=>{view.n++;refreshCap();if(view.n===9)stop()},930)
+    timeline=setInterval(()=>{view.n++;refreshCap();if(view.n===10)stop()},930)
    }
  }
  const observer=new ResizeObserver(resolve);observer.observe(host);resolve();

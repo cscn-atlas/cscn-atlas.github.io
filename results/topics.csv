@@ -1,15 +1,14 @@
 role,group,members,absent_cap2,peers,peers_cap2,topic
-Z,1,4060,2039,28980,4788,Longitudinal data & measurement error
-Z,2,3077,1947,19693,2078,Machine learning
-Z,3,2338,837,11875,3451,Nonparametric methods
-Z,4,2193,1697,18944,681,Computational biology
-Z,5,1926,1055,13465,1878,Biostatistics
-Z,6,1325,666,7363,1325,Bayesian computation
-Z,7,1087,490,5601,1224,Statistical theory
-Z,8,661,380,3408,529,Public health
-Z,9,650,370,4404,548,Functional data
-Z,10,621,335,3819,524,Infectious diseases
-Z,11,618,355,4212,508,Bayesian modeling
+Z,1,3053,1932,19104,2009,Machine learning
+Z,2,2679,1278,19276,3379,High-dimensional data
+Z,3,2584,2010,25412,840,Computational biology
+Z,4,1855,619,9751,2909,Nonparametric methods
+Z,5,1659,864,9527,1568,Bayesian computation
+Z,6,1562,822,10502,1597,Biostatistics
+Z,7,1552,840,10859,1469,Biostatistics
+Z,8,1426,810,9747,1344,Spatial statistics
+Z,9,1226,532,6155,1401,Statistical theory
+Z,10,751,423,4795,630,Functional data
 U,1,2968,1580,174301,36602,High-dimensional data
 U,2,3079,1682,102027,19388,Bayesian modeling
 U,3,2788,1572,90304,15869,Biostatistics

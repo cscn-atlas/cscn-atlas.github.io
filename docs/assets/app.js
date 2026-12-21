@@ -16,6 +16,7 @@ const cols=(r,k)=>palette[+!!r][k]||palette[0][0];
 const topic=(r,k)=>!k?L('No record','无记录'):G[r][k]?L(G[r][k][0],G[r][k][7]):L('Smaller groups','其余小组');
 const dot=(r,k)=>'<span class="dot" style="--c:'+cols(r,k)+'"></span>';
 const paths={
+ pause:'<path d="M8 4v16M16 4v16" stroke-width="4"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
  network:'<path d="m6 8 6-4 7 6-5 9-9-3 1-8 8 11-2-15-7 12 14-6-13-2"/><g fill="currentColor"><circle cx="6" cy="8" r="1.8"/><circle cx="12" cy="4" r="1.7"/><circle cx="19" cy="10" r="2"/><circle cx="14" cy="19" r="2"/><circle cx="5" cy="16" r="1.5"/></g>',
@@ -43,11 +44,12 @@ const addr=(page,opts={})=>'#'+page+(Object.keys(opts).length?'?'+new URLSearchP
 const languageHref=()=> (standalone?(zh?'?lang=en':'?lang=zh'):(zh?'../index.html':'cn/index.html'))+(location.hash||'#map');
 function syncUrl(replace=true){
  const opt={}; if(view.page==='citations'||view.page==='compare'||view.page==='local')opt.r='ZUV'[view.r];
+ if(view.page==='local'&&view.partner!=null)opt.peer=P[view.partner][1];
  if(view.space)opt.view='space';if(view.id!=null)opt.author=P[view.id][1];
  if(view.k)opt.group=view.k;if(view.flow)opt.flow=view.flow.join('-');
  if(view.hide)opt.labels='off';if(view.extra)opt.more=1;
  if(view.z!==1||view.dx||view.dy)opt.camera=[view.z,view.dx,view.dy].map(x=>+x.toFixed(4)).join(',');
- const compare=view.page==='compare';if(view.n!==(compare?2:9))opt.n=view.n;if(view.a!==(compare?2:5))opt.a=view.a;if(view.b!==(compare?2:5))opt.b=view.b;
+ const compare=view.page==='compare';if(view.n!==(compare?2:10))opt.n=view.n;if(view.a!==(compare?2:5))opt.a=view.a;if(view.b!==(compare?2:5))opt.b=view.b;
  const hash=addr(view.page,opt);
  if(replace){try{history.replaceState(null,'',hash)}catch(e){location.hash=hash}}else location.hash=hash;
  if($('lang'))$('lang').href=languageHref();
@@ -61,8 +63,8 @@ function fromUrl(){
  const maximum=(key,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(+q.get(key)||(page==='compare'?2:hi))));
  let flow=page==='citations'&&q.get('view')!=='space'&&/^\d+-\d+$/.test(q.get('flow'))?q.get('flow').split('-').map(Number):null;
  if(flow&&(!flows[flow[0]-1]?.[flow[1]-1]))flow=null;
- return {page,r,k:G[r][k]?k:0,id,flow,space:q.get('view')==='space',hide:q.get('labels')==='off',extra:q.has('more'),
- z:Number.isFinite(z)&&z>=.55&&z<=15?z:1,dx:Math.abs(dx)<20?dx:0,dy:Math.abs(dy)<20?dy:0,n:maximum('n',2,9),a:maximum('a',1,5),b:maximum('b',1,5)};
+ return {page,r,play:q.get('play')==='1',partner:byId.get(q.get('peer')),k:G[r][k]?k:0,id,flow,space:q.get('view')==='space',hide:q.get('labels')==='off',extra:q.has('more'),
+ z:Number.isFinite(z)&&z>=.55&&z<=15?z:1,dx:Math.abs(dx)<20?dx:0,dy:Math.abs(dy)<20?dy:0,n:maximum('n',2,10),a:maximum('a',1,5),b:maximum('b',1,5)};
 }
 function renderHeader(){
  $('top').innerHTML='<a class="brand" title="'+L('Cross-Statistics Citation Network','跨统计学引用网络')+'" href="#map"><img src="'+(standalone?document.querySelector('link[rel=icon]').href:(zh?'../':'')+'assets/mark.svg')+'" alt="" width="37" height="37"><span>CSCN <em>Atlas</em></span></a><nav>'+nav.map(([k,v])=>'<a href="#'+k+'" '+(view.page===k?'aria-current="page"':'')+'>'+v+'</a>').join('')+'</nav><div class="utilities"><button id="openSearch" aria-label="'+L('Search authors','搜索作者')+'">'+ic('search',17)+'<span>'+L('Find an author','搜索作者')+'</span><kbd>⌘ K</kbd></button><a id="lang" hreflang="'+(zh?'en':'zh-CN')+'" href="'+languageHref()+'">'+ic('globe',17)+(zh?'EN':'中文')+'</a></div>';
@@ -86,19 +88,28 @@ function selectAuthor(i,r=view.r){
  }
  if(!info(i,r)){const other=[0,1,2].find(j=>info(i,j));if(other!=null)r=other}
  const stay=view.page===(r?'citations':'map');
- const space=(r!==0||!info(i,r)||info(i,r)[2]>11||(stay&&view.space));
+ const space=(r!==0||!info(i,r)||info(i,r)[2]>=G[0].length||(stay&&view.space));
  go(r?'citations':'map',{author:P[i][1],...(r?{r:'ZUV'[r]}:{}),...(space?{view:'space'}:{}),...(view.hide?{labels:'off'}:{})})
 }
 function go(page,opts){const target=addr(page,opts);if(target===location.hash)render();else location.hash=target}
-function search(){
+function search(localOnly=false){
+ const restricted=localOnly===true&&view.page==='local';
+ const roster=restricted?window.CSCN.local['ZUV'[view.r]].people.map(t=>t.i):null;
  const dlg=$('search');if(dlg.open)return;
  dlg.innerHTML='<div class="query">'+ic('search',22)+'<input id="query" autocomplete="off" placeholder="'+L('Name or author ID','输入作者姓名或编号')+'" aria-label="'+L('Author search','查找作者')+'">'+btn('close','xsearch',L('Close','关闭'))+'</div><div class="searchGroup" id="hits"></div>';
  const input=$('query');let at=-1;
+ if(restricted){
+   input.placeholder=L('Search '+roster.length+' active authors','查找 '+roster.length+' 位活跃作者');
+   $('hits').onclick=e=>{const row=e.target.closest('[data-person]');if(!row)return;
+     e.stopPropagation();dlg.close();view.partner=null;
+     go('local',{r:'ZUV'[view.r],author:P[+row.dataset.person][1],...(view.hide?{labels:'off'}:{})})
+   };
+ }
  function fill(){
-  const q=norm(input.value);let items=q?P.map((a,i)=>i).filter(i=>keys[i].includes(q)||P[i][1].includes(q.replace('author_',''))):featured;
+  const q=norm(input.value);let items=q?(roster||P.map((a,i)=>i)).filter(i=>keys[i].includes(q)||P[i][1].includes(q.replace('author_',''))):(roster||featured);
   if(q)items.sort((a,b)=>(keys[b]===q)-(keys[a]===q)||keys[b].startsWith(q)-keys[a].startsWith(q)||P[b][2]-P[a][2]||(info(b,view.r)?.[4]||0)-(info(a,view.r)?.[4]||0));
   at=-1;
-  $('hits').innerHTML='<div class="eyebrow">'+(q?fmt(items.length)+L(' matches',' 个结果'):L('Featured authors','推荐作者'))+'</div>'+items.slice(0,35).map(i=>personLink(i,view.r,info(i,view.r)?topic(view.r,info(i,view.r)[2]):'#'+P[i][1].slice(-8))).join('')+(q&&!items.length?'<p>'+L('Try a surname or a shorter spelling.','试试姓氏或更短的关键词。')+'</p>':'');
+  $('hits').innerHTML='<div class="eyebrow">'+(q?fmt(items.length)+L(' matches',' 个结果'):restricted?role(view.r)+' · '+roster.length:L('Featured authors','推荐作者'))+'</div>'+items.slice(0,35).map(i=>personLink(i,view.r,info(i,view.r)?topic(view.r,info(i,view.r)[2]):'#'+P[i][1].slice(-8))).join('')+(q&&!items.length?'<p>'+L('Try a surname or a shorter spelling.','试试姓氏或更短的关键词。')+'</p>':'');
  }
  fill();input.oninput=fill;input.onkeydown=e=>{
   const rows=$$('#hits button');if(!rows.length)return;
