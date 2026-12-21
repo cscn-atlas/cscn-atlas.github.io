@@ -1,0 +1,59 @@
+role,group,rank,author_id,name,peers,support,peers_cap2,topic
+Z,1,1,author_17b0e5609ff1aeeb,Raymond J. Carroll,168,109,14,Longitudinal data & measurement error
+Z,1,2,author_madstat_17976,Joseph G. Ibrahim,134,92,10,Longitudinal data & measurement error
+Z,2,1,author_6ca423f5d0019ea0,Michael I. Jordan,130,91,13,Machine learning
+Z,2,2,author_ca6d756f8bac62fa,Robert Tibshirani,82,61,21,Machine learning
+Z,3,1,author_aefa0c3f263ecc18,Peter Hall,95,84,41,Nonparametric methods
+Z,3,2,author_031126daee36943e,Holger Dette,77,89,32,Nonparametric methods
+Z,4,1,author_00315c06ac02978c,Aviv Regev,108,37,6,Computational biology
+Z,4,2,author_0b41d8ccd762979f,Rob Knight,75,28,1,Computational biology
+Z,5,1,author_c3a56be371974cc6,Dylan S. Small,105,88,19,Biostatistics
+Z,5,2,author_622846d4b7720dcf,Tianxi Cai,91,78,13,Biostatistics
+Z,6,1,author_madstat_10089,Arnaud Doucet,62,41,4,Bayesian computation
+Z,6,2,author_3f5e948a63c187dd,Håvard Rue,53,33,9,Bayesian computation
+Z,7,1,author_e3efb9c2872a19ad,Éric Moulines,47,34,7,Statistical theory
+Z,7,2,author_1ec2aa8b68fda1e6,Francis R. Bach,47,29,8,Statistical theory
+Z,8,1,author_697b555968419edd,Sylvia Richardson,48,22,3,Public health
+Z,8,2,author_c90d65ca4a465bde,Daniela De Angelis,39,18,0,Public health
+Z,9,1,author_fb92bf3f1fcc656a,Brian Caffo,73,40,1,Functional data
+Z,9,2,author_madstat_8084,Ciprian M. Crainiceanu,69,52,3,Functional data
+Z,10,1,author_b963f1e6ae33ede9,Marc A. Suchard,58,29,3,Infectious diseases
+Z,10,2,author_b7e94fc384fed1e9,M. Elizabeth Halloran,53,27,2,Infectious diseases
+Z,11,1,author_665dee511656cd4a,Peter Müller,79,55,6,Bayesian modeling
+Z,11,2,author_a1aa84f5b303e368,Marina Vannucci,55,33,4,Bayesian modeling
+U,1,1,author_f61dfa99d12ff2f3,Trevor Hastie,2483,2438,684,High-dimensional data
+U,1,2,author_0a3a31b16e123e0a,Hui Zou,2397,2794,1033,High-dimensional data
+U,2,1,author_6ca423f5d0019ea0,Michael I. Jordan,1399,1033,93,Bayesian modeling
+U,2,2,author_1e9e6f0d64138454,David B. Dunson,1243,1389,338,Bayesian modeling
+U,3,1,author_5f39b5298e96844c,Donglin Zeng,920,974,191,Biostatistics
+U,3,2,author_madstat_17976,Joseph G. Ibrahim,718,493,59,Biostatistics
+U,4,1,author_f7cc7c2a371eb4f3,Matthew Stephens,506,302,136,Computational biology
+U,4,2,author_af8d462b6c8c6d77,W. Evan Johnson,463,212,0,Computational biology
+U,5,1,author_796b946d481d70ed,Victor Chernozhukov,1102,1353,282,Econometrics
+U,5,2,author_318720d516df8cc0,Joël L. Horowitz,754,606,231,Econometrics
+U,6,1,author_madstat_32910,Adrian E. Raftery,1083,788,366,Spatial statistics
+U,6,2,author_ccaf3906bedee804,Tilmann Gneiting,869,850,353,Spatial statistics
+U,7,1,author_aefa0c3f263ecc18,Peter Hall,1462,1673,603,Functional data
+U,7,2,author_17b0e5609ff1aeeb,Raymond J. Carroll,1236,1073,177,Functional data
+U,8,1,author_df63aa488da25580,Richard J. Samworth,654,610,206,Statistical theory
+U,8,2,author_5655baa91e875bf2,Bradley Efron,579,331,260,Statistical theory
+U,9,1,author_6f8e345d244e39aa,J. N. K. Rao,184,176,75,Survey sampling
+U,9,2,author_d4e75cf49e0e59bf,Jiming Jiang,149,95,22,Survey sampling
+V,1,1,author_b2cbffd57da15b74,Jianqing Fan,1045,1482,232,High-dimensional data
+V,1,2,author_5063f9cdd9cfe3ff,Runze Li,887,1109,129,High-dimensional data
+V,2,1,author_1e9e6f0d64138454,David B. Dunson,1053,1041,273,Bayesian modeling
+V,2,2,author_6ca423f5d0019ea0,Michael I. Jordan,552,330,39,Bayesian modeling
+V,3,1,author_5f39b5298e96844c,Donglin Zeng,684,572,117,Biostatistics
+V,3,2,author_c769810e26a31a53,Yanyuan Ma,671,532,145,Biostatistics
+V,4,1,author_madstat_17976,Joseph G. Ibrahim,477,297,62,Computational biology
+V,4,2,author_ba9f36dd3a31891e,Xihong Lin,291,178,35,Computational biology
+V,5,1,author_031126daee36943e,Holger Dette,679,699,229,Time series & change points
+V,5,2,author_c43dd9991531b4c5,Xiaofeng Shao,508,479,182,Time series & change points
+V,6,1,author_2bb9e381bbe43753,Brian J. Reich,700,548,124,Spatial statistics
+V,6,2,author_0914e00d43ddb5d9,Marc G. Genton,527,464,149,Spatial statistics
+V,7,1,author_8aabdcd10b3a49f8,Hongtu Zhu,842,749,83,Functional data
+V,7,2,author_17b0e5609ff1aeeb,Raymond J. Carroll,696,626,79,Functional data
+V,8,1,author_df63aa488da25580,Richard J. Samworth,509,462,156,Statistical theory
+V,8,2,author_f4d4480a9ad69fea,Bodhisattva Sen,340,295,104,Statistical theory
+V,9,1,author_f747bcadace27261,J. K. Kim,250,179,86,Survey sampling
+V,9,2,author_32dcc8d4c53b1e50,Shonosuke Sugasawa,232,149,95,Survey sampling

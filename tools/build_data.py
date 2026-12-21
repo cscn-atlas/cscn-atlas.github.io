@@ -1,65 +1,150 @@
-"""Build the public atlas from frozen CSCN tables, with no raw manuscript content."""
-import argparse, csv, json, itertools
+"""Bundle verified CSCN 2.0.0 results as fully local bilingual display files."""
+import argparse, base64, csv, json
 from pathlib import Path
 from collections import Counter
 import numpy as np
-p=argparse.ArgumentParser()
-p.add_argument('results',type=Path)
-p.add_argument('graph',type=Path)
-a=p.parse_args()
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('analysis',type=Path,help='SCALE output with prepared and results subdirectories')
+args=parser.parse_args()
+root=args.analysis
 out=Path(__file__).resolve().parents[1]/'docs/assets'
 def read(key):
-    with open(a.results/(key+'.csv'),encoding='utf8') as f:
+    with ((root/'results')/(key+'.csv')).open(encoding='utf8',newline='') as f:
         return list(csv.DictReader(f))
 def js(file,name,data):
     encoded=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')
-    (out/(file+'.js')).write_text('window.'+name+'='+encoded+';\n', encoding='utf8')
+    (out/(file+'.js')).write_text('window.'+name+'='+encoded+';\n',encoding='utf8')
+for k in 'CD':
+    timing=read(k+'-timing')
+    assert {row['method'] for row in timing}=={'scale','uniform'}
+    assert all(float(row['pg'])<=3e-6 and abs(float(row['pg'])-float(row['replayed_pg']))<1e-10 for row in timing)
 authors=read('authors')
 idx={t['author_id']:i for i,t in enumerate(authors)}
-roster={t['author_id'] for t in read('roster-roles')}
-assert len(idx)==len(authors)==27663 and len(roster)==233
-roles='ZUV'
+n=len(idx)
+assert n==len(authors)==26672 and all(k.startswith('author_') for k in idx)
 def position(t,r):
     if not int(t[r+'_support']):return None
-    return [round(float(t[r+'_x']),6),round(float(t[r+'_y']),6),int(t[r+'_group'][1:]),int(t[r+'_support']),int(t[r+'_distinct_peers'])]
-people=[[t['display'],t['author_id'][7:],int(t['author_id'] in roster),*[position(t,r) for r in roles]] for t in authors]
-assert all(t['author_id'].startswith('author_') for t in authors)
-assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[23708,17456,16508]
-small=[{} for _ in roles]
-for v in read('zoom'):
-    s=small[roles.index(v['role'])]
-    s[idx[v['author_id']]]=[float(v['small_x']),float(v['small_y']),int(v['small_support']),
-       int(v['small_rank']),int(v['large_rank']),*[ [idx[i] for i in v[k+'_neighbors'].split()] for k in ['small','large']]]
-assert list(map(len,small))==[186,146,159]
-groups=[[None] for _ in roles]
+    return [round(float(t[r+'_x']),6),round(float(t[r+'_y']),6),int(t[r+'_group'][1:]),
+            int(t[r+'_support']),int(t[r+'_distinct_peers'])]
+people=[[t['display'],t['author_id'][7:],int(t['appendix']=='True'),*[position(t,r) for r in 'ZUV']] for t in authors]
+assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[22781,16577,16163]
+assert sum(p[2] for p in people)==52
+groups=[[None] for r in 'ZUV']
 hub=read('hubs')
 labels={r['group']:r for r in read('theme-summary')}
-assert len(labels)==29
-# Keep the source identifiers separate when a displayed name varies across bylines.
-people[idx['author_cfe30f63afb15d36']][0]='T. Cai [15d36]'
+titles=read('theme-titles')
 for t in read('topics'):
-    r=roles.index(t['role'])
+    r='ZUV'.index(t['role'])
     assert len(groups[r])==int(t['group'])
     leaders=[idx[h['author_id']] for h in hub if h['role']==t['role'] and h['group']==t['group']]
     assert len(leaders)==2
-    details=labels[t['role']+t['group']]
-    assert details['topic']==t['topic']
-    evidence=[int(details[i]) for i in ['in_hits','in_total','out_hits','out_total','h1','total1','h2','total2']]
-    groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['roster']),leaders,t['phrase'],int(t['users']),details['chinese'],evidence])
-flows=[[int(v[str(i)]) for i in range(1,10)] for v in read('roles')]
-assert sum(map(sum,flows))==13064
+    detail=labels[t['role']+t['group']]
+    assert detail['topic']==t['topic']
+    evidence=[int(detail[i]) for i in ['in_hits','in_total','out_hits','out_total','h1','total1','h2','total2']]
+    assert sum(bool(p[3+r]) and p[3+r][2]==int(t['group']) for p in people)==int(t['members'])
+    support=[]
+    for j,i in enumerate(leaders,1):
+        hits=[v for v in titles if v['group']==detail['group'] and int(v['hub'])==j]
+        assert len(hits)==evidence[5+(j-1)*2] and all(idx[v['author_id']]==i for v in hits)
+        docs=sorted([v for v in hits if v['matches']],key=lambda d:(-len(d['matches'].split(' | ')),d['title'].casefold(),d['paper']))
+        assert len(docs)==evidence[4+(j-1)*2]
+        support.append([[v['title'],v['matches'],v['doi']] for v in docs])
+    groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['peers_cap2']),leaders,
+                      detail['key'],int(t['peers']),detail['chinese'],evidence,support])
+assert len(groups[0])==12 and len(groups[1])==len(groups[2])
+q=len(groups[1])-1
+flows=[[int(v[str(i)]) for i in range(1,q+1)] for v in read('roles')]
+both=Counter((p[4][2],p[5][2]) for p in people if p[4] and p[5])
+assert flows==[[both[i,j] for j in range(1,q+1)] for i in range(1,q+1)]
 layout=[[idx[v['author_id']],round(float(v['x']),5),round(float(v['y']),5)] for v in read('layout')]
-assert len(layout)==18278
-graph=np.load(a.graph,allow_pickle=False)
-assert list(graph['authors'])==list(idx)
-teams=[e for k in range(2,10) for e in graph[str(k)].tolist()]
-assert len(teams)==23848
-freq=Counter(itertools.chain.from_iterable(teams))
-assert all(freq[i]==(v[3][3] if v[3] else 0) for i,v in enumerate(people))
-checks=[[float(d[k]) for k in ['small','large','small_matched','large_matched','small_support','large_support']]+[int(d['queries'])] for d in read('C-validation')+read('D-validation') if d['selection']=='all' and d['role']!='both']
-data=dict(people=people,small=small,groups=groups,flows=flows,checks=checks,
+assert len(layout)==len(set(t[0] for t in layout))==18556
+with np.load(root/'prepared/C.npz',allow_pickle=False) as g:
+    assert g['authors'].tolist()==list(idx)
+    teams=[e for k in range(2,10) for e in g[str(k)].tolist()]
+assert len(teams)==23821
+freq=Counter(i for team in teams for i in team)
+assert all(freq[i]==(p[3][3] if p[3] else 0) for i,p in enumerate(people))
+directed=[]
+visits=np.zeros(2*n,int)
+with np.load(root/'prepared/D.npz',allow_pickle=False) as g:
+    assert g['authors'].tolist()==list(idx)
+    for a in range(1,6):
+        for b in range(1,6):
+            e=g[f'{a}_{b}']
+            assert e.shape[1]==a+b and e[:,:a].max()<n<=e[:,a:].min()
+            visits+=np.bincount(e.ravel(),minlength=2*n)
+            payload=(e%n).astype('<u2').tobytes()
+            directed.append([a,b,len(e),base64.b64encode(payload).decode('ascii')])
+assert sum(v[2] for v in directed)==167298
+for j,v in enumerate(visits):
+    p=people[j%n][4+j//n]
+    assert v==(p[3] if p else 0)
+data=dict(version='2.0.0',people=people,groups=groups,flows=flows,
      caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
      orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
+local={}
+positions=read('balanced-positions')
+fits=[a for a in read('balanced-fits') if a['selected']=='True']
+assert len(fits)==2 and all(y['method']=='Full' and float(y['replayed_pg'])<=3e-6 for y in fits)
+for t in read('balanced-summary'):
+    label=t['role']
+    r='ZUV'.index(label)
+    cap=int(t['max_team'])
+    subset=[p for p in positions if p['role']==label]
+    times=sorted(float(y['seconds']) for y in fits if int(y['max_team'])==cap)
+    assert len(times)==1 and cap==(2 if r else 4)
+    assert len(subset)==int(t['n'])==(256 if r else 400)
+    assert set(Counter(p['sector'] for p in subset).values())=={64 if r else 50}
+    in_both={idx[p['author_id']] for p in subset if int(p['small_incidence'])}
+    assert len(in_both)==int(t['common'])
+    selected={idx[p['author_id']] for p in subset}
+    peers={i:set() for i in selected}
+    if not r:
+        for team in teams:
+            for i in selected.intersection(team):peers[i].update(set(team)-{i})
+    else:
+        for a,b,size,enc in directed:
+            arr=np.frombuffer(base64.b64decode(enc),dtype='<u2').reshape((size,a+b))
+            for edge in arr.tolist():
+                focal,other=(edge[:a],edge[a:]) if r==1 else (edge[a:],edge[:a])
+                for i in selected.intersection(focal):peers[i].update(other)
+    evidence={}
+    for e in read('outside'):
+        if e['role']!=label:continue
+        i=idx[e['author_id']]
+        j=idx[e['neighbor_id']]
+        q=[int(e[x]) for x in ('small_shared','low_shared','large_shared','outside_shared')]
+        assert q[0]<=q[1]<=q[2] and q[3]<=q[2]
+        evidence[i,j]=q
+    assert len(evidence)==len(in_both)*5
+    persons=[]
+    missing=[]
+    for p in subset:
+        i=idx[p['author_id']]
+        if i not in in_both:
+            assert not p['full_x'] and not p['full_nn']
+            missing.append(i)
+            continue
+        row=dict(i=i,h=int(float(p['example_rank']))<=2,rank=int(float(p['example_rank'])),counts=[int(p[n+'_incidence']) for n in ['small','low','large']])
+        assert row['counts'][2]==people[i][3+r][3]
+        for m in ['full','large']:
+            xy=[float(p[m+'_'+c]) for c in ['x','y']]
+            nn=[idx[a] for a in p[m+'_nn'].split('|')]
+            assert len(set(nn))==5 and i not in nn and set(nn)<=in_both
+            if m=='large':assert [round(a,6) for a in xy]==people[i][3+r][:2]
+            outside=[len((peers[i]&peers[v])-selected) for v in nn]
+            assert sum(outside)==int(float(p[m+'_shared_outside']))
+            row[m]=[xy,nn,outside]
+        row['trace']=[evidence[i,j] for j in row['large'][1]]
+        assert [a[3] for a in row['trace']]==row['large'][2]
+        persons.append(row)
+    result=dict(n=int(t['n']),people=persons,missing=missing,cap=cap,seconds=times[0],edges=[int(t[c]) for c in ['internal','incident','higher_incident']],
+                      possible=int(t['possible']),avg=float(t['full_large_nn5']))
+    local[label]=result
+assert set(local)==set('ZUV')
+assert {p['author_id'] for p in positions if p['role']=='U'}=={p['author_id'] for p in positions if p['role']=='V'}
+data['local']=local
 js('atlas-data','CSCN',data)
-js('teams','LINKS',[layout,teams])
-print('Author IDs, team incidences, roster, paired positions and group totals verified.')
+js('teams','LINKS',[layout,teams,directed])
+print('Verified displays, author IDs, group totals, role overlap, team and citation membership counts.')

@@ -1,32 +1,32 @@
 # CSCN Atlas
 
-[Explore in English](https://cscn-atlas.github.io/) · [中文图谱](https://cscn-atlas.github.io/cn/)
+[Explore in English](https://cscn-atlas.github.io/) · [切换至中文](https://cscn-atlas.github.io/cn/) · [Download analysis tables](results/README.md)
 
-Explore the Cross-Statistics Citation Network in English or Chinese. The atlas links coauthorship teams, directed citation roles and two-dimensional SCALE estimates for a registry of 27,663 authors. It runs entirely in the browser with no service credentials, tracking scripts or external runtime assets.
-
-## Open the site
-
-Open [docs/index.html](docs/index.html) in a browser for English or [docs/cn/index.html](docs/cn/index.html) for Chinese. The language link preserves the selected author, view, filters and map camera. For a local server, run `python3 -m http.server 8181 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:8181/). Run `python3 tools/portable.py CSCN-Atlas.html` to generate a standalone bilingual HTML file.
-
-The site uses only relative assets. For GitHub Pages, use [Deploy from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) with branch `main` and folder `/docs`. The same static directory works at a project subpath or at a domain root.
+The atlas shows coauthorship and citation roles in a revision of the Cross-Statistics Citation Network, CSCN 2.0.0. Both languages share English author names and stable identifiers within this release. Search by name or ID. All interaction runs in the browser.
 
 ## Explore
 
-* **Coauthorship** starts with the eleven largest groups. Press play beside the team-size slider to reveal teams of size two through nine. The layout and full-network community assignments stay fixed. Select an author to see their contacts across the full network. Switch to latent space to see every active author.
-* **Citations** shows the same authors in two roles. The ribbon width counts authors. Select the badge on a ribbon or browse all combinations from either group panel. Cited and citing coordinates have separate views.
-* **Compare** follows a fixed 233-person roster. Select a researcher to compare the small fit and the corresponding subset of the full fit. Ranks and neighbors are computed over common active authors. An optional overlay includes roster members missing from the restricted fit.
-* **Findings** explores sensitivity to team size and reports member recovery for one paired holdout. Both fits used SCALE. These comparisons do not establish superiority over other sampling designs.
-* **Community details** compare the shares of authors with matching titles inside and outside a group after excluding all papers by its two hubs. For each hub, the counts use their own titles in the displayed role. For labels that combine areas, a match on either vocabulary counts once.
-* **About** explains the underlying data, interaction weights, community labels and limitations.
+* **[Local fits](https://cscn-atlas.github.io/#local)** compares the same authors from a large SCALE fit and a small exhaustive likelihood fit. Select an author to follow their five nearest neighbors. The balanced selections include 400 coauthors and 256 citation authors. Toggle the backdrop to locate the selected authors in the larger population.
+* Select a community to see its two hubs, title coverage and the titles and terms supporting its label. An available DOI opens in a new tab.
+* Select an author and choose **Compare team sizes**. Change the limits on observed teams with the fitted positions and groups held fixed.
+* Citation ribbons connect the same people in their cited and citing roles. Choose a ribbon and use **2 × 2 only** to see who remains active in both roles. Compare [computational biology](https://cscn-atlas.github.io/#citations?r=U&flow=4-4) and [econometrics and time series](https://cscn-atlas.github.io/#citations?r=U&flow=5-5).
+* The coauthorship graph counts distinct teams of two through nine. For citations keep the full linked team of the cited paper, remove shared authors from the citing team, require one to five per side and collapse repeated ordered pairs.
+* SCALE estimates use two latent coordinates with ridge regularization. Both full-network fits and their Uniform comparisons reached the projected gradient tolerance of 0.000003. Most variation in the citation positions lies along a single direction. These are descriptive analyses of this corpus.
 
-## Data and scope
+## Community labels
 
-[CSCN](https://github.com/zgj19stat/FOLD/tree/2c71e264ca75b8ed959039b5f687b05bf357871c/data) was released by Guojun Zhu, Haofei Wang and Mingyang Ren under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This atlas derives complete team sets, fitted coordinates, descriptive groups and comparison statistics. Source identifiers are retained. Display labels and rankings describe the corpus and should not be read as judgments of individual researchers.
+Each role uses the same 30 exploratory subject vocabularies. Exclude papers by either hub to measure title coverage inside and outside the group. Require at least five percentage points of excess coverage and an inside share at least 1.4 times the outside share. Each hub must have two or more matching titles covering at least 10% of their titles in that role. Scores multiply the excess, the base-two logarithm of the coverage ratio and the geometric mean of the two hub shares. The title dictionaries reflect this corpus. The labels summarize groups and can differ from individual specialties.
 
-The hosted files contain data needed for the interactive analysis. They omit private workspace paths, manuscripts, authentication material and optimization checkpoints. The two Javascript data bundles are readable by anyone who has the website. They are frozen exports, with no server-side inference.
+## Attribution and deployment
 
-## Development
+Derived from the [original CSCN tables](https://github.com/zgj19stat/FOLD/tree/2c71e264ca75b8ed959039b5f687b05bf357871c/data) by Guojun Zhu, Haofei Wang and Mingyang Ren, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The revised analysis updates authorship and paper links. Some bylines are incomplete and names may remain ambiguous.
 
-The published directory is self-contained. To rebuild the HTML shells use `python3 tools/pages.py`. The optional `tools/build_data.py` takes the SCALE v3 result tables directory (including `theme-summary.csv`) and the complete prepared coauthorship NPZ as positional arguments. It requires NumPy. These analysis inputs are separate from the site. The script checks all team-incidence counts and shared roster sizes before writing the display bundles.
+GitHub Pages serves the self-contained `docs` directory from the main branch. The source text and derived result tables are public. The separate analysis workspace holds the raw optimization checkpoints and prepared inputs. Given that workspace, run the following commands from this repository with NumPy, Node, Playwright and Chrome installed.
 
-With Playwright and Chrome installed, run `node tools/check.cjs` to serve a temporary project subpath on loopback and test navigation, linked views, bilingual deep links and small screens. No account or remote API is required.
+```sh
+python3 tools/build_data.py "$ANALYSIS"
+python3 tools/tables.py "$ANALYSIS"
+python3 tools/pages.py
+python3 tools/portable.py CSCN-Atlas.html
+node tools/check.cjs CSCN-Atlas.html
+```

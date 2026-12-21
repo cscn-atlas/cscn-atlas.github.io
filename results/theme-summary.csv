@@ -1,0 +1,30 @@
+group,key,in_hits,in_total,out_hits,out_total,difference,h1,h2,topic,chinese,members,hub1,total1,hub2,total2
+Z1,repeated,723,4000,1247,18705,0.1140833333333333,36,23,Longitudinal data & measurement error,纵向数据与测量误差,4060,Raymond J. Carroll,127,Joseph G. Ibrahim,116
+Z2,learn,1923,3045,4817,19699,0.3869969143991455,38,18,Machine learning,机器学习,3077,Michael I. Jordan,100,Robert Tibshirani,75
+Z3,nonparam,706,2292,3078,20439,0.1574334714278139,52,19,Nonparametric methods,非参数方法,2338,Peter Hall,128,Holger Dette,125
+Z4,gen,1719,2138,2337,20586,0.690498696881103,31,25,Computational biology,计算生物学,2193,Aviv Regev,37,Rob Knight,28
+Z5,health,1048,1885,5862,20852,0.2748440569663374,40,55,Biostatistics,生物统计,1926,Dylan S. Small,100,Tianxi Cai,98
+Z6,mc,283,1299,1056,21450,0.168629122994019,26,12,Bayesian computation,贝叶斯计算,1325,Arnaud Doucet,45,Håvard Rue,36
+Z7,rates,327,1065,4096,21692,0.1182168801115748,14,6,Statistical theory,统计理论,1087,Éric Moulines,44,Francis R. Bach,35
+Z8,public,113,634,2044,22120,0.0858283751946651,6,13,Public health,公共卫生,661,Sylvia Richardson,24,Daniela De Angelis,18
+Z9,function,200,632,2856,22122,0.187353445049833,10,32,Functional data,函数型数据,650,Brian Caffo,45,Ciprian M. Crainiceanu,55
+Z10,epi,157,600,1159,22156,0.2093557802250707,14,20,Infectious diseases,传染病研究,621,Marc A. Suchard,30,M. Elizabeth Halloran,31
+Z11,bayes,266,583,3721,22159,0.2883379802158066,42,33,Bayesian modeling,贝叶斯建模,618,Peter Müller,63,Marina Vannucci,36
+U1,high,1439,2955,2696,13601,0.2887505161298108,21,28,High-dimensional data,高维数据,2968,Trevor Hastie,39,Hui Zou,43
+U2,bayes,1247,3049,1561,13478,0.2931681822900441,16,90,Bayesian modeling,贝叶斯建模,3079,Michael I. Jordan,84,David B. Dunson,135
+U3,health,1653,2759,2630,13775,0.4082045297718931,55,29,Biostatistics,生物统计,2788,Donglin Zeng,90,Joseph G. Ibrahim,74
+U4,gen,1042,1433,1122,15133,0.6530032456116364,16,3,Computational biology,计算生物学,1444,Matthew Stephens,20,W. Evan Johnson,3
+U5,econ,659,1649,1710,14926,0.2850709548549476,22,11,Econometrics,计量经济学,1651,Victor Chernozhukov,48,Joël L. Horowitz,20
+U6,space,691,1612,1727,14943,0.3130875407607635,8,15,Spatial statistics,空间统计,1623,Adrian E. Raftery,29,Tilmann Gneiting,23
+U7,function,606,1499,1601,15039,0.2978129666957527,24,16,Functional data,函数型数据,1511,Peter Hall,110,Raymond J. Carroll,95
+U8,rates,218,579,3170,15991,0.1782747182163887,6,3,Statistical theory,统计理论,583,Richard J. Samworth,43,Bradley Efron,20
+U9,survey,192,474,815,16095,0.3544264473989484,23,3,Survey sampling,调查抽样,479,J. N. K. Rao,25,Jiming Jiang,15
+V1,high,1758,2914,2779,13226,0.393178003311005,62,74,High-dimensional data,高维数据,2927,Jianqing Fan,127,Runze Li,109
+V2,bayes,1275,2721,1804,13404,0.3339910382360479,91,6,Bayesian modeling,贝叶斯建模,2747,David B. Dunson,142,Michael I. Jordan,49
+V3,health,1769,2627,3368,13508,0.4240579733996258,65,30,Biostatistics,生物统计,2653,Donglin Zeng,109,Yanyuan Ma,88
+V4,gen,1543,2028,1257,14089,0.6716295869467739,15,20,Computational biology,计算生物学,2039,Joseph G. Ibrahim,70,Xihong Lin,47
+V5,time,819,1503,2671,14631,0.3623525964269942,31,22,Time series & change points,时间序列与变点,1514,Holger Dette,101,Xiaofeng Shao,47
+V6,space,708,1453,2058,14676,0.3470387767378964,48,39,Spatial statistics,空间统计,1482,Brian J. Reich,77,Marc G. Genton,75
+V7,function,666,1463,1881,14653,0.3268593644015239,20,18,Functional data,函数型数据,1488,Hongtu Zhu,83,Raymond J. Carroll,101
+V8,rates,195,514,3099,15641,0.181244320212989,6,9,Statistical theory,统计理论,519,Richard J. Samworth,46,Bodhisattva Sen,34
+V9,survey,220,434,1014,15720,0.4424086256024203,19,6,Survey sampling,调查抽样,438,J. K. Kim,36,Shonosuke Sugasawa,23

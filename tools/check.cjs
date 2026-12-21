@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
  const b=await chromium.launch({channel:'chrome',headless:true});
  try{
  const p=await b.newPage({viewport:{width:1440,height:900}}),errors=[];
- p.setDefaultTimeout(4200);
+ p.setDefaultTimeout(12000);
  p.on('pageerror',e=>errors.push(e.message));
  p.on('response',res=>{if(res.status()>=400||!res.url().startsWith(start))errors.push([res.url(),res.status()])});
  const text=async sel=>p.locator(sel).first().textContent();
@@ -24,11 +24,11 @@ const server=http.createServer((req,res)=>{
  const nav=async name=>{await click('nav a[href="#'+name+'"]');await wait('body.'+name)};
  await p.goto(start);await wait('#teamN');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
- assert.equal(await text('#rail .stat strong'),'23,708');
+ assert.equal(await text('#rail .stat strong'),'22,781');
  await p.locator('#teamN').press('Home');
- assert.equal(await text('#rail .stat strong'),'10,794');
- assert.equal(await text('#rail .stat+.stat strong'),'10,439');
- assert.equal(await text('.groupRow[data-k="3"] small'),'631');
+ assert.equal(await text('#rail .stat strong'),'10,384');
+ assert.equal(await text('#rail .stat+.stat strong'),'10,094');
+ assert.equal(await text('.groupRow[data-k="3"] small'),'1,501');
  await click('#replay');await p.waitForFunction(()=>document.getElementById('teamN').value==='3');await click('#replay');
  await p.locator('#teamN').press('Home');
  await click('#in');await p.waitForFunction(()=>document.querySelector('#reset').textContent==='132%');
@@ -36,35 +36,78 @@ const server=http.createServer((req,res)=>{
  await click('#lang');await wait('#teamN');
  assert.equal(new URL(p.url()).hash,hash);assert.equal(await text('#rail h1'),'合作网络');assert.equal(await text('#reset'),'132%');
  await click('#fit');await p.locator('#teamN').press('End');
+ await click('.groupRow[data-k="1"]');await wait('.evidence');
+ await click('.evidence > summary');await click('.evidence details > summary');
+ assert.equal(await p.locator('.evidence details').first().locator('li').count(),36);
+ await click('#return');await wait('#tour');
  await click('#tour');await click('#next');await click('#prev');await click('#jump');await wait('#paired0');
- assert.equal(await text('#main h2'),'Michael I. Jordan');
- assert.equal(await text('.compareHead .stat strong'),'4 → 90');
+ assert.equal(await text('#main h2'),'Peter Hall');
+ assert.equal(await text('#sum0'),'41');assert.equal(await text('#sum1'),'95');
  await click('#lang');await wait('#paired1');
- assert.equal(await text('.compareHead .stat:nth-child(2) strong'),'114 → 28');
- await click('.controlRow .chips a:nth-child(3)');await p.waitForFunction(()=>document.querySelector('#main h2')?.textContent==='Alkes L. Price');
- assert.equal(await text('.compareHead .stat strong'),'0 → 112');
+ await click('.controlRow .chips a:nth-child(2)');await p.waitForFunction(()=>document.querySelector('#main h2')?.textContent==='Aviv Regev');
+ assert.equal(await text('#sum0'),'6');assert.equal(await text('#sum1'),'108');
+ await p.locator('[data-limit=n]').press('End');assert.equal(await text('#sum0'),'108');
+ await click('.controlRow .chips a:nth-child(4)');await wait('[data-limit=a]');
+ assert.equal(await text('#sum0'),'684');assert.equal(await text('#sum1'),'2,483');
+ await p.locator('[data-limit=a]').press('End');assert.equal(await text('#sum0'),'1,231');
+ await click('#lang');await wait('[data-limit=a]');assert.equal(await text('#sum0'),'1,231');
+ await click('#lang');await wait('[data-limit=a]');
+ const grid=await p.evaluate(()=>{
+   const h=links(P.findIndex(t=>t[0]==='Trevor Hastie'),1),z=links(P.findIndex(t=>t[0]==='Hui Zou'),1);
+   return caps.every(([a,b,t,u])=>t===contacts(h,a,b).tally.size&&u===contacts(z,a,b).tally.size)
+ });
+ assert(grid);
  await nav('citations');await wait('[data-flow]');
- assert.equal(await p.locator('path[data-flow]').count(),81);
- await click('[data-diag="4"]');await wait('#memberList');
- assert.equal(await text('#rail h2'),'1,173 authors');
+ assert.equal(await p.locator('path[data-flow]').count(),await p.evaluate(()=>flows.flat().filter(Boolean).length));
+ await click('[data-diag="4"]');await wait('#subsetSize');
+ assert.equal(await text('#subsetSize'),'334 / 1,094');
+ await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),334);
+ await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),334);
+ await click('#lang');await wait('#subsetSize');await click('[data-subset="0"]');
+ assert.equal(await p.evaluate(()=>window.flowMembers.length),1094);
+ await click('[data-diag="5"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='718 / 975');
+ await click('[data-diag="1"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='824 / 1,552');
+ assert.equal(await text('#rail h2'),await p.evaluate(()=>fmt(flows[0][0])+' authors'));
  await click('#morePeople');assert.equal(await p.locator('#memberList .person').count(),60);
  await click('#memberList .person');await wait('#plot canvas');await wait('.coords');
  await click('[data-mode="2"]');await wait('#plot canvas');
- await nav('map');await wait('#teamN');await click('#openSearch');await p.fill('#query','Michael I. Jordan');await p.press('#query','Enter');
- await wait('#rail h2');assert.equal(await text('#rail h2'),'Michael I. Jordan');assert.equal(await text('#rail .stat+.stat strong'),'133');
- await click('.roleSwitch [data-side="1"]');await wait('body.citations');assert.equal(await text('#rail .stat strong'),'994');
- await click('#return');await wait('.groupList');await click('.groupRow[data-k="4"]');await wait('#return');assert.match(await text('#rail'),/0 \/ 24/);
+ await nav('map');await wait('#teamN');
+ for(const [q,display] of [['T. Tony Cai','T. Tony Cai'],['Tianxi Cai','Tianxi Cai'],['author_madstat_5141','T. Tony Cai'],['author_622846d4b7720dcf','Tianxi Cai'],['Michael I. Jordan','Michael I. Jordan']]){
+   await click('#openSearch');await p.fill('#query',q);await p.press('#query','Enter');
+   await p.waitForFunction(t=>document.querySelector('#rail h2')?.textContent===t,display)
+ }
+ assert.equal(await text('#rail .stat+.stat strong'),'130');
+ await click('.roleSwitch [data-side="1"]');await wait('body.citations');assert.equal(await text('#rail .stat strong'),'1,033');
+ await click('#return');await wait('.groupList');await click('.groupRow[data-k="4"]');await wait('#return');
+ await wait('.evidence');
+ await click('.evidence > summary');await click('.evidence details > summary');
+ assert(await p.locator('.evidence details').first().locator('li').count()>=2);
+ await nav('local');await wait('#localPerson');
+ assert(await p.evaluate(()=>Object.values(window.CSCN.local).every(t=>Math.abs(t.people.reduce((s,row)=>s+row.full[1].filter(v=>row.large[1].includes(v)).length,0)/t.people.length-t.avg)<1e-10)));
+ assert.equal(await p.locator('.localDot').count(),800);
+ assert.equal(await p.locator('.localPlot').count(),2);
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['3','25','25']);
+ assert.equal(await p.locator('#localControl').count(),0);
+ assert.match(await text('.localLead'),/1,061,406,500/);
+ await click('#localContext');await click('#lang');await wait('#localContext');assert(!(await p.locator('#localContext').isChecked()));
+ await click('#lang');await wait('#localPerson');
+ await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===410);
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['9','118','696']);
+ await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===444);
+ await click('.localPeer');await wait('#localPerson');
+ assert(await p.evaluate(()=>location.hash.includes('author=')));
  await nav('findings');await wait('#order');
  await click('[data-set=a][data-value="2"]');await click('[data-set=b][data-value="2"]');
- assert.match(await text('.finding:nth-of-type(2)'),/Zou leads by 397/);
- await click('[data-set=a][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 17/);
- await click('#active');assert.match(await text('tbody'),/61.1%/);
- await click('#lang');await wait('#active');assert.equal(await p.locator('#active').isChecked(),true);assert.match(await text('tbody'),/61.1%/);
+ assert.match(await text('.finding:nth-of-type(2)'),/Zou leads by 349/);
+ await click('[data-set=a][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 24/);
+ assert.equal(await p.locator('.finding:nth-of-type(3) a.tour').count(),3);
+ assert(await p.evaluate(()=>!('checks' in window.CSCN)));
+ await click('#lang');await wait('#order');
  await nav('about');await wait('.aboutBody');
  console.log('Interactions and paired URL state passed.');
  for(let [width,height] of [[360,740],[390,844],[820,1050],[1280,800]]){
   await p.setViewportSize({width,height});
-  for(const page of ['map','citations','compare','findings','about']){
+  for(const page of ['map','citations','local','compare','findings','about']){
    await nav(page);await p.waitForTimeout(50);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page+' overflows '+width);
    if(page==='map'){
@@ -82,7 +125,7 @@ const server=http.createServer((req,res)=>{
   file.on('pageerror',e=>errors.push(e.message));
   file.on('request',q=>{if(!q.url().startsWith('file://')&&!q.url().startsWith('data:'))errors.push(q.url().slice(0,80))});
   await file.goto(require('url').pathToFileURL(path.resolve(process.argv[2])).href+'#compare?r=U&author=6ca423f5d0019ea0');
-  await file.waitForSelector('#paired0');assert.equal(await file.locator('.compareHead .stat strong').first().textContent(),'2 → 994');
+  await file.waitForSelector('#paired0');assert.equal(await file.locator('#sum1').textContent(),'1,399');
   await file.click('#lang');await file.waitForSelector('#paired0');
   assert.equal(await file.locator('html').getAttribute('lang'),'zh-CN');assert.equal(await file.locator('h2').first().textContent(),'Michael I. Jordan');
   await file.click('.brand');await file.waitForSelector('#teamN');

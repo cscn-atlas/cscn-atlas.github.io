@@ -1,0 +1,30 @@
+role,group,members,absent_cap2,peers,peers_cap2,topic
+Z,1,4060,2039,28980,4788,Longitudinal data & measurement error
+Z,2,3077,1947,19693,2078,Machine learning
+Z,3,2338,837,11875,3451,Nonparametric methods
+Z,4,2193,1697,18944,681,Computational biology
+Z,5,1926,1055,13465,1878,Biostatistics
+Z,6,1325,666,7363,1325,Bayesian computation
+Z,7,1087,490,5601,1224,Statistical theory
+Z,8,661,380,3408,529,Public health
+Z,9,650,370,4404,548,Functional data
+Z,10,621,335,3819,524,Infectious diseases
+Z,11,618,355,4212,508,Bayesian modeling
+U,1,2968,1580,174301,36602,High-dimensional data
+U,2,3079,1682,102027,19388,Bayesian modeling
+U,3,2788,1572,90304,15869,Biostatistics
+U,4,1444,914,41510,4563,Computational biology
+U,5,1651,547,65622,21580,Econometrics
+U,6,1623,798,42603,9667,Spatial statistics
+U,7,1511,823,56899,10777,Functional data
+U,8,583,252,19523,5434,Statistical theory
+U,9,479,219,8205,2417,Survey sampling
+V,1,2927,1036,169928,34612,High-dimensional data
+V,2,2747,1193,101030,20329,Bayesian modeling
+V,3,2653,1203,94616,16154,Biostatistics
+V,4,2039,1246,40531,4465,Computational biology
+V,5,1514,298,67982,22239,Time series & change points
+V,6,1482,572,44327,10002,Spatial statistics
+V,7,1488,611,57804,11523,Functional data
+V,8,519,172,17143,4690,Statistical theory
+V,9,438,168,8695,2326,Survey sampling

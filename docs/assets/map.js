@@ -28,13 +28,35 @@ function measure(a,b){return '<div class="stat"><strong>'+a+'</strong><small>'+b
 function groupRow(r,k,number){
  return '<button class="groupRow" data-k="'+k+'" data-r="'+r+'" style="--hue:'+cols(r,k)+'">'+dot(r,k)+'<span>'+topic(r,k)+'</span><small>'+fmt(number)+'</small></button>'
 }
+function titleEvidence(hubs,lists){
+ if(!lists||!lists.some(v=>v.length))return '';
+ return '<details class="evidence"><summary>'+L('View matching titles','查看命中的论文标题')+'</summary>'+
+ lists.map((docs,j)=>'<details><summary>'+nameOf(hubs[j])+' · '+docs.length+'</summary><ol>'+
+ docs.map(([title,hit,doi])=>'<li>'+(doi&&/^10[.][0-9]+[/]/.test(doi)?'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/'+esc(encodeURI(doi).replaceAll('#','%23').replaceAll('?','%3F'))+'">'+esc(title)+' ↗</a>':esc(title))+'<small>'+esc(hit.replaceAll(' | ',' · '))+'</small></li>').join('')+'</ol></details>').join('')+'</details>'
+}
+// Subset a fixed 5-by-5 band without changing the fitted communities.
+let smallBoth;
+function smallRolePairs(){
+ if(!smallBoth){
+   const status=new Uint8Array(P.length);
+   for(const [a,b,v] of layers())if(a<=2&&b<=2)
+     for(let i=0;i<v.length;i++)status[v[i]]|=(i%(a+b)<a?1:2);
+   smallBoth=status;
+ }
+ return smallBoth;
+}
+function localLink(r,id){
+ const opt={r:'ZUV'[r]};if(id!=null)opt.author=P[id][1];
+ return '<a class="tour" href="'+addr('local',opt)+'">'+ic('scatter',16)+L('Small Full vs. large SCALE','小图 Full 对比大图 SCALE')+ic('arrow',16)+'</a>'
+}
 function rail(){
  const {r,k,id,flow,space}=view,flowMap=r&&!space,group=G[r][k];
  let str='';
  if(id==null&&!k&&!flow){
  let total=G[r].slice(1).reduce((n,g)=>n+g[1],0);
- str='<div class="kicker"><span class="spark"></span>2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
- '<div class="metrics">'+measure(fmt(!r?23708:flowMap?20854:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?165684:23848),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
+ str='<div class="kicker"><span class="spark"></span>v2.0.0 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
+ '<div class="metrics">'+measure(fmt(!r?22781:flowMap?19865:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?167298:23821),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
+ str+=localLink(r);
  if(flowMap)str+='<div class="seg roleSwitch">'+[1,2].map(j=>'<button data-rr="'+j+'" class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
  str+='<div class="between tablehead"><span>'+L('Community','社区主题')+'</span><span>'+L('Authors','作者数')+'</span></div><div class="groupList">'+G[r].slice(1).map((g,i)=>groupRow(r,i+1,g[1])).join('')+'</div>';
  str+='<p class="note">'+(space?L('Gray points belong to smaller groups.','灰点属于其余小组。'):flowMap?L('Bands show the same authors in both roles. Select a band to see who they are.','色带连接同一批作者。点击色带查看成员。'):L('Showing '+fmt(total)+' authors in the 11 largest groups.','展示 11 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
@@ -44,12 +66,16 @@ function rail(){
  if(flow){
   let [u,v]=flow,items=full[1].filter(i=>info(i,1)[2]===u&&info(i,2)?.[2]===v);
   items.sort((a,b)=>info(b,1)[4]+info(b,2)[4]-info(a,1)[4]-info(a,2)[4]);
-  str+='<div class="kicker">'+L('Role overlap','角色交集')+'</div><h2>'+fmt(items.length)+L(' authors',' 位作者')+'</h2><div class="route">'+dot(1,u)+topic(1,u)+'<br>'+ic('arrow',15)+' '+dot(2,v)+topic(2,v)+'</div><p>'+pc(items.length/flows[u-1].reduce((a,b)=>a+b,0))+L(' of the cited group shown here appear in this citing group.',' 的该组被引作者在施引时进入此组。')+'</p><div class="tablehead">'+L('By combined peer count','按两侧同行数之和排序')+'</div><div id="memberList"></div>';
-  window.flowMembers=items;
+  const active=smallRolePairs(),subset=items.filter(i=>active[i]===3);
+  const comparison='<div class="cutoff"><div class="between"><b>'+L('Active in both roles','两侧均活跃')+'</b><span id="subsetSize">'+fmt(subset.length)+' / '+fmt(items.length)+'</span></div>'+
+  '<p>'+L('At most two authors per side retain ','两端最多各两人时，仍可观察到这批作者中的 ')+pc(subset.length/items.length)+L(' of these authors in both roles. Full-fit groups stay fixed.',' 在两侧都活跃。保持全图分组不变。')+'</p>'+
+  '<div class="seg">'+[false,true].map(flag=>'<button data-subset="'+Number(flag)+'" aria-pressed="'+(view.extra===flag)+'" class="'+(view.extra===flag?'chosen':'')+'">'+(flag?L('2 × 2 only','仅看 2 × 2'):L('All 5 × 5','全部 5 × 5'))+'</button>').join('')+'</div></div>';
+  str+='<div class="kicker">'+L('Role overlap','角色交集')+'</div><h2>'+fmt(items.length)+L(' authors',' 位作者')+'</h2><div class="route">'+dot(1,u)+topic(1,u)+'<br>'+ic('arrow',15)+' '+dot(2,v)+topic(2,v)+'</div><p>'+pc(items.length/flows[u-1].reduce((a,b)=>a+b,0))+L(' of the cited group shown here appear in this citing group.',' 的该组被引作者在施引时进入此组。')+'</p>'+comparison+'<div class="tablehead">'+L('By total peers at 5 × 5','按 5 × 5 两侧同行数之和排序')+'</div><div id="memberList"></div>';
+  window.flowMembers=view.extra?subset:items;
  }else if(id!=null){
-  const a=info(id,r),b=S[r][id],g=a?.[2],has=!!a;
+  const a=info(id,r),g=a?.[2],has=!!a;
   const inMap=has&&(!r?!!coord[id]:G[r][g]);
-  str+='<div class="kicker">'+role(r)+' · '+L('Author','作者')+'</div><h2>'+nameOf(id)+'</h2><div class="identity">#'+esc(P[id][1].slice(-8))+(P[id][2]?' &nbsp; / &nbsp; '+L('233 roster','233 人名单'):'')+'</div>';
+  str+='<div class="kicker">'+role(r)+' · '+L('Author','作者')+'</div><h2>'+nameOf(id)+'</h2><div class="identity">#'+esc(P[id][1].slice(-8))+'</div>';
   if(has){
    str+=G[r][g]?groupRow(r,g,G[r][g][1]):'<p>'+topic(r,g)+'</p>';
    str+='<div class="metrics">'+measure(fmt(a[3]),r?L('Hyperedges','超边数'):L('Teams','团队数'))+measure(fmt(a[4]),roleN(r))+'</div>';
@@ -57,7 +83,9 @@ function rail(){
    str+='<div class="coords"><span>'+L('Latent position','潜在坐标')+'</span><code>'+a[0].toFixed(2)+', '+a[1].toFixed(2)+'</code></div>';
   }else str+='<p>'+L('No recorded hyperedges in this role.','当前角色下没有超边记录。')+'</p>';
   str+='<div class="seg roleSwitch">'+[0,1,2].map(j=>'<button data-side="'+j+'" '+(!info(id,j)?'disabled':'')+' class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
-  if(P[id][2])str+='<a class="tour" href="'+addr('compare',{author:P[id][1],r:'ZUV'[r],...(!b?{more:1}:{})})+'">'+L('Compare both fits','对比两次拟合')+ic('arrow',17)+'</a>';
+  const entry=Object.keys(window.CSCN.local).find(c=>c[0]==='ZUV'[r]&&window.CSCN.local[c].people.some(a=>a.i===id));
+  if(entry)str+=localLink(r,id);
+  if(has)str+='<a class="tour" href="'+addr('compare',{author:P[id][1],r:'ZUV'[r]})+'">'+L('Compare team sizes','对比团队规模')+ic('arrow',17)+'</a>';
   if(has){
    let nearest;
    if(!r&&!space){
@@ -69,20 +97,19 @@ function rail(){
    str+='<div class="tablehead">'+(!r&&!space?L('Frequent coauthors','常合作的作者'):L('Nearest in latent space','潜在空间近邻'))+'</div>'+nearest.join('');
   }
  }else if(group){
-  const [title,n,missing,roster,hubs,phrase,users,local,evidence]=group;
+  const [title,n,missing,limited,hubs,field,total,local,evidence,examples]=group;
   const [inside,eligible,outside,other]=evidence;
-  const supported=shared[r].filter(i=>info(i,r)[2]===k).length;
   str+='<div class="kicker">'+dot(r,k)+' '+('ZUV'[r])+k+' · '+role(r)+'</div><h2>'+topic(r,k)+'</h2><div class="metrics">'+measure(fmt(n),L('Members','成员'))+measure(pc(n/full[r].length),L('Of active authors','占活跃作者'))+'</div>'+
   '<div class="tablehead">'+L('Papers without either hub','去掉两位枢纽的论文后')+'</div>'+
   '<p>'+L('Among authors with papers left, <b>'+pc(inside/eligible)+'</b> in this group ('+fmt(inside)+' of '+fmt(eligible)+') used terms from this field in a title, compared with <b>'+pc(outside/other)+'</b> elsewhere.', '在仍有论文的作者中，组内 <b>'+pc(inside/eligible)+'</b>（'+fmt(inside)+' / '+fmt(eligible)+'）的标题含该方向的词，组外为 <b>'+pc(outside/other)+'</b>。')+'</p>'+
   '<div class="tablehead">'+L('Hubs · matching titles / total','枢纽作者 · 命中标题数 / 总篇数')+'</div>'+hubs.map((i,j)=>personLink(i,r,evidence[4+2*j]+' / '+evidence[5+2*j])).join('')+
-  '<p>'+L('For example, “'+esc(phrase)+'” appears in titles by '+fmt(users)+' of the '+fmt(n)+' members, including all papers.', '以具体词组 “'+esc(phrase)+'” 为例，计入所有论文后，'+fmt(n)+' 位成员中有 '+fmt(users)+' 位的标题用过该词组。')+'</p>'+
+  localLink(r)+titleEvidence(hubs,examples)+
   '<div class="tablehead">'+L('What gets left out?','哪些作者会消失？')+'</div><h2 class="figure" style="color:'+cols(r,k)+'">'+pc(missing/n)+'</h2><p>'+L('of these authors have no '+(r?'citation with at most two authors per side.':'two-author team.'),'的成员没有'+(r?'两侧均不超过两人的引用记录。':'两人合作记录。'))+'</p>'+
-  (roster?'<p>'+L('Only complete teams inside the roster keep ','完整团队小图中，名单内该组活跃人数为 ')+'<b>'+supported+' / '+roster+'</b>'+L(' active in this role.','。')+'</p>':'');
+  '<p>'+L('Members keep '+pc(limited/total)+' of their combined contacts at that limit. Each contact is counted once per member.', '这个人数上限下，成员合计保留 '+pc(limited/total)+' 的联系。每位成员的联系人分别去重。')+'</p>';
   if(r&&flowMap){
     str+='<button class="tour" data-latent="'+r+'">'+L('See latent positions','查看潜在位置')+ic('arrow',16)+'</button><div class="tablehead">'+L('Shared with the '+(r===1?'citing':'cited')+' side',r===1?'对应施引端':'对应被引端')+'</div>';
-    for(let j=1;j<=9;j++){
-     const u=r===1?k:j,v=r===1?j:k;
+    for(let j=1;j<=flowN;j++){
+     const u=r===1?k:j,v=r===1?j:k;if(!flows[u-1][v-1])continue;
      str+='<a class="groupRow" href="'+addr('citations',{r:'ZUV'[r],flow:u+'-'+v})+'">'+dot(3-r,j)+'<span>'+topic(3-r,j)+'</span><small>'+fmt(flows[u-1][v-1])+'</small></a>'
     }
   }
@@ -90,6 +117,11 @@ function rail(){
  }
  $('rail').innerHTML=str;
  if(flow){
+  $$('[data-subset]').forEach(el=>el.onclick=()=>{
+    view.extra=el.dataset.subset==='1';syncUrl();rail();
+    document.querySelector('[data-subset="'+el.dataset.subset+'"]').focus({preventScroll:true});
+  });
+  if(!window.flowMembers.length)$('memberList').textContent=L('Nobody in this band remains active in both roles.','此色带中没有作者在此限制下仍活跃于两侧。');
   let per=0;
   function more(){const a=window.flowMembers;const sl=a.slice(per,per+30);per+=30;
    $('morePeople')?.remove();$('memberList').insertAdjacentHTML('beforeend',sl.map(i=>personLink(i,r,fmt(info(i,1)[4]+info(i,2)[4]))).join('')+(per<a.length?'<button id="morePeople" class="tour">'+L('Show more','显示更多')+'</button>':''));if($('morePeople'))$('morePeople').onclick=more}
@@ -308,7 +340,7 @@ function flowCanvas(){
  function build(){
   const W=wrap.clientWidth,H=wrap.clientHeight;if(!W||!H)return;
   const compact=W<790,sm=W<520,fs=sm?10:compact?11.5:Math.min(13,W*.0146), margin=sm?50:compact?62:Math.min(242,W*.28);
-  const x=margin,y=W-margin,bend=(y-x)*.455,pad=sm?90:113,step=(H-pad-(sm?38:70))/9;
+  const x=margin,y=W-margin,bend=(y-x)*.455,pad=sm?90:113,step=(H-pad-(sm?38:70))/flowN;
   const cy=k=>pad+(k+.5)*step,unit=.79*step/Math.max(...denom[1],...denom[2]);
   const top=(j,i)=>cy(i)-denom[j][i]*unit/2;
   let svg='<svg role="group" aria-label="'+L('Authors by citation role','双侧作者流向')+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
@@ -318,8 +350,9 @@ function flowCanvas(){
   }
   svg+='<text class="svgHeader" x="'+W/2+'" y="'+(pad-15)+'" text-anchor="middle" font-size="'+fs+'">'+fmt(both)+L(' authors in both roles',' 位双侧作者')+'</text>';
   let diag='',off='',nodes='',labels='';
-  for(let i=0;i<9;i++){
-   for(let j=0;j<9;j++){
+  for(let i=0;i<flowN;i++){
+   for(let j=0;j<flowN;j++){
+    if(!flows[i][j])continue;
     const h=flows[i][j]*unit,ya=top(1,i)+flows[i].slice(0,j).reduce((a,b)=>a+b,0)*unit,yb=top(2,j)+flows.slice(0,i).reduce((a,b)=>a+b[j],0)*unit;
     const path='M'+x+','+ya+' C'+(x+bend)+','+ya+' '+(y-bend)+','+yb+' '+y+','+yb;
     const line='<path tabindex="0" role="button" aria-label="'+topic(1,i+1)+' → '+topic(2,j+1)+' · '+flows[i][j]+'" data-flow="'+(i+1)+'-'+(j+1)+'" d="'+path+' v'+h+' C'+(y-bend)+','+(yb+h)+' '+(x+bend)+','+(ya+h)+' '+x+','+(ya+h)+'Z" fill="'+cols(1,i+1)+'" opacity="'+(i===j?.56:.28)+'"/>';
@@ -331,7 +364,7 @@ function flowCanvas(){
    }
    for(let j=1;j<=2;j++){
     let left=j===1,num=denom[j][i],X=left?x:y,g=i+1,c=cols(j,g),tx=X+(left?-17:17),u='ZUV'[j]+g;
-    nodes+='<g class="node" data-side="'+j+'" data-gr="'+g+'" tabindex="0" role="button" aria-label="'+role(j)+' '+topic(j,g)+'" fill="'+c+'"><rect rx="2" x="'+(left?X-7:X)+'" y="'+top(j,i)+'" width="7" height="'+num*unit+'"/><text x="'+tx+'" y="'+(cy(i)-2)+'" font-size="'+fs+'" font-weight="600" text-anchor="'+(left?'end':'start')+'">'+(compact?u:topic(j,g))+'</text><text x="'+tx+'" y="'+(cy(i)+fs+2)+'" font-size="'+(sm?8.8:fs-1)+'" fill="#b1c0d6" text-anchor="'+(left?'end':'start')+'">'+fmt(num)+'</text></g>';
+    nodes+='<g class="node" data-side="'+j+'" data-gr="'+g+'" tabindex="0" role="button" aria-label="'+role(j)+' '+topic(j,g)+'" fill="'+c+'"><rect rx="2" x="'+(left?X-7:X)+'" y="'+top(j,i)+'" width="7" height="'+num*unit+'"/><text x="'+tx+'" y="'+(cy(i)-2)+'" font-size="'+fs+'" font-weight="600" text-anchor="'+(left?'end':'start')+'">'+(compact||topic(j,g).length*fs*.56+25>margin?u:topic(j,g))+'</text><text x="'+tx+'" y="'+(cy(i)+fs+2)+'" font-size="'+(sm?8.8:fs-1)+'" fill="#b1c0d6" text-anchor="'+(left?'end':'start')+'">'+fmt(num)+'</text></g>';
    }
   }
   wrap.innerHTML=svg+diag+off+labels+nodes+'</svg>';
@@ -344,7 +377,7 @@ function flowCanvas(){
     }
   }
   const au=view.id!=null?info(view.id,1)?.[2]:null,av=view.id!=null?info(view.id,2)?.[2]:null;
-  const restore=()=>light(view.k?r:0,view.k,view.flow||(au&&av&&au<10&&av<10?[au,av]:null));
+  const restore=()=>light(view.k?r:0,view.k,view.flow||(au&&av&&au<=flowN&&av<=flowN?[au,av]:null));
   drawCurrent=k=>k?light(r,k):restore();restore();
   for(const el of q){
    const [u,v]=el.dataset.flow.split('-').map(Number);
@@ -363,7 +396,7 @@ function flowCanvas(){
    const s=+el.dataset.side,k=+el.dataset.gr;
    el.onpointerenter=()=>light(s,k);el.onpointermove=e=>showTip(e,'<b>'+topic(s,k)+'</b><span>'+nameOf(G[s][k][4][0])+' · '+nameOf(G[s][k][4][1])+'</span>');
    el.onpointerleave=()=>{showTip();restore()};
-   el.onclick=()=>groupSelect(s,k);el.onkeydown=e=>{if(e.key==='Enter')el.click()}
+   el.onclick=()=>groupSelect(s,k);el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}
   })
  }
  const ob=new ResizeObserver(build);ob.observe(wrap);build();dispose=()=>ob.disconnect()
