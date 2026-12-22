@@ -1,0 +1,167 @@
+{
+  "semi": {
+    "en": "Semiparametric models",
+    "zh": "半参数模型",
+    "pattern": "semiparametric|semi parametric|partially linear|varying coefficient|single index|partially additive|linear transformation models?|proportional hazards?|accelerated failure time|additive hazards?"
+  },
+  "repeated": {
+    "en": "Longitudinal data & measurement error",
+    "zh": "纵向数据与测量误差",
+    "pattern": "longitudinal|mixed effects?|random effects?|measurement errors?|errors in variables|repeated measures|clustered data|correlated data|within subject|time dependent covariates?"
+  },
+  "survival": {
+    "en": "Survival analysis",
+    "zh": "生存分析",
+    "pattern": "survival|censored|censoring|competing risks?|event history|hazards?|failure times?|recurrent events?|time to event|cure models?"
+  },
+  "clinical": {
+    "en": "Clinical trials",
+    "zh": "临床试验",
+    "pattern": "clinical trials?|randomi[sz]ed trials?|randomi[sz]ed clinical|randomi[sz]ation|dose finding|phase (i|ii|iii|1|2|3)|trial design|group sequential|sample size|toxicity"
+  },
+  "causal": {
+    "en": "Causal inference",
+    "zh": "因果推断",
+    "pattern": "causal\\w*|confound\\w*|treatments?|mediation|instrumental variables?|propensity|potential outcomes?|interventions?|treatment regimes?|individualized|personalized|randomized|randomised|policy evaluation|observational stud\\w*|randomi[sz]ed trials?|interference|doubly robust|inverse probability|matching estimators?|sensitivity analysis"
+  },
+  "public": {
+    "en": "Public health",
+    "zh": "公共卫生",
+    "pattern": "public health|health care|healthcare|epidemiolog\\w*|prevalence|incidence|cohort|disease mapping|meta analys\\w*|meta analyti\\w*|meta regression|systematic reviews?|evidence synthesis|pooled analysis|surveillance|mortality|disease risk|case control|confound\\w*|hiv|pandemic\\w*|covid\\w*|environmental health|air pollution"
+  },
+  "epi": {
+    "en": "Infectious diseases",
+    "zh": "传染病研究",
+    "pattern": "infectio\\w*|epidemic\\w*|pandemic\\w*|influenza|sars|covid|hiv|malaria|vaccine\\w*|transmission|outbreak\\w*|viruses|virus|viral|pathogens?|phylogen\\w*|coronavirus\\w*"
+  },
+  "health": {
+    "en": "Biostatistics",
+    "zh": "生物统计",
+    "pattern": "patients?|clinical|trials?|treatments?|survival|censored|censoring|case control|epidemiolog\\w*|cancer|disease[s]?|health\\w*|mortality|diagnos\\w*|medical|biomarkers?|prognos\\w*|drug[s]?|risk[s]?|failure time|exposures?|pollution|randomized|randomised|causal\\w*|confound\\w*|interventions?|vaccine\\w*|infectio\\w*|covid|hiv|hospital[s]?|screening tests?|dose[s]?|competing risks?|meta analys\\w*|evidence synthesis|meta regression|meta analyti\\w*|healthcare|health care|systematic review\\w*"
+  },
+  "gen": {
+    "en": "Computational biology",
+    "zh": "计算生物学",
+    "pattern": "genom\\w*|genetic\\w*|genotyp\\w*|genes?|dna|rna|expression|sequenc(?:ing|ed)|single cells?|epigen\\w*|microbi\\w*|microarrays?|chip chip|proteom\\w*|metabolom\\w*|transcript\\w*|methylation|mutations?|gwas|chromatin|snp[s]?|phenotyp\\w*|qtl[s]?|eqtl[s]?|molecular"
+  },
+  "omics": {
+    "en": "Genomics",
+    "zh": "基因组学",
+    "pattern": "genom\\w*|genetic\\w*|genotyp\\w*|genes?|dna|rna|gene expression|sequenc\\w*|single cell\\w*|epigen\\w*|transcript\\w*|methylation|gwas|chromatin|snp\\w*|qtl\\w*|eqtl\\w*"
+  },
+  "learn": {
+    "en": "Machine learning",
+    "zh": "机器学习",
+    "pattern": "learn(?:ing|ers?)|kernels?|neural|neural networks?|classification|classifiers?|prediction|predictive|deep|reinforcement|graphical models?|bandits?|support vector|gradient|optim(?:ization|isation)|convex|stochastic approximation|clustering|machine learning"
+  },
+  "neural": {
+    "en": "Deep learning",
+    "zh": "深度学习",
+    "pattern": "deep learning|deep neural|neural networks?|transformers?|generative adversarial|convolutional|deep reinforcement|deep networks?|representation learning|autoencoders?"
+  },
+  "alg": {
+    "en": "Stochastic algorithms",
+    "zh": "随机算法",
+    "pattern": "stochastic approximation|stochastic gradient\\w*|stochastic algorithms?|gradient\\w*|stochastic optimi\\w*|random\\w* algorithm\\w*|descent|accelerated methods?|iterative algorithms?|langevin|sampling algorithms?|stochastic methods?|convergence of|convergence rate\\w*|rates of convergence|monte carlo|markov chains?"
+  },
+  "opt": {
+    "en": "Optimization",
+    "zh": "最优化",
+    "pattern": "optimi[sz]\\w*|convex\\w*|proximal|stochastic gradient\\w*|coordinate descent|gradient\\w*|first order methods?|variational inequalities|saddle point|primal dual|conjugate gradient"
+  },
+  "rates": {
+    "en": "Statistical theory",
+    "zh": "统计理论",
+    "pattern": "asymptotic\\w*|non asymptotic\\w*|nonasymptotic\\w*|adaptive estimation|optimal rates?|efficien\\w*|consisten\\w*|convergence|bounds?|minimax|limit theorems?|concentration|inequalit\\w*|weak convergence|empirical processes?|optimality|convergence rates?|rates? of convergence|lower bound\\w*"
+  },
+  "nonparam": {
+    "en": "Nonparametric methods",
+    "zh": "非参数方法",
+    "pattern": "nonparametric\\w*|non parametric\\w*|smoothing|bandwidth\\w*|kernel\\w*|splines?|deconvolution|density estimation|local polynomial\\w*|local linear|bootstrap\\w*|goodness of fit|lack of fit|rank based|rank tests?|empirical likelihood"
+  },
+  "function": {
+    "en": "Functional data",
+    "zh": "函数型数据",
+    "pattern": "functional data|functional (linear|principal|regression|time|model\\w*|analysis|response\\w*|covariate\\w*|predictor\\w*|connectivity)|functional and|function on|scalar on function|functional|curve\\w*|trajector\\w*|spline\\w*|additive models?|longitudinal data|smooth\\w*"
+  },
+  "image": {
+    "en": "Imaging & signals",
+    "zh": "成像与信号",
+    "pattern": "imag\\w*|neuro\\w*|brain|fmri|mri|magnetic resonance|component analysis|principal components?|factor models?|latent factors?|factor analysis|factorization|signals?|tensor[s]?|matrix factorization|electroencephalo\\w*|eeg"
+  },
+  "time": {
+    "en": "Time series & change points",
+    "zh": "时间序列与变点",
+    "pattern": "time series|autoregress\\w*|volatility|time varying|long memory|temporal|spatiotemporal|stationar\\w*|nonstationar\\w*|change points?|changepoints?|serial|spectral density|stochastic processes|dependent data|arch|garch|unit roots?|cointegrat\\w*|forecast\\w*|dynamic[s]?|markov switching|moving average|dependence|autocorrelation|dependent observations"
+  },
+  "econ": {
+    "en": "Econometrics",
+    "zh": "计量经济学",
+    "pattern": "panel data|panel models?|panel regression|econom\\w*|instrumental variables?|gmm|endogen\\w*|financial|volatility|cointegrat\\w*|heteros[ck]edastic\\w*|discontinuity|quantile[s]?|differences in differences|difference in differences|capital|wages?|labor|labour|prices?|markets?|returns|stocks?|causal effects?|treatment effects?|macroecono\\w*|microstructure|high frequency|vector autoregress\\w*|identification|instruments?|fixed effects?|counterfactual\\w*|generalized method of moments|generalised method of moments|tobit|bond prices?|bond risk|portfolios?|asset pricing|price indices|exchange rates?|macroeconomic\\w*"
+  },
+  "bayes": {
+    "en": "Bayesian modeling",
+    "zh": "贝叶斯建模",
+    "pattern": "bayes\\w*|priors?|posterior\\w*|dirichlet\\w*|hierarchical models?|hierarchical modeling|gaussian processes?|shrinkage priors?"
+  },
+  "mc": {
+    "en": "Bayesian computation",
+    "zh": "贝叶斯计算",
+    "pattern": "monte carlo|markov chain\\w*|mcmc|particle\\w*|gibbs sampl\\w*|gibbs algorithm\\w*|sequential importance|metropolis\\w*|importance sampl\\w*|rejection sampl\\w*|hamiltonian|sampling algorithms?|langevin|sequential sampl\\w*|approximate bayesian computation|variational inference|variational approximation\\w*|inla|laplace approximation\\w*|auxiliary mixture sampling|quadrature|posterior computation|computational bayes\\w*"
+  },
+  "space": {
+    "en": "Spatial statistics",
+    "zh": "空间统计",
+    "pattern": "spatial\\w*|spatio\\w*|space time|geo\\w*statistic\\w*|krig\\w*|point processes?|point patterns?|random fields?|gaussian fields?|conditional autoregressive|areal|spatial extremes?"
+  },
+  "high": {
+    "en": "High-dimensional data",
+    "zh": "高维数据",
+    "pattern": "high dimensional|high dimension\\w*|ultra\\w* dimensional|large scale|high dimension|spars\\w*|lasso|regulari[sz]\\w*|shrinkage|penali[zs]\\w*|variable selection|feature selection|feature screening|feature extraction|multiple testing|multiple tests|false discover\\w*|graphical models?|low rank|large covariance|precision matri\\w*|covariance matri\\w*|dimensionality|dimension reduction|factor models?|large matrices|large dimensional|principal components?"
+  },
+  "sparse": {
+    "en": "Sparse models",
+    "zh": "稀疏建模",
+    "pattern": "variable selection|feature selection|lasso|spars\\w*|penali[sz]\\w*|regulari[sz]ation|shrinkage|low rank|precision matrix|low dimensional structures?"
+  },
+  "multiple": {
+    "en": "Multiple testing",
+    "zh": "多重检验",
+    "pattern": "multiple test\\w*|multiple comparisons?|false discover\\w*|fdr|large scale testing|simultaneous tests?|multiple hypothesis|multiple hypotheses|familywise|family wise"
+  },
+  "network": {
+    "en": "Network analysis",
+    "zh": "网络分析",
+    "pattern": "social network\\w*|network data|network models?|network analysis|graph\\w* models?|graphical|community detect\\w*|stochastic block|random graph\\w*|causal graph\\w*|network inference|graphon\\w*|directed acyclic"
+  },
+  "survey": {
+    "en": "Survey sampling",
+    "zh": "调查抽样",
+    "pattern": "survey\\w*|small area[s]?|population\\w*|capture\\w*|recapture\\w*|census|nonresponse|non response|finite populations?|sample survey|sampling design\\w*|record linkage|abundance"
+  },
+  "mix": {
+    "en": "Mixture models",
+    "zh": "混合模型",
+    "pattern": "mixtures?|clustering|latent classes|latent|latent space|hidden markov|model based classif\\w*|discriminant analysis|classification|finite mixture"
+  },
+  "design": {
+    "en": "Experimental design",
+    "zh": "试验设计",
+    "pattern": "design of experiments?|experimental designs?|factorial designs?|computer experiments?|optimal designs?|optimal experimental|designs? for|response surface|latin hypercube|space filling|fractional factorial|block design\\w*"
+  },
+  "spLong": {
+    "en": "Spatial & longitudinal data",
+    "zh": "空间与纵向数据",
+    "pattern": "spatial\\w*|spatio\\w*|space time|geo\\w*statistic\\w*|krig\\w*|point processes?|point patterns?|random fields?|gaussian fields?|conditional autoregressive|areal|spatial extremes?|longitudinal|repeated measures?|serial correlation|clustered data|correlated (data|observations|outcomes|responses|measurements)|within subject"
+  },
+  "spPred": {
+    "en": "Spatial data & forecasting",
+    "zh": "空间数据与预测",
+    "pattern": "spatial\\w*|spatio\\w*|space time|geo\\w*statistic\\w*|krig\\w*|point processes?|point patterns?|random fields?|gaussian fields?|conditional autoregressive|areal|spatial extremes?|forecast\\w*|prediction intervals?|predictive distributions?|weather|climate|precipitation|wind|rainfall|probabilistic prediction|ensemble prediction|scoring rules?"
+  },
+  "tests": {
+    "en": "Testing & confidence sets",
+    "zh": "检验与置信集",
+    "pattern": "test(?:s|ing)?|false discovery|false discoveries|familywise|p values?|confidence (?:bands?|sets?|regions?|intervals?)|multiple comparisons?|significance|type i errors?|goodness of fit|simultaneous inference|hypothes(?:is|es)"
+  }
+}

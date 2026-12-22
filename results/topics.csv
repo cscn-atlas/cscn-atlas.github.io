@@ -4,9 +4,9 @@ Z,2,2679,1278,19276,3379,High-dimensional data
 Z,3,2584,2010,25412,840,Computational biology
 Z,4,1855,619,9751,2909,Nonparametric methods
 Z,5,1659,864,9527,1568,Bayesian computation
-Z,6,1562,822,10502,1597,Biostatistics
-Z,7,1552,840,10859,1469,Biostatistics
-Z,8,1426,810,9747,1344,Spatial statistics
+Z,6,1562,822,10502,1597,Survival analysis
+Z,7,1552,840,10859,1469,Causal inference
+Z,8,1426,810,9747,1344,Spatial & longitudinal data
 Z,9,1226,532,6155,1401,Statistical theory
 Z,10,751,423,4795,630,Functional data
 U,1,2968,1580,174301,36602,High-dimensional data
@@ -14,16 +14,16 @@ U,2,3079,1682,102027,19388,Bayesian modeling
 U,3,2788,1572,90304,15869,Biostatistics
 U,4,1444,914,41510,4563,Computational biology
 U,5,1651,547,65622,21580,Econometrics
-U,6,1623,798,42603,9667,Spatial statistics
+U,6,1623,798,42603,9667,Spatial data & forecasting
 U,7,1511,823,56899,10777,Functional data
-U,8,583,252,19523,5434,Statistical theory
+U,8,583,252,19523,5434,Testing & confidence sets
 U,9,479,219,8205,2417,Survey sampling
 V,1,2927,1036,169928,34612,High-dimensional data
 V,2,2747,1193,101030,20329,Bayesian modeling
 V,3,2653,1203,94616,16154,Biostatistics
 V,4,2039,1246,40531,4465,Computational biology
 V,5,1514,298,67982,22239,Time series & change points
-V,6,1482,572,44327,10002,Spatial statistics
+V,6,1482,572,44327,10002,Spatial data & forecasting
 V,7,1488,611,57804,11523,Functional data
-V,8,519,172,17143,4690,Statistical theory
+V,8,519,172,17143,4690,Testing & confidence sets
 V,9,438,168,8695,2326,Survey sampling

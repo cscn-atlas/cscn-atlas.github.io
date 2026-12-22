@@ -239,3 +239,11 @@ footer{display:flex;justify-content:space-between;color:#91a2b8;font-size:12.5px
 .revealCase small{display:block;color:#bcd3df;font-weight:400;font-size:13px}
 .revealCase p{font-size:15px;max-width:640px;margin:7px 0}
 @media(max-width:800px){.revealCase{display:block}.revealCase .tour{width:100%;margin-top:8px;max-width:none}}
+
+.groupRow .groupCode{flex:0 0 24px;font-size:11.5px;font-weight:600;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.groupRow{gap:7px;align-items:center}
+#rail a.tour+.roleSwitch{margin-top:12px}
+.route .groupCode{display:inline-block;width:24px}
+.groupName{min-width:0;text-wrap:pretty}
+.relatedField{font-size:13px;color:var(--slate);line-height:1.55}
+.relatedField a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}

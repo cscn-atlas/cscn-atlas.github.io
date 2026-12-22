@@ -3,6 +3,7 @@ import argparse, base64, csv, json
 from pathlib import Path
 from collections import Counter
 import numpy as np
+from themes import verify, match, VOCAB, select
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('analysis',type=Path,help='SCALE output with prepared and results subdirectories')
@@ -33,7 +34,25 @@ assert sum(p[2] for p in people)==52
 groups=[[None] for r in 'ZUV']
 hub=read('hubs')
 labels={r['group']:r for r in read('theme-summary')}
+verify(root/'results')
 titles=read('theme-titles')
+for row in titles:
+    assert ' | '.join(match(row['title'],labels[row['group']]['key'])) == row['matches']
+# Link related groups only when refinement changes the highest scoring broad topic.
+refinements={}
+candidates=read('theme-scores')
+for role in 'ZUV':
+    options={g:[] for g in labels if g.startswith(role)}
+    for row in candidates:
+        if row['group'] in options:
+            numeric={k:float(row[k]) for k in ('h1','h2','total1','total2','score','lift','difference')}
+            options[row['group']].append(dict(numeric,key=row['key']))
+    broad=select(options,refine=False)
+    for g,key in broad.items():
+        if key!=labels[g]['key']:
+            others=[int(x[1:]) for x,k in broad.items() if k==key and x!=g]
+            assert others
+            refinements[g]=[VOCAB[key]['en'],VOCAB[key]['zh'],others]
 for t in read('topics'):
     r='ZUV'.index(t['role'])
     assert len(groups[r])==int(t['group'])
@@ -80,7 +99,7 @@ assert sum(v[2] for v in directed)==167298
 for j,v in enumerate(visits):
     p=people[j%n][4+j//n]
     assert v==(p[3] if p else 0)
-data=dict(version='2.0.0',people=people,groups=groups,flows=flows,
+data=dict(version='2.0.0',people=people,groups=groups,flows=flows,refinements=refinements,
      caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
      orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
 local={}

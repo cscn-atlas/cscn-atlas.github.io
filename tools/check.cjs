@@ -25,6 +25,22 @@ const server=http.createServer((req,res)=>{
  await p.goto(start);await wait('#teamN');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
  assert.equal(await text('#rail .stat strong'),'23,043');
+ for(const [r,n] of [10,9,9].entries()){
+   for(const col of [0,7]){
+     const labels=await p.evaluate(([r,col])=>window.CSCN.groups[r].slice(1).map(v=>v[col].trim().toLowerCase()),[r,col]);
+     assert.equal(new Set(labels).size,n);
+   }
+ }
+ for(const [g,name] of [[6,'Survival analysis'],[7,'Causal inference'],[8,'Spatial & longitudinal data']]){
+   assert.equal(await text('.groupRow[data-k="'+g+'"] .groupName'),name);
+ }
+ await click('.groupRow[data-k="6"]');await wait('.relatedField a');
+ assert.equal(await text('#rail h2'),'Survival analysis');
+ assert.equal(await p.locator('.evidence details li').count(),27);
+ await click('.relatedField a');await wait('.relatedField a[href="#map?group=6"]');
+ assert.equal(await text('#rail h2'),'Causal inference');
+ assert.equal(await p.locator('.evidence details li').count(),81);
+ await click('#return');await wait('.groupList');
  await p.locator('#teamN').press('Home');
  assert.equal(await text('#rail .stat strong'),'10,384');
  assert.equal(await text('#rail .stat+.stat strong'),'10,094');
@@ -35,6 +51,8 @@ const server=http.createServer((req,res)=>{
  const hash=new URL(p.url()).hash;
  await click('#lang');await wait('#teamN');
  assert.equal(new URL(p.url()).hash,hash);assert.equal(await text('#rail h1'),'合作网络');assert.equal(await text('#reset'),'132%');
+ assert.equal(await text('.groupRow[data-k="6"] .groupName'),'生存分析');
+ assert.equal(await text('.groupRow[data-k="7"] .groupName'),'因果推断');
  await click('#fit');await p.locator('#teamN').press('End');
  await click('.groupRow[data-k="1"]');await wait('.evidence');
  await click('.evidence > summary');await click('.evidence details > summary');
@@ -61,6 +79,8 @@ const server=http.createServer((req,res)=>{
  assert.equal(await p.locator('path[data-flow]').count(),await p.evaluate(()=>flows.flat().filter(Boolean).length));
  await click('[data-diag="4"]');await wait('#subsetSize');
  assert.equal(await text('#subsetSize'),'334 / 1,094');
+ assert.match(await text('.route+p'),/1,272.*U4.*86.0%.*V4/);
+ assert.deepEqual(await p.locator('.route .groupCode').allTextContents(),['U4','V4']);
  await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),334);
  await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),334);
  await click('#lang');await wait('#subsetSize');await click('[data-subset="0"]');

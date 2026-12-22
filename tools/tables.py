@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import sys
+from themes import verify
 root=Path(sys.argv[1])
 src=root/'results'
 release=Path(__file__).resolve().parents[1]/'results'
@@ -59,6 +60,6 @@ assert {p.name for p in release.glob('*.csv')}==expected
 assert sum(int(v['both55']) for v in read('coverage'))==12512
 assert sum(int(v['both22']) for v in read('coverage'))==5988
 assert len(read('topics'))==28 and len(read('hubs'))==56
-assert all(int(v['retained'])==5 for v in read('theme-sensitivity'))
+verify(release)
 (release/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n'
     for p in sorted(release.glob('*.csv'))),encoding='ascii')

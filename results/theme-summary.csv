@@ -1,29 +1,29 @@
 group,key,in_hits,in_total,out_hits,out_total,difference,h1,h2,topic,chinese,members,hub1,total1,hub2,total2
 Z1,learn,1924,3009,4870,19989,0.3957810893698413,38,14,Machine learning,机器学习,3053,Michael I. Jordan,100,Bernhard Schölkopf,43
-Z2,high,1089,2622,4314,20357,0.2034145311678529,15,20,High-dimensional data,高维数据,2679,Joseph G. Ibrahim,117,Hongtu Zhu,102
+Z2,high,1082,2622,4093,20357,0.2116010299300132,14,20,High-dimensional data,高维数据,2679,Joseph G. Ibrahim,117,Hongtu Zhu,102
 Z3,gen,2000,2522,2244,20457,0.6833279081318595,36,29,Computational biology,计算生物学,2584,Aviv Regev,43,Rob Knight,32
 Z4,nonparam,581,1810,3203,21183,0.1697883192584067,52,19,Nonparametric methods,非参数方法,1855,Peter Hall,128,Holger Dette,125
 Z5,mc,272,1629,1074,21373,0.1167232876186678,11,26,Bayesian computation,贝叶斯计算,1659,Yee Whye Teh,52,Arnaud Doucet,45
-Z6,health,689,1535,6420,21478,0.1499494217702653,39,23,Biostatistics,生物统计,1562,Jing Qin [568df],98,Xihong Lin,65
-Z7,health,922,1512,6170,21487,0.3226379897972023,40,55,Biostatistics,生物统计,1552,Dylan S. Small,100,Tianxi Cai,98
-Z8,space,374,1374,3182,21604,0.1249104228097282,16,39,Spatial statistics,空间统计,1426,Raymond J. Carroll,129,Marc G. Genton,91
-Z9,rates,369,1209,4054,21817,0.1193925196175586,14,11,Statistical theory,统计理论,1226,Éric Moulines,44,Alexandre B. Tsybakov,33
+Z6,survival,251,1535,1554,21478,0.0911648098061405,18,9,Survival analysis,生存分析,1562,Jing Qin [568df],98,Xihong Lin,65
+Z7,causal,522,1512,2082,21487,0.2483422977791665,66,15,Causal inference,因果推断,1552,Dylan S. Small,100,Tianxi Cai,98
+Z8,spLong,358,1374,2684,21604,0.1363168770029379,17,29,Spatial & longitudinal data,空间与纵向数据,1426,Raymond J. Carroll,129,Marc G. Genton,91
+Z9,rates,352,1209,3600,21817,0.1261407725204084,14,10,Statistical theory,统计理论,1226,Éric Moulines,44,Alexandre B. Tsybakov,33
 Z10,function,205,734,2872,22282,0.1503982760488726,10,32,Functional data,函数型数据,751,Brian Caffo,45,Ciprian M. Crainiceanu,55
-U1,high,1439,2955,2696,13601,0.2887505161298108,21,28,High-dimensional data,高维数据,2968,Trevor Hastie,39,Hui Zou,43
+U1,high,1397,2955,2580,13601,0.2830661028084552,20,28,High-dimensional data,高维数据,2968,Trevor Hastie,39,Hui Zou,43
 U2,bayes,1247,3049,1561,13478,0.2931681822900441,16,90,Bayesian modeling,贝叶斯建模,3079,Michael I. Jordan,84,David B. Dunson,135
 U3,health,1653,2759,2630,13775,0.4082045297718931,55,29,Biostatistics,生物统计,2788,Donglin Zeng,90,Joseph G. Ibrahim,74
 U4,gen,1042,1433,1122,15133,0.6530032456116364,16,3,Computational biology,计算生物学,1444,Matthew Stephens,20,W. Evan Johnson,3
 U5,econ,659,1649,1710,14926,0.2850709548549476,22,11,Econometrics,计量经济学,1651,Victor Chernozhukov,48,Joël L. Horowitz,20
-U6,space,691,1612,1727,14943,0.3130875407607635,8,15,Spatial statistics,空间统计,1623,Adrian E. Raftery,29,Tilmann Gneiting,23
+U6,spPred,566,1612,1201,14943,0.2707445447373302,9,17,Spatial data & forecasting,空间数据与预测,1623,Adrian E. Raftery,29,Tilmann Gneiting,23
 U7,function,606,1499,1601,15039,0.2978129666957527,24,16,Functional data,函数型数据,1511,Peter Hall,110,Raymond J. Carroll,95
-U8,rates,218,579,3170,15991,0.1782747182163887,6,3,Statistical theory,统计理论,583,Richard J. Samworth,43,Bradley Efron,20
+U8,tests,270,579,2324,15991,0.3209894944144423,7,8,Testing & confidence sets,检验与置信集,583,Richard J. Samworth,43,Bradley Efron,20
 U9,survey,192,474,815,16095,0.3544264473989484,23,3,Survey sampling,调查抽样,479,J. N. K. Rao,25,Jiming Jiang,15
-V1,high,1758,2914,2779,13226,0.393178003311005,62,74,High-dimensional data,高维数据,2927,Jianqing Fan,127,Runze Li,109
+V1,high,1716,2914,2667,13226,0.3872329943069852,62,74,High-dimensional data,高维数据,2927,Jianqing Fan,127,Runze Li,109
 V2,bayes,1275,2721,1804,13404,0.3339910382360479,91,6,Bayesian modeling,贝叶斯建模,2747,David B. Dunson,142,Michael I. Jordan,49
 V3,health,1769,2627,3368,13508,0.4240579733996258,65,30,Biostatistics,生物统计,2653,Donglin Zeng,109,Yanyuan Ma,88
 V4,gen,1543,2028,1257,14089,0.6716295869467739,15,20,Computational biology,计算生物学,2039,Joseph G. Ibrahim,70,Xihong Lin,47
 V5,time,819,1503,2671,14631,0.3623525964269942,31,22,Time series & change points,时间序列与变点,1514,Holger Dette,101,Xiaofeng Shao,47
-V6,space,708,1453,2058,14676,0.3470387767378964,48,39,Spatial statistics,空间统计,1482,Brian J. Reich,77,Marc G. Genton,75
+V6,spPred,600,1453,1505,14676,0.3103903691144176,44,35,Spatial data & forecasting,空间数据与预测,1482,Brian J. Reich,77,Marc G. Genton,75
 V7,function,666,1463,1881,14653,0.3268593644015239,20,18,Functional data,函数型数据,1488,Hongtu Zhu,83,Raymond J. Carroll,101
-V8,rates,195,514,3099,15641,0.181244320212989,6,9,Statistical theory,统计理论,519,Richard J. Samworth,46,Bodhisattva Sen,34
+V8,tests,257,514,2593,15641,0.3342177610127229,7,9,Testing & confidence sets,检验与置信集,519,Richard J. Samworth,46,Bodhisattva Sen,34
 V9,survey,220,434,1014,15720,0.4424086256024203,19,6,Survey sampling,调查抽样,438,J. K. Kim,36,Shonosuke Sugasawa,23
