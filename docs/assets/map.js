@@ -30,11 +30,12 @@ function groupCode(r,k){
 }
 function relatedFields(r,k){
  const entry=window.CSCN.refinements?.['ZUV'[r]+k];if(!entry)return '';
- const [en,cn,others]=entry,links=others.map(j=>{
+ const [en,cn,others,changed]=entry,links=others.map(j=>{
   const url=addr(view.page,{group:j,...(r?{r:'ZUV'[r]}:{}),...(view.space?{view:'space'}:{})});
   return '<a href="'+url+'">'+'ZUV'[r]+j+' · '+topic(r,j)+'</a>'
  }).join(L(', ','、'));
- return '<p class="relatedField">'+L('This group and '+links+' both fall under '+en.toLowerCase()+'. Each label shows the strongest qualifying subfield.', '本组与 '+links+' 同属'+cn+'。两组分别按达到门槛且得分最高的子领域命名。')+'</p>'
+ if(!changed)return '<p class="relatedField">'+L('This group and '+links+' both ranked '+en.toLowerCase()+' first. This group keeps that label.', '本组与 '+links+' 的首选方向均为'+cn+'。本组保留首选方向。')+'</p>';
+ return '<p class="relatedField">'+L('The top choice here was '+en.toLowerCase()+', also the top choice for '+links+'. The displayed label is the highest ranked available alternative that meets the coverage requirements.', '本组与 '+links+' 的首选方向均为'+cn+'。这里显示的是可用备选中得分最高且满足全部覆盖要求的方向。')+'</p>'
 }
 function groupRow(r,k,number){
  return '<button class="groupRow" data-k="'+k+'" data-r="'+r+'" style="--hue:'+cols(r,k)+'">'+groupCode(r,k)+'<span class="groupName">'+topic(r,k)+'</span><small>'+fmt(number)+'</small></button>'
@@ -65,8 +66,8 @@ function rail(){
  let str='';
  if(id==null&&!k&&!flow){
  let total=G[r].slice(1).reduce((n,g)=>n+g[1],0);
- str='<div class="kicker"><span class="spark"></span>v2.0.0 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
- '<div class="metrics">'+measure(fmt(!r?23043:flowMap?19865:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?167298:23928),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
+ str='<div class="kicker"><span class="spark"></span>v3.0.0 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
+ '<div class="metrics">'+measure(fmt(!r?23684:flowMap?20499:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?170937:24493),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
  str+='<a class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+L('Play network growth','播放网络扩展')+ic('arrow',16)+'</a>';
  if(flowMap)str+='<div class="seg roleSwitch">'+[1,2].map(j=>'<button data-rr="'+j+'" class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
  str+='<div class="between tablehead"><span>'+L('Community','社区主题')+'</span><span>'+L('Authors','作者数')+'</span></div><div class="groupList">'+G[r].slice(1).map((g,i)=>groupRow(r,i+1,g[1])).join('')+'</div>';

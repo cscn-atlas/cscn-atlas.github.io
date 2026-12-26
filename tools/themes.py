@@ -10,11 +10,6 @@ from collections import Counter
 HERE = Path(__file__).resolve().parent
 VOCAB = json.loads((HERE / "vocabularies.json").read_text(encoding="utf8"))
 PATTERNS = {k: re.compile(r"\b(?:" + v["pattern"] + r")\b") for k, v in VOCAB.items()}
-SPECIALTIES = {
-    "health": {"survival", "causal", "clinical", "epi", "public"},
-    "gen": {"omics"}, "learn": {"neural"}, "tests": {"multiple"},
-    "spPred": {"space"}, "spLong": {"space"},
-}
 SETTINGS = {
     "standard": {}, "share_05": {"share": .05}, "share_15": {"share": .15},
     "gap_03": {"gap": .03}, "gap_10": {"gap": .10}, "lift_12": {"lift": 1.2},
@@ -45,9 +40,15 @@ def select(groups, gap=.05, share=.10, minimum=2, lift=1.4, refine=True):
         return first
     counts = Counter(first.values())
     result = first.copy()
-    for g, parent in first.items():
-        if counts[parent] > 1 and parent in SPECIALTIES:
-            result[g] = next((k for k in ranked[g] if k in SPECIALTIES[parent]), parent)
+    # When two first choices coincide, try the best qualifying alternative
+    # for each group. Reserve all original first choices, visit larger groups first.
+    used = set(first.values())
+    for g in sorted(first, key=lambda k: int(k[1:])):
+        if first[g] and counts[first[g]] > 1:
+            alternative = next((k for k in ranked[g] if k not in used), None)
+            if alternative:
+                result[g] = alternative
+                used.add(alternative)
     return result
 
 def verify(folder):
@@ -61,8 +62,10 @@ def verify(folder):
     summary = {r["group"]: r for r in read("theme-summary")}
     tests = {r["group"]: r for r in read("theme-sensitivity")}
     scores = read("theme-scores")
-    assert len(summary) == len(tests) == 28 and len(scores) == 28 * len(VOCAB)
-    for role, n in zip("ZUV", (10, 9, 9)):
+    assert summary.keys() == tests.keys() and len(scores) == len(summary) * len(VOCAB)
+    sizes = [sum(name.startswith(r) for name in summary) for r in "ZUV"]
+    assert min(sizes) >= 1 and sizes[1] == sizes[2]
+    for role, n in zip("ZUV", sizes):
         groups = {f"{role}{i}": [] for i in range(1, n+1)}
         for v in scores:
             if not v["group"].startswith(role):

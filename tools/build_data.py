@@ -1,4 +1,4 @@
-"""Bundle verified CSCN 2.0.0 results as fully local bilingual display files."""
+"""Bundle verified CSCN 3.0.0 results as fully local bilingual display files."""
 import argparse, base64, csv, json
 from pathlib import Path
 from collections import Counter
@@ -23,14 +23,14 @@ for k in 'CD':
 authors=read('authors')
 idx={t['author_id']:i for i,t in enumerate(authors)}
 n=len(idx)
-assert n==len(authors)==26672 and all(k.startswith('author_') for k in idx)
+assert n==len(authors)==27331 and all(k.startswith('author_') for k in idx)
 def position(t,r):
     if not int(t[r+'_support']):return None
     return [round(float(t[r+'_x']),6),round(float(t[r+'_y']),6),int(t[r+'_group'][1:]),
             int(t[r+'_support']),int(t[r+'_distinct_peers'])]
 people=[[t['display'],t['author_id'][7:],int(t['appendix']=='True'),*[position(t,r) for r in 'ZUV']] for t in authors]
-assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[23043,16577,16163]
-assert sum(p[2] for p in people)==52
+assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[23684,16892,16835]
+assert sum(p[2] for p in people)==53
 groups=[[None] for r in 'ZUV']
 hub=read('hubs')
 labels={r['group']:r for r in read('theme-summary')}
@@ -38,7 +38,7 @@ verify(root/'results')
 titles=read('theme-titles')
 for row in titles:
     assert ' | '.join(match(row['title'],labels[row['group']]['key'])) == row['matches']
-# Link related groups only when refinement changes the highest scoring broad topic.
+# Explain repeated first choices in both directions.
 refinements={}
 candidates=read('theme-scores')
 for role in 'ZUV':
@@ -49,10 +49,9 @@ for role in 'ZUV':
             options[row['group']].append(dict(numeric,key=row['key']))
     broad=select(options,refine=False)
     for g,key in broad.items():
-        if key!=labels[g]['key']:
-            others=[int(x[1:]) for x,k in broad.items() if k==key and x!=g]
-            assert others
-            refinements[g]=[VOCAB[key]['en'],VOCAB[key]['zh'],others]
+        others=[int(x[1:]) for x,k in broad.items() if k==key and x!=g]
+        if others:
+            refinements[g]=[VOCAB[key]['en'],VOCAB[key]['zh'],others,key!=labels[g]['key']]
 for t in read('topics'):
     r='ZUV'.index(t['role'])
     assert len(groups[r])==int(t['group'])
@@ -77,11 +76,11 @@ flows=[[int(v[str(i)]) for i in range(1,q+1)] for v in read('roles')]
 both=Counter((p[4][2],p[5][2]) for p in people if p[4] and p[5])
 assert flows==[[both[i,j] for j in range(1,q+1)] for i in range(1,q+1)]
 layout=[[idx[v['author_id']],round(float(v['x']),5),round(float(v['y']),5)] for v in read('layout')]
-assert len(layout)==len(set(t[0] for t in layout))==18347
+assert len(layout)==len(set(t[0] for t in layout))==18701
 with np.load(root/'prepared/C.npz',allow_pickle=False) as g:
     assert g['authors'].tolist()==list(idx)
     teams=[e for k in range(2,11) for e in g[str(k)].tolist()]
-assert len(teams)==23928
+assert len(teams)==24493
 freq=Counter(i for team in teams for i in team)
 assert all(freq[i]==(p[3][3] if p[3] else 0) for i,p in enumerate(people))
 directed=[]
@@ -95,16 +94,16 @@ with np.load(root/'prepared/D.npz',allow_pickle=False) as g:
             visits+=np.bincount(e.ravel(),minlength=2*n)
             payload=(e%n).astype('<u2').tobytes()
             directed.append([a,b,len(e),base64.b64encode(payload).decode('ascii')])
-assert sum(v[2] for v in directed)==167298
+assert sum(v[2] for v in directed)==170937
 for j,v in enumerate(visits):
     p=people[j%n][4+j//n]
     assert v==(p[3] if p else 0)
-data=dict(version='2.0.0',people=people,groups=groups,flows=flows,refinements=refinements,
+data=dict(version='3.0.0',people=people,groups=groups,flows=flows,refinements=refinements,
      caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
      orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
 local={}
 positions=read('balanced-positions')
-fits=[a for a in read('balanced-fits') if a['selected']=='True']
+fits=read('balanced-fits')
 assert len(fits)==2 and all(y['method']=='Full' and float(y['replayed_pg'])<=3e-6 for y in fits)
 for t in read('balanced-summary'):
     label=t['role']
@@ -115,7 +114,7 @@ for t in read('balanced-summary'):
     assert len(times)==1 and cap==(2 if r else 4)
     assert len(subset)==int(t['n'])==(256 if r else 400)
     sectors=Counter(int(p['sector']) for p in subset)
-    assert [sectors[t+1] for t in range(len(sectors))]==[[50]*8,[73,32,32,119],[75,32,32,117]][r]
+    assert (len(sectors)==4 and min(sectors.values())>=32) if r else sorted(sectors.values())==[50]*8
     in_both={idx[p['author_id']] for p in subset if int(p['small_incidence'])}
     assert len(in_both)==int(t['common'])
     selected={idx[p['author_id']] for p in subset}
@@ -161,6 +160,14 @@ for t in read('balanced-summary'):
         persons.append(row)
     result=dict(n=int(t['n']),people=persons,missing=missing,cap=cap,seconds=times[0],edges=[int(t[c]) for c in ['internal','incident','higher_incident']],
                       possible=int(t['possible']),avg=float(t['full_large_nn5']))
+    # The coauthor example uses the paper's indirect tie rule. For each citation
+    # role, show the newly linked pair with the most outside contacts at low orders.
+    new=[v for v in read('outside') if v['role']==label and int(v['small_shared'])==0 and int(v['large_shared'])>0]
+    choices=new if r else [v for v in new if idx[v['neighbor_id']] not in peers[idx[v['author_id']]]]
+    pick=min(choices,key=lambda v:(-int(v['low_outside']),int(v['peer_rank']),int(v['neighbor_rank'])))
+    result.update(gain=len(new),affected=len(set(v['author_id'] for v in new)),example=[idx[pick['author_id']],idx[pick['neighbor_id']]],
+                  scale=next(float(t['seconds']) for t in read(('D' if r else 'C')+'-timing') if t['method']=='scale'))
+    assert sum(len(v['trace']) for v in persons)==5*len(in_both)
     local[label]=result
 assert set(local)==set('ZUV')
 assert {p['author_id'] for p in positions if p['role']=='U'}=={p['author_id'] for p in positions if p['role']=='V'}

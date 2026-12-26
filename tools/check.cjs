@@ -24,35 +24,39 @@ const server=http.createServer((req,res)=>{
  const nav=async name=>{await click('nav a[href="#'+name+'"]');await wait('body.'+name)};
  await p.goto(start);await wait('#teamN');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
- assert.equal(await text('#rail .stat strong'),'23,043');
- for(const [r,n] of [10,9,9].entries()){
+ assert.equal(await text('#rail .stat strong'),'23,684');
+ assert.equal(await p.evaluate(()=>window.CSCN.version),'3.0.0');
+ assert.equal(await p.evaluate(()=>P.length),27331);
+ assert.equal(await p.evaluate(()=>P.filter(person=>person[2]).length),53);
+ assert.equal(await p.evaluate(()=>new Set(P.map(person=>person[1])).size),27331);
+ for(const [r,n] of [10,8,8].entries()){
    for(const col of [0,7]){
      const labels=await p.evaluate(([r,col])=>window.CSCN.groups[r].slice(1).map(v=>v[col].trim().toLowerCase()),[r,col]);
      assert.equal(new Set(labels).size,n);
    }
  }
- for(const [g,name] of [[6,'Survival analysis'],[7,'Causal inference'],[8,'Spatial & longitudinal data']]){
+ for(const [g,name] of [[6,'Bayesian modeling'],[7,'Bayesian nonparametrics'],[8,'Spatial data & forecasting']]){
    assert.equal(await text('.groupRow[data-k="'+g+'"] .groupName'),name);
  }
  await click('.groupRow[data-k="6"]');await wait('.relatedField a');
- assert.equal(await text('#rail h2'),'Survival analysis');
- assert.equal(await p.locator('.evidence details li').count(),27);
+ assert.equal(await text('#rail h2'),'Bayesian modeling');
+ assert.equal(await p.locator('.evidence details li').count(),22);
  await click('.relatedField a');await wait('.relatedField a[href="#map?group=6"]');
- assert.equal(await text('#rail h2'),'Causal inference');
- assert.equal(await p.locator('.evidence details li').count(),81);
+ assert.equal(await text('#rail h2'),'Bayesian nonparametrics');
+ assert.equal(await p.locator('.evidence details li').count(),39);
  await click('#return');await wait('.groupList');
  await p.locator('#teamN').press('Home');
- assert.equal(await text('#rail .stat strong'),'10,384');
- assert.equal(await text('#rail .stat+.stat strong'),'10,094');
- assert.equal(await text('.groupRow[data-k="3"] small'),'574');
+ assert.equal(await text('#rail .stat strong'),'10,543');
+ assert.equal(await text('#rail .stat+.stat strong'),'10,210');
+ assert.equal(await text('.groupRow[data-k="3"] small'),'1,162');
  await click('#replay');await p.waitForFunction(()=>document.getElementById('teamN').value==='3');await click('#replay');
  await p.locator('#teamN').press('Home');
  await click('#in');await p.waitForFunction(()=>document.querySelector('#reset').textContent==='132%');
  const hash=new URL(p.url()).hash;
  await click('#lang');await wait('#teamN');
  assert.equal(new URL(p.url()).hash,hash);assert.equal(await text('#rail h1'),'合作网络');assert.equal(await text('#reset'),'132%');
- assert.equal(await text('.groupRow[data-k="6"] .groupName'),'生存分析');
- assert.equal(await text('.groupRow[data-k="7"] .groupName'),'因果推断');
+ assert.equal(await text('.groupRow[data-k="6"] .groupName'),'贝叶斯建模');
+ assert.equal(await text('.groupRow[data-k="7"] .groupName'),'贝叶斯非参数方法');
  await click('#fit');await p.locator('#teamN').press('End');
  await click('.groupRow[data-k="1"]');await wait('.evidence');
  await click('.evidence > summary');await click('.evidence details > summary');
@@ -66,9 +70,9 @@ const server=http.createServer((req,res)=>{
  assert.equal(await text('#sum0'),'6');assert.equal(await text('#sum1'),'131');
  await p.locator('[data-limit=n]').press('End');assert.equal(await text('#sum0'),'131');
  await click('.controlRow .chips a:nth-child(4)');await wait('[data-limit=a]');
- assert.equal(await text('#sum0'),'684');assert.equal(await text('#sum1'),'2,483');
- await p.locator('[data-limit=a]').press('End');assert.equal(await text('#sum0'),'1,231');
- await click('#lang');await wait('[data-limit=a]');assert.equal(await text('#sum0'),'1,231');
+ assert.equal(await text('#sum0'),'696');assert.equal(await text('#sum1'),'2,571');
+ await p.locator('[data-limit=a]').press('End');assert.equal(await text('#sum0'),'1,249');
+ await click('#lang');await wait('[data-limit=a]');assert.equal(await text('#sum0'),'1,249');
  await click('#lang');await wait('[data-limit=a]');
  const grid=await p.evaluate(()=>{
    const h=links(P.findIndex(t=>t[0]==='Trevor Hastie'),1),z=links(P.findIndex(t=>t[0]==='Hui Zou'),1);
@@ -77,27 +81,28 @@ const server=http.createServer((req,res)=>{
  assert(grid);
  await nav('citations');await wait('[data-flow]');
  assert.equal(await p.locator('path[data-flow]').count(),await p.evaluate(()=>flows.flat().filter(Boolean).length));
- await click('[data-diag="4"]');await wait('#subsetSize');
- assert.equal(await text('#subsetSize'),'334 / 1,094');
- assert.match(await text('.route+p'),/1,272.*U4.*86.0%.*V4/);
- assert.deepEqual(await p.locator('.route .groupCode').allTextContents(),['U4','V4']);
- await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),334);
- await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),334);
+ await click('[data-diag="5"]');await wait('#subsetSize');
+ assert.equal(await text('#subsetSize'),'323 / 1,039');
+ assert.match(await text('.route+p'),/1,217.*U5.*85.4%.*V5/);
+ assert.deepEqual(await p.locator('.route .groupCode').allTextContents(),['U5','V5']);
+ await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),323);
+ await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),323);
  await click('#lang');await wait('#subsetSize');await click('[data-subset="0"]');
- assert.equal(await p.evaluate(()=>window.flowMembers.length),1094);
- await click('[data-diag="5"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='718 / 975');
- await click('[data-diag="1"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='824 / 1,552');
+ assert.equal(await p.evaluate(()=>window.flowMembers.length),1039);
+ await click('[data-diag="7"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='681 / 902');
+ await click('[data-diag="1"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='735 / 1,502');
  assert.equal(await text('#rail h2'),await p.evaluate(()=>fmt(flows[0][0])+' authors'));
  await click('#morePeople');assert.equal(await p.locator('#memberList .person').count(),60);
  await click('#memberList .person');await wait('#plot canvas');await wait('.coords');
  await click('[data-mode="2"]');await wait('#plot canvas');
  await nav('map');await wait('#teamN');
- for(const [q,display] of [['T. Tony Cai','T. Tony Cai'],['Tianxi Cai','Tianxi Cai'],['author_madstat_5141','T. Tony Cai'],['author_622846d4b7720dcf','Tianxi Cai'],['Michael I. Jordan','Michael I. Jordan']]){
+ for(const [q,display] of [['T. Tony Cai','T. Tony Cai'],['Tianxi Cai','Tianxi Cai'],['author_madstat_5141','T. Tony Cai'],['author_622846d4b7720dcf','Tianxi Cai'],['Michael I. Jordan','Michael I. Jordan'],['Yuqian Zhang','Yuqian Zhang'],['author_v3_2ed0810b643c984e','Yuqian Zhang']]){
    await click('#openSearch');await p.fill('#query',q);await p.press('#query','Enter');
    await p.waitForFunction(t=>document.querySelector('#rail h2')?.textContent===t,display)
  }
- assert.equal(await text('#rail .stat+.stat strong'),'130');
- await click('.roleSwitch [data-side="1"]');await wait('body.citations');assert.equal(await text('#rail .stat strong'),'1,033');
+ assert.equal(await text('#rail .stat+.stat strong'),'2');
+ await click('.roleSwitch [data-side="1"]');await wait('body.citations');assert.equal(await text('#rail .stat strong'),'5');
+ assert.equal(await text('#rail .stat+.stat strong'),'12');
  await click('#return');await wait('.groupList');await click('.groupRow[data-k="4"]');await wait('#return');
  await wait('.evidence');
  await click('.evidence > summary');await click('.evidence details > summary');
@@ -106,8 +111,8 @@ const server=http.createServer((req,res)=>{
  assert(await p.evaluate(()=>Object.values(window.CSCN.local).every(t=>Math.abs(t.people.reduce((s,row)=>s+row.full[1].filter(v=>row.large[1].includes(v)).length,0)/t.people.length-t.avg)<1e-10)));
  assert.equal(await p.locator('.localDot').count(),800);
  assert.equal(await p.locator('.localPlot').count(),2);
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['3','25','25']);
- // Reconstruct each of the 4,310 ordered neighbor pairs from the team files.
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['2','9','17']);
+ // Reconstruct each of the 4,355 ordered neighbor pairs from the team files.
  const contactAudit=await p.evaluate(()=>{
    return ['Z','U','V'].map((label,r)=>{
      const {people,missing}=window.CSCN.local[label];
@@ -128,32 +133,37 @@ const server=http.createServer((req,res)=>{
      return [label,people.length*5,count,focal,indirect];
    });
  });
- assert.deepEqual(contactAudit,[['Z',2000,421,244,240],['U',1150,512,188,467],['V',1160,293,151,226]]);
+ assert.deepEqual(contactAudit,[['Z',2000,445,249,285],['U',1180,499,194,476],['V',1175,301,144,250]]);
  await click('#hiddenCase');
  await p.waitForFunction(()=>document.querySelector('#bridgeSteps button')?.getAttribute('aria-pressed')==='true');
  await click('#bridgePlay');
- assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['0','7','7']);
+ assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['0','7','8']);
  await click('#bridgeSteps [data-stage="1"]');
  assert.equal(await p.locator('.bridgePoint').count(),7);
  await p.fill('#bridgeFind','Gaorong Li');await click('#bridgeNames button');
  await click('#witness summary');
  assert.match(await text('#witness>div'),/Heng Peng/);
+ await click('#bridgeSteps [data-stage="2"]');
+ await p.fill('#bridgeFind','Zhou Yu');
+ await click('#bridgeNames button');
+ assert.match(await text('#witness>div'),/Zhou Yu/);
+ assert.equal(await p.locator('.bridgePoint').count(),8);
  await click('#searchLocal');await p.fill('#query','Raymond J. Carroll');await p.press('#query','Enter');
  await p.waitForFunction(()=>document.querySelector('.localResult')?.textContent.includes('Raymond J. Carroll'));
  assert.equal(await p.locator('#localControl').count(),0);
  assert.match(await text('.localLead'),/1,061,406,500/);
  await click('#localContext');await click('#lang');await wait('#localContext');assert(!(await p.locator('#localContext').isChecked()));
  await click('#lang');await wait('#localPerson');
- await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===460);
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['14','118','696']);
- await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===464);
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['7','45','259']);
+ await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===472);
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['32','216','1,043']);
+ await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===470);
+ assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['4','30','258']);
  await click('.localPeer');await wait('#localPerson');
  assert(await p.evaluate(()=>location.hash.includes('author=')));
  await nav('findings');await wait('#order');
  await click('[data-set=a][data-value="2"]');await click('[data-set=b][data-value="2"]');
- assert.match(await text('.finding:nth-of-type(2)'),/Zou leads by 349/);
- await click('[data-set=a][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 24/);
+ assert.match(await text('.finding:nth-of-type(2)'),/Zou leads by 351/);
+ await click('[data-set=a][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 30/);
  assert.equal(await p.locator('.finding:nth-of-type(3) a.tour').count(),3);
  assert(await p.evaluate(()=>!('checks' in window.CSCN)));
  await click('#lang');await wait('#order');
@@ -179,7 +189,7 @@ const server=http.createServer((req,res)=>{
   file.on('pageerror',e=>errors.push(e.message));
   file.on('request',q=>{if(!q.url().startsWith('file://')&&!q.url().startsWith('data:'))errors.push(q.url().slice(0,80))});
   await file.goto(require('url').pathToFileURL(path.resolve(process.argv[2])).href+'#compare?r=U&author=6ca423f5d0019ea0');
-  await file.waitForSelector('#paired0');assert.equal(await file.locator('#sum1').textContent(),'1,399');
+  await file.waitForSelector('#paired0');assert.equal(await file.locator('#sum1').textContent(),'1,436');
   await file.click('#lang');await file.waitForSelector('#paired0');
   assert.equal(await file.locator('html').getAttribute('lang'),'zh-CN');assert.equal(await file.locator('h2').first().textContent(),'Michael I. Jordan');
   await file.click('.brand');await file.waitForSelector('#teamN');

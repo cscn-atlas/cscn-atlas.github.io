@@ -1,29 +1,27 @@
 role,group,members,absent_cap2,peers,peers_cap2,topic
-Z,1,3053,1932,19104,2009,Machine learning
-Z,2,2679,1278,19276,3379,High-dimensional data
-Z,3,2584,2010,25412,840,Computational biology
-Z,4,1855,619,9751,2909,Nonparametric methods
-Z,5,1659,864,9527,1568,Bayesian computation
-Z,6,1562,822,10502,1597,Survival analysis
-Z,7,1552,840,10859,1469,Causal inference
-Z,8,1426,810,9747,1344,Spatial & longitudinal data
-Z,9,1226,532,6155,1401,Statistical theory
-Z,10,751,423,4795,630,Functional data
-U,1,2968,1580,174301,36602,High-dimensional data
-U,2,3079,1682,102027,19388,Bayesian modeling
-U,3,2788,1572,90304,15869,Biostatistics
-U,4,1444,914,41510,4563,Computational biology
-U,5,1651,547,65622,21580,Econometrics
-U,6,1623,798,42603,9667,Spatial data & forecasting
-U,7,1511,823,56899,10777,Functional data
-U,8,583,252,19523,5434,Testing & confidence sets
-U,9,479,219,8205,2417,Survey sampling
-V,1,2927,1036,169928,34612,High-dimensional data
-V,2,2747,1193,101030,20329,Bayesian modeling
-V,3,2653,1203,94616,16154,Biostatistics
-V,4,2039,1246,40531,4465,Computational biology
-V,5,1514,298,67982,22239,Time series & change points
-V,6,1482,572,44327,10002,Spatial data & forecasting
-V,7,1488,611,57804,11523,Functional data
-V,8,519,172,17143,4690,Testing & confidence sets
-V,9,438,168,8695,2326,Survey sampling
+Z,1,3471,2220,22209,2275,Machine learning
+Z,2,3301,1604,24508,4111,High-dimensional data
+Z,3,2657,1495,18988,2381,Causal inference
+Z,4,2451,1924,24437,720,Computational biology
+Z,5,1752,705,9100,2275,Nonparametric methods
+Z,6,1634,821,8874,1619,Bayesian modeling
+Z,7,1063,622,7022,875,Bayesian nonparametrics
+Z,8,1034,549,5941,1029,Spatial data & forecasting
+Z,9,669,150,3474,1200,Econometrics
+Z,10,669,387,4651,575,Longitudinal data & measurement error
+U,1,3201,1800,104880,19525,Bayesian modeling
+U,2,3010,1643,156825,33237,Sparse models
+U,3,2508,1430,83372,13482,Biostatistics
+U,4,1793,907,47126,10090,Spatial data & forecasting
+U,5,1385,865,40215,4359,Computational biology
+U,6,1508,822,61935,11424,Functional data
+U,7,1404,440,59606,19957,Econometrics
+U,8,949,463,54809,10361,Semiparametric models
+V,1,2933,1305,105484,20462,Bayesian modeling
+V,2,2972,1174,147082,30538,Sparse models
+V,3,2467,1170,86777,13962,Biostatistics
+V,4,1685,666,49521,10661,Spatial data & forecasting
+V,5,1990,1212,39341,4340,Computational biology
+V,6,1512,608,63193,12393,Functional data
+V,7,1438,302,61376,20506,Time series & change points
+V,8,828,229,57455,10086,Semiparametric models

@@ -17,7 +17,7 @@ def copy(path,out):
     assert path.is_file()
     shutil.copyfile(path,release/out)
 people=read('authors')
-assert len(people)==len({p['author_id'] for p in people})==26672
+assert len(people)==len({p['author_id'] for p in people})==27331
 assert all(not any('\u4e00'<=c<='\u9fff' for c in p['display']) for p in people)
 keys=['author_id','display','R','h','appendix']+[r+'_'+col for r in 'ZUV' for col in
      ['support','papers','x','y','uniform_x','uniform_y','group','shown','topic','distinct_peers','peers_cap2','percentile','hub']]
@@ -43,8 +43,8 @@ for name in direct:
     copy(src/(name+'.csv'),name+'.csv')
 local=['balanced-positions','balanced-summary','balanced-fits']
 export(local[0],read(local[0]),'role author_id display sector large_group large_peers example_rank small_incidence low_incidence large_incidence large_x large_y full_x full_y large_nn full_nn full_large_shared full_direct large_direct full_shared_outside large_shared_outside'.split())
-export(local[1],read(local[1]),'network max_team role n common internal incident higher_incident possible full_large_nn5 none distance_spearman mean_full_external mean_large_external'.split())
-selected=[t for t in read(local[2]) if t['selected']=='True']
+export(local[1],read(local[1]),'network max_team role n common internal incident higher_incident possible full_large_nn5 none distance_spearman mean_full_external mean_large_external full_minor_share full_start_spearman'.split())
+selected=read(local[2])
 assert sorted((t['network'],int(t['max_team']),int(t['n'])) for t in selected)==[('C',4,400),('D',2,256)]
 export(local[2],selected,'network max_team method start n positive possible iterations seconds loss replayed_pg'.split())
 tables=[]
@@ -57,9 +57,10 @@ for k in 'CD':
     export(detail,rows,[v for v in rows[0] if not v.startswith('displacement')])
 expected={n+'.csv' for n in ['authors']+direct+local+tables}
 assert {p.name for p in release.glob('*.csv')}==expected
-assert sum(int(v['both55']) for v in read('coverage'))==12512
-assert sum(int(v['both22']) for v in read('coverage'))==5988
-assert len(read('topics'))==28 and len(read('hubs'))==56
+both=[t for t in people if t['U_shown']=='True' and t['V_shown']=='True']
+assert sum(int(v['both55']) for v in read('coverage'))==len(both)
+assert sum(int(v['both22']) for v in read('coverage'))==sum(min(int(t[k+'_peers_cap2']) for k in 'UV')>0 for t in both)
+assert len(read('topics'))==len(read('theme-summary')) and len(read('hubs'))==2*len(read('topics'))
 verify(release)
 (release/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n'
     for p in sorted(release.glob('*.csv'))),encoding='ascii')

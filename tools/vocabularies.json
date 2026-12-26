@@ -163,5 +163,10 @@
     "en": "Testing & confidence sets",
     "zh": "检验与置信集",
     "pattern": "test(?:s|ing)?|false discovery|false discoveries|familywise|p values?|confidence (?:bands?|sets?|regions?|intervals?)|multiple comparisons?|significance|type i errors?|goodness of fit|simultaneous inference|hypothes(?:is|es)"
+  },
+  "bnp": {
+    "en": "Bayesian nonparametrics",
+    "zh": "贝叶斯非参数方法",
+    "pattern": "bayes(?:ian)? non ?parametric\\w*|non ?parametric bayes\\w*|dirichlet (?:process\\w*|mixtures?)|stick breaking|polya trees?|pitman yor|beta processes|normalized random measures?"
   }
 }
