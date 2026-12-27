@@ -25,8 +25,10 @@ const server=http.createServer((req,res)=>{
  await p.goto(start);await wait('#teamN');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
  assert.equal(await text('#rail .stat strong'),'23,684');
- assert.equal(await p.evaluate(()=>window.CSCN.version),'3.0.0');
+ assert.equal(await p.evaluate(()=>window.CSCN.version),'2.0.0');
+ assert.equal(await p.evaluate(()=>window.CSCN.frozen_on),'2026-12-27');
  assert.equal(await p.evaluate(()=>P.length),27331);
+ assert.equal(await p.evaluate(()=>P.filter(t=>t[1].startsWith('v3_')).length),787);
  assert.equal(await p.evaluate(()=>P.filter(person=>person[2]).length),53);
  assert.equal(await p.evaluate(()=>new Set(P.map(person=>person[1])).size),27331);
  for(const [r,n] of [10,8,8].entries()){

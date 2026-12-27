@@ -1,4 +1,4 @@
-"""Bundle verified CSCN 3.0.0 results as fully local bilingual display files."""
+"""Bundle verified CSCN 2.0.0 results as fully local bilingual display files."""
 import argparse, base64, csv, json
 from pathlib import Path
 from collections import Counter
@@ -98,7 +98,7 @@ assert sum(v[2] for v in directed)==170937
 for j,v in enumerate(visits):
     p=people[j%n][4+j//n]
     assert v==(p[3] if p else 0)
-data=dict(version='3.0.0',people=people,groups=groups,flows=flows,refinements=refinements,
+data=dict(version='2.0.0',frozen_on='2026-12-27',people=people,groups=groups,flows=flows,refinements=refinements,
      caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
      orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
 local={}
