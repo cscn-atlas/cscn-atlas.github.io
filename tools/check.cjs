@@ -26,8 +26,28 @@ const server=http.createServer((req,res)=>{
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
  assert.equal(await text('#rail .stat strong'),'23,684');
  assert.equal(await p.evaluate(()=>window.CSCN.version),'2.0.0');
+ assert.equal(await p.evaluate(()=>window.CSCN.display_name),'CSCN V2');
  assert.equal(await p.evaluate(()=>window.CSCN.frozen_on),'2026-12-27');
  assert.equal(await p.evaluate(()=>P.length),27331);
+ assert.equal(await p.evaluate(()=>P.filter(v=>/[\u3400-\u9fff]/.test(v[0])).length),0);
+ async function namesOnly(){
+   await click('#openSearch');
+   await p.fill('#query',String.fromCharCode(0x5f20,0x5b87,0x8c26));
+   assert.equal(await p.locator('#hits [data-person]').count(),0);
+   for(const q of ['Yuqian Zhang','Zhang Yuqian','zhangyuqian']){
+     await p.fill('#query',q);
+     assert.match(await p.locator('#hits [data-person]').first().textContent(),/Yuqian Zhang/);
+   }
+   for(const q of ['Ji Zhu','Zhu Ji','zhuji']){
+     await p.fill('#query',q);
+     const names=await p.locator('#hits [data-person] span').allTextContents();
+     assert.deepEqual(names.filter(x=>x.startsWith('Ji Zhu [')).sort(),['Ji Zhu [46099]','Ji Zhu [7c47c]']);
+   }
+   await p.fill('#query','author_004cee2a57e7c47c');
+   assert.match(await text('#hits [data-person]'),/^Ji Zhu \[7c47c\]/);
+   await click('#xsearch');
+ }
+ await namesOnly();
  assert.equal(await p.evaluate(()=>P.filter(t=>t[1].startsWith('v3_')).length),787);
  assert.equal(await p.evaluate(()=>P.filter(person=>person[2]).length),53);
  assert.equal(await p.evaluate(()=>new Set(P.map(person=>person[1])).size),27331);
@@ -56,6 +76,7 @@ const server=http.createServer((req,res)=>{
  await click('#in');await p.waitForFunction(()=>document.querySelector('#reset').textContent==='132%');
  const hash=new URL(p.url()).hash;
  await click('#lang');await wait('#teamN');
+ await namesOnly();
  assert.equal(new URL(p.url()).hash,hash);assert.equal(await text('#rail h1'),'合作网络');assert.equal(await text('#reset'),'132%');
  assert.equal(await text('.groupRow[data-k="6"] .groupName'),'贝叶斯建模');
  assert.equal(await text('.groupRow[data-k="7"] .groupName'),'贝叶斯非参数方法');
@@ -112,6 +133,7 @@ const server=http.createServer((req,res)=>{
  await nav('local');await wait('#localPerson');
  assert(await p.evaluate(()=>Object.values(window.CSCN.local).every(t=>Math.abs(t.people.reduce((s,row)=>s+row.full[1].filter(v=>row.large[1].includes(v)).length,0)/t.people.length-t.avg)<1e-10)));
  assert.equal(await p.locator('.localDot').count(),800);
+ assert((await text('.localPage')).includes('25 / 399 ≈ 0.06'));
  assert.equal(await p.locator('.localPlot').count(),2);
  assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['2','9','17']);
  // Reconstruct each of the 4,355 ordered neighbor pairs from the team files.
@@ -157,8 +179,10 @@ const server=http.createServer((req,res)=>{
  await click('#localContext');await click('#lang');await wait('#localContext');assert(!(await p.locator('#localContext').isChecked()));
  await click('#lang');await wait('#localPerson');
  await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===472);
+ assert((await text('.localPage')).includes('25 / 235 ≈ 0.11'));
  assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['32','216','1,043']);
  await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===470);
+ assert((await text('.localPage')).includes('25 / 234 ≈ 0.11'));
  assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['4','30','258']);
  await click('.localPeer');await wait('#localPerson');
  assert(await p.evaluate(()=>location.hash.includes('author=')));
@@ -170,6 +194,10 @@ const server=http.createServer((req,res)=>{
  assert(await p.evaluate(()=>!('checks' in window.CSCN)));
  await click('#lang');await wait('#order');
  await nav('about');await wait('.aboutBody');
+ for(let i=0;i<2;i++){
+   assert.match(await text('.aboutBody'),/CSCN V2[\s\S]*27,331[\s\S]*26,344/);
+   await click('#lang');await wait('.aboutBody');
+ }
  console.log('Interactions and paired URL state passed.');
  for(let [width,height] of [[360,740],[390,844],[820,1050],[1280,800]]){
   await p.setViewportSize({width,height});

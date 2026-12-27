@@ -6,6 +6,16 @@ const {people:P,groups:G,flows,orders,caps}=window.CSCN, [layout,teams,encodedCi
 const byId=new Map(P.map((a,i)=>[a[1],i])),full=[0,1,2].map(r=>P.flatMap((a,i)=>a[3+r]?[i]:[]));
 const flowN=flows.length;
 const norm=x=>x.normalize("NFKD").replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.·-]/g,' ').replace(/\s+/g,' ').trim();
+const authorSpellings=P.map(([s])=>{
+ // Bracketed ID suffixes distinguish records but are not part of a name.
+ const words=norm(s.replace(/\s+\[[a-z0-9_]+\]$/i,'')).split(' ');
+ return [words.join(''),words.at(-1)+words.slice(0,-1).join('')];
+});
+function matchesAuthor(i,q){
+ if(/[\u3400-\u9fff]/.test(q))return false;
+ const asID=q.replace(/^author_/,'');
+ return keys[i].includes(q)||authorSpellings[i].includes(q.replace(/[ ,]/g,''))||!!asID&&P[i][1].includes(asID);
+}
 const keys=P.map(a=>norm(a[0])), fmt=x=>x.toLocaleString('en-US'), pc=(x,d=1)=>(100*x).toFixed(d)+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const info=(i,r)=>P[i]?.[3+r], nameOf=i=>esc(P[i][0]), role=r=>L(['Coauthorship','Cited','Citing'][r],['合作','被引','施引'][r]);
@@ -96,20 +106,21 @@ function search(localOnly=false){
  const restricted=localOnly===true&&view.page==='local';
  const roster=restricted?window.CSCN.local['ZUV'[view.r]].people.map(t=>t.i):null;
  const dlg=$('search');if(dlg.open)return;
- dlg.innerHTML='<div class="query">'+ic('search',22)+'<input id="query" autocomplete="off" placeholder="'+L('Name or author ID','输入作者姓名或编号')+'" aria-label="'+L('Author search','查找作者')+'">'+btn('close','xsearch',L('Close','关闭'))+'</div><div class="searchGroup" id="hits"></div>';
+ dlg.innerHTML='<div class="query">'+ic('search',22)+'<input id="query" autocomplete="off" placeholder="'+L('English name, pinyin or ID','输入英文姓名、拼音或编号')+'" aria-label="'+L('Author search','查找作者')+'">'+btn('close','xsearch',L('Close','关闭'))+'</div><div class="searchGroup" id="hits"></div>';
  const input=$('query');let at=-1;
  if(restricted){
-   input.placeholder=L('Search '+roster.length+' active authors','查找 '+roster.length+' 位活跃作者');
+   input.placeholder=L('Name, pinyin or ID · '+roster.length+' authors','英文名、拼音或编号 · '+roster.length+' 人');
    $('hits').onclick=e=>{const row=e.target.closest('[data-person]');if(!row)return;
      e.stopPropagation();dlg.close();view.partner=null;
      go('local',{r:'ZUV'[view.r],author:P[+row.dataset.person][1],...(view.hide?{labels:'off'}:{})})
    };
  }
  function fill(){
-  const q=norm(input.value);let items=q?(roster||P.map((a,i)=>i)).filter(i=>keys[i].includes(q)||P[i][1].includes(q.replace('author_',''))):(roster||featured);
-  if(q)items.sort((a,b)=>(keys[b]===q)-(keys[a]===q)||keys[b].startsWith(q)-keys[a].startsWith(q)||P[b][2]-P[a][2]||(info(b,view.r)?.[4]||0)-(info(a,view.r)?.[4]||0));
+  const q=norm(input.value);let items=q?(roster||P.map((a,i)=>i)).filter(i=>matchesAuthor(i,q)):(roster||featured);
+  const compact=q.replace(/[ ,]/g,'');
+  if(q)items.sort((a,b)=>(keys[b]===q)-(keys[a]===q)||authorSpellings[b].includes(compact)-authorSpellings[a].includes(compact)||keys[b].startsWith(q)-keys[a].startsWith(q)||P[b][2]-P[a][2]||(info(b,view.r)?.[4]||0)-(info(a,view.r)?.[4]||0));
   at=-1;
-  $('hits').innerHTML='<div class="eyebrow">'+(q?fmt(items.length)+L(' matches',' 个结果'):restricted?role(view.r)+' · '+roster.length:L('Featured authors','推荐作者'))+'</div>'+items.slice(0,35).map(i=>personLink(i,view.r,info(i,view.r)?topic(view.r,info(i,view.r)[2]):'#'+P[i][1].slice(-8))).join('')+(q&&!items.length?'<p>'+L('Try a surname or a shorter spelling.','试试姓氏或更短的关键词。')+'</p>':'');
+  $('hits').innerHTML='<div class="eyebrow">'+(q?fmt(items.length)+L(' matches',' 个结果'):restricted?role(view.r)+' · '+roster.length:L('Featured authors','推荐作者'))+'</div>'+items.slice(0,35).map(i=>personLink(i,view.r,info(i,view.r)?topic(view.r,info(i,view.r)[2]):'#'+P[i][1].slice(-8))).join('')+(q&&!items.length?'<p>'+L('Try an English name, pinyin or author ID.','请使用英文姓名、拼音或作者编号。')+'</p>':'');
  }
  fill();input.oninput=fill;input.onkeydown=e=>{
   const rows=$$('#hits button');if(!rows.length)return;

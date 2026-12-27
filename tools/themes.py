@@ -51,7 +51,7 @@ def select(groups, gap=.05, share=.10, minimum=2, lift=1.4, refine=True):
                 used.add(alternative)
     return result
 
-def verify(folder):
+def verify(folder, *, bilingual=True):
     def read(name):
         with (folder / (name + ".csv")).open(encoding="utf8", newline="") as f:
             return list(csv.DictReader(f))
@@ -85,15 +85,18 @@ def verify(folder):
                 assert k and {r["key"] for r in groups[g]} == set(VOCAB)
                 assert [r["key"] for r in groups[g] if int(r["selected"])] == [k]
                 row = summary[g]
-                assert (row["key"],row["topic"],row["chinese"]) == (k,VOCAB[k]["en"],VOCAB[k]["zh"])
+                assert (row["key"],row["topic"]) == (k,VOCAB[k]["en"])
+                if bilingual or "chinese" in row:
+                    assert row["chinese"] == VOCAB[k]["zh"]
                 selected = next(x for x in groups[g] if x["key"] == k)
                 for name, count in selected.items():
                     if isinstance(count,int):
                         assert int(row[name]) == count
                 assert int(tests[g]["retained"]) == sum(tests[g][f"omit_{j}"] == k for j in range(1,6))
-        for col in ("topic","chinese"):
+        for col in (("topic","chinese") if bilingual else ("topic",)):
             assert len({" ".join(summary[g][col].split()).casefold() for g in groups}) == n, (role, col)
-    print(f"Verified {len(scores)} scores, {len(summary)} bilingual labels and {len(SETTINGS)-1} threshold checks.")
+    language = "bilingual" if bilingual else "English"
+    print(f"Verified {len(scores)} scores, {len(summary)} {language} labels and {len(SETTINGS)-1} threshold checks.")
 
 if __name__ == "__main__":
     verify(HERE.parent / "results")

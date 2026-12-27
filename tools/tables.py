@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import sys
-from themes import verify
+from themes import verify, VOCAB
 root=Path(sys.argv[1])
 src=root/'results'
 release=Path(__file__).resolve().parents[1]/'results'
@@ -40,7 +40,15 @@ def export(name,rows,keys):
 direct=['topics','hubs','outside','coverage','orders','caps','theme-summary','theme-sensitivity','theme-scores',
         'stability','D-thinning','C-sampling','D-sampling']
 for name in direct:
-    copy(src/(name+'.csv'),name+'.csv')
+    if name == 'theme-summary':
+        records = read(name)
+        fields = [field for field in records[0] if field != 'chinese']
+        fields.insert(fields.index('topic')+1,'chinese')
+        for record in records:
+            record['chinese'] = VOCAB[record['key']]['zh']
+        export(name, records, fields)
+    else:
+        copy(src/(name+'.csv'),name+'.csv')
 local=['balanced-positions','balanced-summary','balanced-fits']
 export(local[0],read(local[0]),'role author_id display sector large_group large_peers example_rank small_incidence low_incidence large_incidence large_x large_y full_x full_y large_nn full_nn full_large_shared full_direct large_direct full_shared_outside large_shared_outside'.split())
 export(local[1],read(local[1]),'network max_team role n common internal incident higher_incident possible full_large_nn5 none distance_spearman mean_full_external mean_large_external full_minor_share full_start_spearman'.split())

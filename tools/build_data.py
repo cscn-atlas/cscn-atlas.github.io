@@ -1,4 +1,4 @@
-"""Bundle verified CSCN 2.0.0 results as fully local bilingual display files."""
+"""Bundle verified CSCN V2 results as fully local bilingual display files."""
 import argparse, base64, csv, json
 from pathlib import Path
 from collections import Counter
@@ -34,7 +34,7 @@ assert sum(p[2] for p in people)==53
 groups=[[None] for r in 'ZUV']
 hub=read('hubs')
 labels={r['group']:r for r in read('theme-summary')}
-verify(root/'results')
+verify(root/'results', bilingual=False)
 titles=read('theme-titles')
 for row in titles:
     assert ' | '.join(match(row['title'],labels[row['group']]['key'])) == row['matches']
@@ -69,7 +69,7 @@ for t in read('topics'):
         assert len(docs)==evidence[4+(j-1)*2]
         support.append([[v['title'],v['matches'],v['doi']] for v in docs])
     groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['peers_cap2']),leaders,
-                      detail['key'],int(t['peers']),detail['chinese'],evidence,support])
+                      detail['key'],int(t['peers']),VOCAB[detail['key']]['zh'],evidence,support])
 assert len(groups[0])==11 and len(groups[1])==len(groups[2])
 q=len(groups[1])-1
 flows=[[int(v[str(i)]) for i in range(1,q+1)] for v in read('roles')]
@@ -98,7 +98,7 @@ assert sum(v[2] for v in directed)==170937
 for j,v in enumerate(visits):
     p=people[j%n][4+j//n]
     assert v==(p[3] if p else 0)
-data=dict(version='2.0.0',frozen_on='2026-12-27',people=people,groups=groups,flows=flows,refinements=refinements,
+data=dict(display_name='CSCN V2',version='2.0.0',frozen_on='2026-12-27',people=people,groups=groups,flows=flows,refinements=refinements,
      caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
      orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
 local={}

@@ -66,7 +66,7 @@ function rail(){
  let str='';
  if(id==null&&!k&&!flow){
  let total=G[r].slice(1).reduce((n,g)=>n+g[1],0);
- str='<div class="kicker"><span class="spark"></span>v2.0.0 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
+ str='<div class="kicker"><span class="spark"></span>CSCN V2 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
  '<div class="metrics">'+measure(fmt(!r?23684:flowMap?20499:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?170937:24493),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
  str+='<a class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+L('Play network growth','播放网络扩展')+ic('arrow',16)+'</a>';
  if(flowMap)str+='<div class="seg roleSwitch">'+[1,2].map(j=>'<button data-rr="'+j+'" class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
