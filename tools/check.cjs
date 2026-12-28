@@ -135,7 +135,18 @@ const server=http.createServer((req,res)=>{
  assert.equal(await p.locator('.localDot').count(),800);
  assert((await text('.localPage')).includes('25 / 399 ≈ 0.06'));
  assert.equal(await p.locator('.localPlot').count(),2);
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['2','9','17']);
+ assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['2','9','17']);
+ assert.deepEqual(await p.locator('.sourceNum b').allTextContents(),['86.3%','13.7%','60.1%','39.9%','61.5%','38.5%']);
+ assert.deepEqual(await p.locator('.sourceRow small').allTextContents(),['445 new pairs','499 new pairs','301 new pairs']);
+ assert.equal(await p.locator('.sourceRow.current').getAttribute('data-role'),'Z');
+ await click('#sourcePlay');
+ await p.waitForFunction(()=>document.querySelector('#sources').dataset.step==='0');
+ assert.equal(await p.locator('#bridgeSteps [aria-pressed=true]').getAttribute('data-stage'),'0');
+ await p.waitForFunction(()=>document.querySelector('#sources').dataset.step==='1');
+ await click('#sourcePlay');
+ assert.equal(await p.locator('#bridgeSteps [aria-pressed=true]').getAttribute('data-stage'),'1');
+ await click('.sourceSteps [data-step="2"]');
+ assert.equal(await p.locator('#bridgeSteps [aria-pressed=true]').getAttribute('data-stage'),'2');
  // Reconstruct each of the 4,355 ordered neighbor pairs from the team files.
  const contactAudit=await p.evaluate(()=>{
    return ['Z','U','V'].map((label,r)=>{
@@ -164,6 +175,7 @@ const server=http.createServer((req,res)=>{
  assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['0','7','8']);
  await click('#bridgeSteps [data-stage="1"]');
  assert.equal(await p.locator('.bridgePoint').count(),7);
+ assert.equal(await p.locator('#sources').getAttribute('data-step'),'1');
  await p.fill('#bridgeFind','Gaorong Li');await click('#bridgeNames button');
  await click('#witness summary');
  assert.match(await text('#witness>div'),/Heng Peng/);
@@ -180,10 +192,10 @@ const server=http.createServer((req,res)=>{
  await click('#lang');await wait('#localPerson');
  await click('.localPicker a:nth-child(2)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===472);
  assert((await text('.localPage')).includes('25 / 235 ≈ 0.11'));
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['32','216','1,043']);
+ assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['32','216','1,043']);
  await click('.localPicker a:nth-child(3)');await p.waitForFunction(()=>document.querySelectorAll('.localDot').length===470);
  assert((await text('.localPage')).includes('25 / 234 ≈ 0.11'));
- assert.deepEqual(await p.locator('.evidenceStory b').allTextContents(),['4','30','258']);
+ assert.deepEqual(await p.locator('#bridgeSteps b').allTextContents(),['4','30','258']);
  await click('.localPeer');await wait('#localPerson');
  assert(await p.evaluate(()=>location.hash.includes('author=')));
  await nav('findings');await wait('#order');
@@ -194,7 +206,18 @@ const server=http.createServer((req,res)=>{
  assert(await p.evaluate(()=>!('checks' in window.CSCN)));
  await click('#lang');await wait('#order');
  await nav('about');await wait('.aboutBody');
+ await click('.jumpVal');await wait('#validation');
+ await p.waitForFunction(()=>location.hash==='#about?section=validation');
  for(let i=0;i<2;i++){
+   assert.equal(await p.locator('.boundRow').count(),5);
+   assert.match(await text('.boundResult'),/6\.48[\s\S]*28\.67/);
+   for(const sel of ['#lossDetails','#recoveryDetails']){
+     if(!await p.locator(sel).evaluate(el=>el.open))await click(sel+' summary');
+   }
+   assert.deepEqual(await p.locator('#lossDetails tbody tr:first-child td').allTextContents(),['5,295,417','0.039','186,975','6.48','28.67']);
+   assert.equal(await p.locator('#recoveryDetails .valWide tbody tr').count(),5);
+   assert.deepEqual(await p.locator('#recoveryDetails .valWide tbody tr').last().locator('td').allTextContents(),['7.86','8.07','10.58','63.69','52.91','52.55']);
+   assert.match(await text('#recoveryDetails'),/97\.2%[\s\S]*55\.29%[\s\S]*55\.40%/);
    assert.match(await text('.aboutBody'),/CSCN V2[\s\S]*27,331[\s\S]*26,344/);
    await click('#lang');await wait('.aboutBody');
  }
@@ -203,6 +226,12 @@ const server=http.createServer((req,res)=>{
   await p.setViewportSize({width,height});
   for(const page of ['map','citations','local','compare','findings','about']){
    await nav(page);await p.waitForTimeout(50);
+   if(page==='about')await p.evaluate(()=>document.querySelectorAll('#validation details').forEach(d=>d.open=true));
+   if(page==='about'&&width<610){
+     assert.equal(await p.locator('.valCompact:visible').count(),2);
+     assert.equal(await p.locator('.lossMobile>div').count(),5);
+     assert(await p.evaluate(()=>[...document.querySelectorAll('.valCompact,.lossMobile')].every(x=>x.scrollWidth<=x.clientWidth+1)));
+   }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page+' overflows '+width);
    if(page==='map'){
     const bounds=await p.evaluate(()=>[...document.querySelectorAll('.mapTop > *')].map(el=>el.getBoundingClientRect().toJSON()));

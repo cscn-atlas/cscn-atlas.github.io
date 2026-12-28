@@ -22,6 +22,10 @@ In the sensitivity table, each omitted set consists of authors whose full author
 * The C and D prefixes identify the coauthorship and citation models. The timing tables give seconds per stage on one retained sample, including refinement where applicable. Possible-edge counts are exact integers, so import them as text if your software rounds large integers. The sampled objectives depend on the retained set and offsets and cannot be compared across designs.
 * [D-thinning.csv](D-thinning.csv) reports the fraction of guided draws passing thinning before the fold restriction. The sampling tables give layer-specific counts. The position tables describe fitted coordinates in active roles and incidence strata.
 
+## Held-out validation
+
+The [English](https://cscn-atlas.github.io/#about?section=validation) and [Chinese](https://cscn-atlas.github.io/cn/#about?section=validation) pages use the same [aggregate values](../docs/assets/validation-data.js) from Tables D.4 and D.5 and their accompanying text. The two ranges pool the test losses for orders 2–10 and 5–10 before division. The query comparison gives each split equal weight and reports a separate test by citing paper.
+
 ## Small Full and large SCALE
 
 [Local fits](https://cscn-atlas.github.io/#local) compares the same authors in two networks. On the small network Full includes every present and absent hyperedge at the specified orders, without sampling offsets. The large network uses SCALE. Each uses two latent coordinates and the same model and ridge coefficients for its network type. Community assignments play no role in fitting.

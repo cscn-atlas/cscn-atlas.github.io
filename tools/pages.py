@@ -25,6 +25,8 @@ for cn in [False,True]:
 <script defer src="{prefix}assets/teams.js"></script>
 <script defer src="{prefix}assets/app.js"></script>
 <script defer src="{prefix}assets/map.js"></script>
+<script defer src="{prefix}assets/validation-data.js"></script>
+<script defer src="{prefix}assets/evidence.js"></script>
 <script defer src="{prefix}assets/pages.js"></script>
 </body></html>
 """

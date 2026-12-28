@@ -171,15 +171,17 @@ function findings(){
 
 function about(){
  const section=(h,t)=>'<section><h2>'+h+'</h2><p>'+t+'</p></section>';
- $('main').innerHTML='<div class="content"><article class="aboutBody"><div class="eyebrow">'+L('Data and methods','数据与方法')+'</div><h1>CSCN Atlas</h1><p class="standfirst">'+L('Explore coauthorship and citations in the Cross-Statistics Citation Network (CSCN V2).','探索跨统计学引用网络（CSCN V2）中的合作和引用关系。')+'</p><div class="metrics">'+measure('27,331',L('Author records','作者记录'))+measure('43,950',L('Papers','论文'))+measure('42',L('Venues','期刊与会议'))+'</div>'+
+ $('main').innerHTML='<div class="content"><article class="aboutBody"><div class="eyebrow">'+L('Data and methods','数据与方法')+'</div><h1>CSCN Atlas</h1><p class="standfirst">'+L('Explore coauthorship and citations in the Cross-Statistics Citation Network (CSCN V2).','探索跨统计学引用网络（CSCN V2）中的合作和引用关系。')+'</p><a class="jumpVal" href="#about?section=validation">'+L("Predictive validation","留出验证")+ic("arrow",15)+'</a><div class="metrics">'+measure('27,331',L('Author records','作者记录'))+measure('43,950',L('Papers','论文'))+measure('42',L('Venues','期刊与会议'))+'</div>'+
  section(L('Reading the maps','如何读图'),L('Each dot on the coauthorship map represents an author. Lines connect people who published together. We bundle lines between groups and use a force layout within each group. The map shows 18,701 authors in the ten largest groups. Peer counts include collaborators outside the map. Play the team-size sequence to add larger teams to the same fixed layout. The slider filters observed links and keeps the full-fit groups fixed. Author profiles always use all team sizes. Choose Latent space to see all active authors in the two fitted dimensions. A position near the edge does not measure academic influence.','合作地图中每个点代表一位作者，线条连接发表过共同论文的人。社区间连线经过捆绑，社区内采用力导向布局。地图展示 10 个主要社区的 18,701 人，同行计数也包括地图外的合作者。人数滑杆仅筛选观测团队，社区和布局保持固定。作者详情显示全部保留的团队。切换到潜在空间可查看所有活跃作者的二维拟合坐标。离原点的远近不能衡量学术影响力。'))+
  section(L('One author, two citation roles','一个作者，两种引用角色'),L('A band connects the cited and citing groups of the same people. Its width counts authors. The ribbons cover '+fmt(flows.flat().reduce((a,b)=>a+b,0))+' people in displayed groups on both sides. Group totals in the side panel include authors active on only one side. Membership reflects this corpus and this particular fit.','色带连接同一批作者在被引和施引两侧的分组，宽度按作者人数计算。图中共有 '+fmt(flows.flat().reduce((a,b)=>a+b,0))+' 位在两侧均属于展示社区的作者。侧栏中的社区人数包括只在一侧活跃的作者。社区归属取决于语料范围和本次拟合。'))+
  section(L('Who remains visible in small teams?','小团队还能看到哪些作者？'),L('Select a ribbon to compare the same authors under two limits. With at most two authors on each side, 323 of 1,039 in computational biology still appear in both roles, compared with 681 of 902 in the group linking econometrics to time series and change points. This comparison keeps community assignments fixed.','点击色带，比较相同作者在两种人数上限下的活跃情况。两端各限两人时，计算生物学组的 1,039 人中有 323 人仍活跃于两侧。连接计量经济学与时间序列和变点的这组则是 902 人中的 681 人。比较时沿用全图的社区归属。')+'<br><br><a href="#citations?r=U&flow=5-5&more=1">U5 → V5</a> · <a href="#citations?r=U&flow=7-7&more=1">U7 → V7</a>')+
  section(L('Which teams count?','保留哪些团队？'),L('Papers from neighboring fields enter through citations to or from statistics papers. Teams include only authors linked in CSCN. Some bylines are incomplete and 5,140 papers have no linked author. In the 16 statistics journals, 20,055 of 28,383 comparable papers have as many linked authors as individual byline entries. We count each distinct team of two to ten once. Knowledge flows from the cited paper to the citing paper. We keep the cited team intact, remove shared authors from the citing team, then require one to five authors on each side. We count each ordered pair of teams once.','其他领域的论文通过与统计学论文的引用关系进入语料。人数按 CSCN 已关联的作者计算，部分署名不完整，5,140 篇论文没有关联作者。16 本统计学期刊中，可逐篇核对的 28,383 篇论文里，有 20,055 篇的关联作者数与个人署名数相同。合作图保留 2 至 10 人的团队并去重。知识从被引论文流向施引论文。被引团队保留全员，只在施引侧移除共同作者，再要求两侧各有 1 至 5 人。每个有序团队对计一次。'))+
  section(L('Estimation and interpretation','估计与解释'),L('SCALE fits a degree-adjusted inner-product model for coauthorship and an order-adjusted tensor model for citations, both with two coordinates and ridge regularization. The local view compares an exhaustive small fit with the same authors in the large fit. Team size filters observed contacts while holding the large fit fixed. Both full-network SCALE fits met the projected gradient tolerance of 0.000003. Most variation in the citation positions lies along a single direction. Differences between neighborhoods need not indicate better estimation.','SCALE 在合作端拟合带度参数的内积模型，在引用端拟合按阶调整的张量模型，均使用二维坐标和岭惩罚。局部拟合比较小图完整似然与大图 SCALE 中的同一批作者。团队规模页面则固定大图坐标与分组，筛选不同规模下的联系。两个全图 SCALE 拟合均达到 0.000003 的投影梯度阈值。引用坐标的变化主要集中在一个维度。近邻变化本身不能说明估计更准确。'))+
+ validationPanel()+
  section(L('Communities and labels','社区与标签'),L('After fitting, we weight observed teams by the sigmoid of their fitted interaction. Each coauthor pair receives this weight divided by team size minus one. Cited–citing pairs divide by the product of both sizes. We use weighted Leiden modularity with resolutions 0.5 and 1. We use 34 subject vocabularies drawn from paper titles. We first exclude all papers by the two hubs and compare the share of authors using each vocabulary inside and outside the group. We require an excess of at least five percentage points and 1.4 times the outside share. We rank fields by the product of the excess, the log base two of the inside-to-outside ratio and the geometric mean of the two hub coverage rates. Each hub must have at least two matching titles and 10% coverage. When several groups in the same role share their top choice, we reserve every top choice and visit the tied groups in group number order. Each takes the highest ranked unused alternative that meets the same thresholds, keeping its top choice if none is available. A group label can apply to only part of its membership. We rank hubs by distinct peers and break ties by incident hyperedges and then by author ID.','拟合后按交互项的 sigmoid 值给观测团队赋权。合作关系权重再除以团队人数减一，引用关系除以两端人数的乘积。用加权 Leiden 模块度划分社区，分辨率为 0.5 和 1。我们从标题中整理了 34 个研究方向的词表。先去掉两位枢纽署名的全部论文，再比较各方向在仍有论文的组内外作者中的覆盖率。组内覆盖率须至少高出 5 个百分点，且至少为组外的 1.4 倍。用覆盖率差、覆盖率倍数的二进对数与两位枢纽标题命中率的几何平均数相乘后排序。最终标签须在两位枢纽各自的论文中至少匹配两个标题且覆盖率不低于 10%。若同一角色的多个社区首选方向相同，先保留所有首选方向，再按社区编号依次为重名的社区选取得分最高、达到门槛且尚未占用的其他方向。没有合格备选时沿用首选。标签反映社区中相对突出的方向，成员可能跨领域研究。枢纽按不同联系人数量排序，若人数相同，再依次比较超边数和作者编号。'))+
  section(L('Data and attribution','来源与许可'),L('Derived from the Cross-Statistics Citation Network by Guojun Zhu, Haofei Wang and Mingyang Ren. This analysis uses a revision of the original corpus with updated paper and author links. The 27 December 2026 snapshot of CSCN V2 contains 27,331 author IDs. Of these, 26,344 also occur in the original corpus. Use IDs within a single release because corrections can change which papers belong to an ID. Identical names carry an identifier suffix. Name disambiguation remains imperfect. All search and chart interaction runs locally in your browser.','原始数据为 Guojun Zhu、Haofei Wang 和 Mingyang Ren 发布的跨统计学引用网络。本次分析使用 2026 年 12 月 27 日冻结的 CSCN V2。27,331 个作者编号中有 26,344 个也出现在原始数据中。署名修订可能改变同一编号对应的论文，请在同一版本内按编号关联。同名条目显示编号后缀。姓名消歧仍可能存在误差。所有搜索和图表交互都在浏览器本地运行。')+'<br><br><a href="https://github.com/cscn-atlas/cscn-atlas.github.io/tree/main/results">'+L('Analysis tables and fitted coordinates','分析结果与拟合坐标')+ic('external',14)+'</a> · <a href="'+source+'">'+L('Original CSCN tables','原始 CSCN 数据表')+ic('external',14)+'</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.1038/s41598-019-41695-z">'+L('Leiden algorithm','Leiden 算法')+ic('external',14)+'</a>')+
- '</article>'+footer()+'</div>'
+ '</article>'+footer()+'</div>';
+ if(location.hash==='#about?section=validation') $('validation').scrollIntoView();
 }
 function guide(){
  const dlg=$('guide');
@@ -343,11 +345,13 @@ function connectNeighborhood(focus,part,r,defaultPartner,cap,big,metric){
   '<p class="bridgeHelp">'+L('Choose C from the five nearest neighbors in the large fit. The default shares the most contacts with A, with ties broken by distance rank. Play to expand the observed network. Each dot is one common contact, ordered by when the two links first become visible. The two fits above stay fixed.','C 从大图五近邻中选取。默认选择与 A 共有联系最多的一位，并列时按近邻顺序。播放时逐步扩大观测范围。每个点表示一位共同联系人，按两条联系首次同时出现的阶段排列。上方两次拟合保持不变。')+'</p>';
  const n=part.affected,gain=part.gain,total=part.people.length*5,pair=part.example.map(nameOf).join(' · ');
  host.insertAdjacentHTML('beforeend','<div class="revealCase"><div><div class="eyebrow">'+L('Across all five-neighbor lists','所有五近邻名单')+'</div><p>'+L(fmt(gain)+' of '+fmt(total)+' entries gain their first shared contact as the network grows. This affects '+n+' of '+part.people.length+' focal authors.',fmt(total)+' 个有序近邻对中，有 '+gain+' 对在网络扩展后首次出现共同联系人，涉及 '+part.people.length+' 位中心作者中的 '+n+' 位。')+'</p></div><a id="hiddenCase" class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+'<span>'+L('From zero shared contacts','从零个共同联系人开始')+'<small>'+pair+'</small></span></a></div>');
+ host.querySelector('.revealCase').insertAdjacentHTML('afterend',sourceChart(r));
  const play=$('bridgePlay'),steps=$('bridgeSteps'),names=$('bridgeNames'),find=$('bridgeFind'),detail=$('witness');
  const color=['#ffb581','#6ee6d1','#aaa6ff'];
+ const playLabel=value=>{play.innerHTML=value;host.querySelector('#sourcePlay').innerHTML=value};
  const stop=()=>{
    clearTimeout(timer);timer=null;
-   play.innerHTML=ic('play',17)+(stage===2?L('Play from the start','从头播放'):L('Continue','继续播放'));
+   playLabel(ic('play',17)+(stage===2?L('Play from the start','从头播放'):L('Continue','继续播放')));
  };
  function witness(t){
    if(!t){detail.hidden=true;return}
@@ -407,6 +411,7 @@ function connectNeighborhood(focus,part,r,defaultPartner,cap,big,metric){
  }
  function update(s){
    stage=s;
+   sourceStage(s);
    const v=focus.trace[ids.indexOf(partner)],gain=v[stage]-(stage?v[stage-1]:0);
    steps.innerHTML=stageNames.map((label,j)=>'<button style="--accent:'+color[j]+'" data-stage="'+j+'" aria-pressed="'+(j===stage)+'"><b>'+fmt(v[j])+'</b><span>'+label+'</span></button>').join('');
    const outside=all.filter(t=>t.start===stage&&t.outside).length;
@@ -426,7 +431,7 @@ function connectNeighborhood(focus,part,r,defaultPartner,cap,big,metric){
    if(!host.isConnected||document.hidden){stop();return}
    update(stage===2?0:stage+1);
    if(stage===2){stop();return}
-   play.innerHTML=ic('pause',17)+L('Pause','暂停');
+   playLabel(ic('pause',17)+L('Pause','暂停'));
    timer=setTimeout(tick,2900);
  }
  function launch(){
@@ -436,7 +441,17 @@ function connectNeighborhood(focus,part,r,defaultPartner,cap,big,metric){
  }
  play.onclick=()=>{if(timer)stop();else if(stage===2)launch();else tick()};
  $('playGrowth').onclick=launch;
- steps.onclick=e=>{const b=e.target.closest('[data-stage]');if(b){stop();update(+b.dataset.stage)}};
+ $('sourcePlay').onclick=()=>{
+    if(timer){stop();return}
+    if(stage===2){query=find.value=''}
+    tick();
+ };
+ $('sources').querySelector('.sourceSteps').onclick=e=>{
+   const b=e.target.closest('button[data-step]');if(!b)return;
+   update(+b.dataset.step);stop()
+ };
+ if(location.hash.includes('section=sources')&&!view.play)$('sources').scrollIntoView({block:'center'});
+ steps.onclick=e=>{const b=e.target.closest('[data-stage]');if(b){update(+b.dataset.stage);stop()}};
  $('bridgePeer').onchange=e=>{partner=+e.target.value;view.partner=partner;syncUrl();load()};
  find.oninput=()=>{stop();query=norm(find.value);show(true)};
  host.addEventListener('click',e=>{

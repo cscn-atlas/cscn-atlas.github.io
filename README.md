@@ -15,6 +15,12 @@ The atlas shows coauthorship and citation roles in a revision of the Cross-Stati
 * The coauthorship graph counts distinct teams of two through ten. For citations keep the full linked team of the cited paper, remove shared authors from the citing team, require one to five per side and collapse repeated ordered pairs.
 * SCALE estimates use two latent coordinates with ridge regularization. Both full-network fits and their Uniform comparisons reached the projected gradient tolerance of 0.000003. Most variation in the citation positions lies along a single direction. These are descriptive analyses of this corpus.
 
+## Connections and held-out validation
+
+The [sources of new connections](https://cscn-atlas.github.io/#local?r=Z&section=sources) follow the same five-neighbor lists as the individual examples. Replay the expansion or select a step. The first colored segment counts ordered pairs that gain a first shared contact when all authors enter at the local limits. The second counts those that need larger teams. Both percentages use the number of newly connected pairs in that role.
+
+The [validation section](https://cscn-atlas.github.io/#about?section=validation) presents the coauthorship loss bounds and missing-author comparisons from Supplement D.7. [The display values](docs/assets/validation-data.js) are shared by both languages. The loss ratios compare Uniform with SCALE on held-out teams. They describe a separate set of fits from the maps.
+
 ## Community labels
 
 Each role uses the same [34 subject vocabularies](tools/vocabularies.json). Exclude papers by either hub to measure title coverage inside and outside the group. Require at least five percentage points of excess coverage and an inside share at least 1.4 times the outside share. Each hub must have two or more matching titles covering at least 10% of their titles in that role. Scores multiply the excess, the base-two logarithm of the coverage ratio and the geometric mean of the two hub shares. When several groups in the same role share their top choice, we reserve every top choice and visit the tied groups in group number order. Each takes the highest ranked unused alternative that meets the same thresholds, keeping its top choice if none is available. For example, [Z6](https://cscn-atlas.github.io/#map?group=6) retains Bayesian modeling and [Z7](https://cscn-atlas.github.io/#map?group=7) takes Bayesian nonparametrics. A label describes a pattern in the titles, and individual authors may work in several areas.
