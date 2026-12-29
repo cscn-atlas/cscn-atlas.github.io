@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
  await p.goto(start);await wait('#teamN');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
  assert.equal(await text('#rail .stat strong'),'26,298');
- assert.equal(await p.evaluate(()=>window.CSCN.version),'2.0.0');
+ assert.equal(await p.evaluate(()=>window.CSCN.version),'V2');
  assert.equal(await p.evaluate(()=>window.CSCN.display_name),'CSCN V2');
  assert.equal(await p.evaluate(()=>window.CSCN.frozen_on),'2026-12-29');
  assert.equal(await p.evaluate(()=>P.length),30045);
@@ -215,6 +215,8 @@ const server=http.createServer((req,res)=>{
  await p.waitForFunction(()=>location.hash==='#about?section=validation');
  for(let i=0;i<2;i++){
    assert.equal(await p.locator('.boundRow').count(),5);
+   assert.match(await text('.constantModel'),/SCALE[\s\S]*(?:baseline|基线)/);
+   assert.match(await text('.aboutBody'),/4103[\s\S]*0\.52/);
    assert.match(await text('.boundResult'),/15\.57[\s\S]*72\.25/);
    for(const sel of ['#lossDetails','#recoveryDetails']){
      if(!await p.locator(sel).evaluate(el=>el.open))await click(sel+' summary');

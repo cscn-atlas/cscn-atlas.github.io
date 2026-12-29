@@ -16,8 +16,8 @@ function sourceChart(active) {
   return '<div id="sources" class="sources" data-step="2">'+
     '<div class="between"><h3>'+L('Where do new links come from?','新增联系从哪里来？')+'</h3>'+
     '<button id="sourcePlay" class="secondary"></button></div>'+
-    '<p>'+L('We keep each author’s five SCALE neighbors fixed. Each ordered pair counts once, when its first shared contact appears.',
-      '固定每位作者在大图中的五位近邻。每个有序近邻对只在首次出现共同联系人时计一次。')+'</p>'+
+    '<p>'+L('We keep each author’s five SCALE neighbors fixed. Each ordered pair counts once, when its first shared contact appears. These shares depend on adding authors first. Of 2,000 coauthor pairs from Full, 788 shared a collaborator across the registry, compared with 576 from SCALE. Among all ordered pairs of active authors in the local cited and citing rosters, larger teams accounted for 43.5% and 44.1% of new links. These counts describe the data and cannot rank the fits.',
+      '固定每位作者在大图中的五位近邻。每个有序近邻对只在首次出现共同联系人时计一次。比例取决于先增加作者再提高人数上限的顺序。在全库中，Full 的 2,000 对合作近邻有 788 对存在共同合作者，SCALE 有 576 对。在局部被引和施引两侧各自全部活跃作者的有序配对中，提高人数上限分别带来 43.5% 和 44.1% 的新增联系。这些计数描述数据，无法判断哪个拟合更准确。')+'</p>'+
     '<div class="sourceSteps">'+[L('Local network','局部网络'), L('More authors','扩大作者范围'), L('Larger teams','提高人数上限')].map((v,i)=>
     '<button type="button" data-step="'+i+'" aria-pressed="false"><i></i>'+v+'</button>').join('')+'</div>'+
     '<div class="sourceHead" aria-hidden="true"><span>'+L('Role','角色')+'</span><span>'+L('Share of new pairs','新增联系占比')+'</span><span>'+L('More authors','扩大作者范围')+'</span><span>'+L('Larger teams','提高人数上限')+'</span></div>'+
@@ -88,12 +88,14 @@ function validationPanel(){
       '观察到 Uniform 给出较高概率后，我们按训练团队数选取最活跃的 30 位作者，检查由他们组成的五至十人团队。测试区中没有实际出现的此类团队。可能团队数和两种方法的预期团队数仅针对这一子集。损失比下界覆盖对应阶数范围内的所有测试团队，向下截取两位小数。')+'</p>'+loss+
     '<p>'+L('Both losses include every observed test team. For Uniform we add only the loss on absent test teams in this subset. All omitted terms are nonnegative. For SCALE we bound the absent loss by the sum of fitted odds over all possible teams, using the recursion in the paper. Dividing the first bound by the second gives a lower bound on the loss ratio.',
       '两法都计入全部已观察测试团队的损失。Uniform 仅加上上述子集内未出现团队的测试损失，其余各项非负。SCALE 用所有可能团队的拟合赔率之和控制未出现团队的损失，并用论文中的递推求界。前者的下界除以后者的上界，就得到损失比下界。')+'</p></details>'+
+    '<p class="constantModel">'+L('A separate check assigns one probability to each team size, using its training count divided by 90% of all possible teams of that size. At sizes five to ten, the SCALE loss on present test teams alone exceeded the estimated total loss of this baseline in all five splits. We used the nominal 10% test fraction to estimate how many teams were absent.',
+      '另按每个团队人数设定一个常数概率，等于该阶训练团队数除以该阶可能团队总数的 90%。在五至十人团队上，五次划分中 SCALE 仅在已出现测试团队上的损失就超过这一基线的估计总损失。未出现团队的数量按名义测试比例 10% 估算。')+'</p>'+
     '<details id="recoveryDetails"><summary>'+L('Can we recover a missing author? · Table D.5','能否找回被遮住的作者？· 表 D.5')+'</summary>'+
     '<p>'+L('Hide one author at a time, keeping the other authors and their roles fixed. Top ten measures how often the missing author ranks among the first ten, averaging over ties. Eligible is the share of queries with another candidate of the same positive training frequency in that role. SCALE and Uniform win rates in this group count ties as half.',
       '每次遮住一位作者，固定其余成员和角色。前十命中率衡量该作者进入前十名的比例，并列时取平均。可匹配比例指有其他候选人在该角色的训练频次与目标相同且大于零的题目占比。同频胜率比较目标与这些候选人的排序，平局计半分。')+'</p>'+
     recovery(L('D.5 · Five hyperedge splits (%)','D.5 · 五次超边划分（%）'),rows.slice(0,3))+
-    '<p>'+L('Queries carry equal weight within a split, and each split carries equal weight. For coauthors SCALE led on both measures in all five splits. For citations, frequency led on top-ten hits. Among authors with the same training frequency, SCALE had the higher win rate in '+d.matched_wins[1]+' of five splits on the cited side and '+d.matched_wins[2]+' of five on the citing side.',
-      '每次划分内各题等权，五次划分等权。合作图中 SCALE 在五次划分的两项指标上均领先。引用两侧按频次排序的前十命中率最高。比较同频作者时，五次划分中 SCALE 的胜率高于 Uniform 的次数在被引侧为 '+d.matched_wins[1]+' 次，在施引侧为 '+d.matched_wins[2]+' 次。')+'</p>'+
+    '<p>'+L('Queries carry equal weight within a split, and each split carries equal weight. For coauthors SCALE led on both measures in all five splits. For citations, frequency led on top-ten hits. On the citing side, Uniform beat SCALE on this measure in all five splits and in the paper split. Among authors with the same training frequency, SCALE had the higher win rate in '+d.matched_wins[1]+' of five splits on the cited side and '+d.matched_wins[2]+' of five on the citing side.',
+      '每次划分内各题等权，五次划分等权。合作图中 SCALE 在五次划分的两项指标上均领先。引用两侧按频次排序的前十命中率最高。施引侧的五次超边划分和按论文划分中，Uniform 的前十命中率均高于 SCALE。比较同频作者时，五次划分中 SCALE 的胜率高于 Uniform 的次数在被引侧为 '+d.matched_wins[1]+' 次，在施引侧为 '+d.matched_wins[2]+' 次。')+'</p>'+
     '<p>'+L('On average, '+d.shared_paper+'% of test pairs shared a citing paper with a training pair. We also held out whole citing papers once. Of '+fmt(d.pairs+d.duplicate)+' pairs, '+fmt(d.duplicate)+' also appeared in training and stayed there. The remaining '+fmt(d.pairs)+' came from '+fmt(d.papers)+' papers.',
       '平均有 '+d.shared_paper+'% 的测试团队对与训练团队对出自同一篇施引论文。为此又按整篇施引论文留出一次。'+fmt(d.pairs+d.duplicate)+' 个团队对中有 '+fmt(d.duplicate)+' 个也出现在训练论文中，仍归入训练集。余下 '+fmt(d.pairs)+' 个来自 '+fmt(d.papers)+' 篇论文。')+'</p>'+
     recovery(L('D.5 · One split by citing paper (%)','D.5 · 按施引论文划分一次（%）'),rows.slice(3))+

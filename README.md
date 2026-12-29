@@ -2,7 +2,7 @@
 
 [Explore in English](https://cscn-atlas.github.io/) · [切换至中文](https://cscn-atlas.github.io/cn/) · [Download analysis tables](results/README.md)
 
-The atlas shows coauthorship and citation roles in a revision of the Cross-Statistics Citation Network, CSCN V2. Release 2.0.0 was frozen on 29 December 2026 with 30,045 author records. Both languages share English author names and stable identifiers within this release. Search by name or ID. All interaction runs in the browser.
+The atlas shows coauthorship and citation roles in a revision of the Cross-Statistics Citation Network, CSCN V2. It was frozen on 29 December 2026 with 30,045 author records. Both languages share English author names and stable identifiers within this release. Search by name or ID. All interaction runs in the browser.
 
 ## Explore
 

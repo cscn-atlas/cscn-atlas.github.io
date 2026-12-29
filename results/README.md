@@ -1,6 +1,6 @@
 # CSCN V2 analysis tables
 
-The 29 December 2026 snapshot (release 2.0.0) covers 30,045 author records and 125,305 paper memberships. Use the accompanying [SHA256SUMS](SHA256SUMS) to identify these exact tables. Author IDs are opaque keys, including their prefixes.
+The 29 December 2026 snapshot of CSCN V2 covers 30,045 author records and 125,305 paper memberships. Use the accompanying [SHA256SUMS](SHA256SUMS) to identify these exact tables. Author IDs are opaque keys, including their prefixes.
 
 These are derived results for the [interactive maps](https://cscn-atlas.github.io/). They use a revised author registry and paper links. The [original CSCN](https://github.com/zgj19stat/FOLD/tree/2c71e264ca75b8ed959039b5f687b05bf357871c/data) by Guojun Zhu, Haofei Wang and Mingyang Ren provides the underlying corpus. The tables here are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Do not join different releases by display name or assume an identifier has retained its meaning across releases.
 
