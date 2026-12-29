@@ -23,14 +23,14 @@ for k in 'CD':
 authors=read('authors')
 idx={t['author_id']:i for i,t in enumerate(authors)}
 n=len(idx)
-assert n==len(authors)==27331 and all(k.startswith('author_') for k in idx)
+assert n==len(authors)==30045 and all(k.startswith('author_') for k in idx)
 def position(t,r):
     if not int(t[r+'_support']):return None
     return [round(float(t[r+'_x']),6),round(float(t[r+'_y']),6),int(t[r+'_group'][1:]),
             int(t[r+'_support']),int(t[r+'_distinct_peers'])]
 people=[[t['display'],t['author_id'][7:],int(t['appendix']=='True'),*[position(t,r) for r in 'ZUV']] for t in authors]
-assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[23684,16892,16835]
-assert sum(p[2] for p in people)==53
+assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[26298,17839,19165]
+assert sum(p[2] for p in people)==59
 groups=[[None] for r in 'ZUV']
 hub=read('hubs')
 labels={r['group']:r for r in read('theme-summary')}
@@ -69,18 +69,19 @@ for t in read('topics'):
         assert len(docs)==evidence[4+(j-1)*2]
         support.append([[v['title'],v['matches'],v['doi']] for v in docs])
     groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['peers_cap2']),leaders,
-                      detail['key'],int(t['peers']),VOCAB[detail['key']]['zh'],evidence,support])
-assert len(groups[0])==11 and len(groups[1])==len(groups[2])
+                      detail['key'],int(t['peers']),VOCAB[detail['key']]['zh'],evidence,support,
+                      [int(authors[i][t['role']+'_robust_peers']) for i in leaders]])
+assert len(groups[0])==13 and len(groups[1])==len(groups[2])
 q=len(groups[1])-1
 flows=[[int(v[str(i)]) for i in range(1,q+1)] for v in read('roles')]
 both=Counter((p[4][2],p[5][2]) for p in people if p[4] and p[5])
 assert flows==[[both[i,j] for j in range(1,q+1)] for i in range(1,q+1)]
 layout=[[idx[v['author_id']],round(float(v['x']),5),round(float(v['y']),5)] for v in read('layout')]
-assert len(layout)==len(set(t[0] for t in layout))==18701
+assert len(layout)==len(set(t[0] for t in layout))==22020
 with np.load(root/'prepared/C.npz',allow_pickle=False) as g:
     assert g['authors'].tolist()==list(idx)
     teams=[e for k in range(2,11) for e in g[str(k)].tolist()]
-assert len(teams)==24493
+assert len(teams)==25718
 freq=Counter(i for team in teams for i in team)
 assert all(freq[i]==(p[3][3] if p[3] else 0) for i,p in enumerate(people))
 directed=[]
@@ -94,11 +95,11 @@ with np.load(root/'prepared/D.npz',allow_pickle=False) as g:
             visits+=np.bincount(e.ravel(),minlength=2*n)
             payload=(e%n).astype('<u2').tobytes()
             directed.append([a,b,len(e),base64.b64encode(payload).decode('ascii')])
-assert sum(v[2] for v in directed)==170937
+assert sum(v[2] for v in directed)==173360
 for j,v in enumerate(visits):
     p=people[j%n][4+j//n]
     assert v==(p[3] if p else 0)
-data=dict(display_name='CSCN V2',version='2.0.0',frozen_on='2026-12-27',people=people,groups=groups,flows=flows,refinements=refinements,
+data=dict(display_name='CSCN V2',version='2.0.0',frozen_on='2026-12-29',people=people,groups=groups,flows=flows,refinements=refinements,
      caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
      orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
 local={}

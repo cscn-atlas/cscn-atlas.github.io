@@ -4,7 +4,7 @@ for cn in [False,True]:
     prefix='../' if cn else ''
     lang='zh-CN' if cn else 'en'
     title='CSCN 图谱 · 统计学合作与引用网络' if cn else 'CSCN Atlas · Coauthorship and citation networks'
-    detail='探索 CSCN V2 收录的 27,331 条作者记录及其合作、引用关系与潜在位置。' if cn else 'Explore research teams, citation roles and the fitted positions of authors in the Cross-Statistics Citation Network (CSCN V2), with 27,331 records.'
+    detail='探索 CSCN V2 收录的 30,045 条作者记录及其合作、引用关系与潜在位置。' if cn else 'Explore research teams, citation roles and the fitted positions of authors in the Cross-Statistics Citation Network (CSCN V2), with 30,045 records.'
     page=f"""<!doctype html>
 <html lang="{lang}">
 <head>

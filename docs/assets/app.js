@@ -20,9 +20,9 @@ const keys=P.map(a=>norm(a[0])), fmt=x=>x.toLocaleString('en-US'), pc=(x,d=1)=>(
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const info=(i,r)=>P[i]?.[3+r], nameOf=i=>esc(P[i][0]), role=r=>L(['Coauthorship','Cited','Citing'][r],['合作','被引','施引'][r]);
 const roleN=r=>L(['Coauthors','Citing authors','Authors cited'][r],['合作者','引用该作者的人','被该作者引用的人'][r]);
-const palette=[['#8294ad','#8c9fff','#46e1d4','#ff9283','#cd8cff','#89db99','#ffc566','#52baf7','#fa94c6','#e7d573','#5fd2ff','#c2aeff'],
+const palette=[['#8294ad','#8c9fff','#46e1d4','#ff9283','#cd8cff','#89db99','#ffc566','#52baf7','#fa94c6','#e7d573','#5fd2ff','#bcde84','#f588a7'],
 ['#8294ad','#72b8ff','#ff8eaa','#ffcb73','#49dec6','#abd77a','#b293ff','#56d1ff','#ff9360','#ed95d8','#c596ff','#f29a65','#8ed1ae','#a4acff','#cad876','#f0799f']];
-const cols=(r,k)=>palette[+!!r][k]||palette[0][0];
+const cols=(r,k)=>(G[r][k]&&palette[+!!r][k])||palette[0][0];
 const topic=(r,k)=>!k?L('No record','无记录'):G[r][k]?L(G[r][k][0],G[r][k][7]):L('Smaller groups','其余小组');
 const dot=(r,k)=>'<span class="dot" style="--c:'+cols(r,k)+'"></span>';
 const paths={

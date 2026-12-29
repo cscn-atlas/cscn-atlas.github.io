@@ -1,53 +1,57 @@
-role,group,rank,author_id,name,peers,support,peers_cap2,topic
-Z,1,1,author_6ca423f5d0019ea0,Michael I. Jordan,131,91,13,Machine learning
-Z,1,2,author_ca6d756f8bac62fa,Robert Tibshirani,82,61,21,Machine learning
-Z,2,1,author_17b0e5609ff1aeeb,Raymond J. Carroll,175,111,14,High-dimensional data
-Z,2,2,author_madstat_17976,Joseph G. Ibrahim,141,94,10,High-dimensional data
-Z,3,1,author_c3a56be371974cc6,Dylan S. Small,104,88,19,Causal inference
-Z,3,2,author_622846d4b7720dcf,Tianxi Cai,93,78,12,Causal inference
-Z,4,1,author_00315c06ac02978c,Aviv Regev,131,43,6,Computational biology
-Z,4,2,author_0b41d8ccd762979f,Rob Knight,94,32,1,Computational biology
-Z,5,1,author_53afe3de32bde38c,Ingrid Van Keilegom,65,59,25,Nonparametric methods
-Z,5,2,author_1f9e0279b4ab5afa,Axel Munk,52,38,13,Nonparametric methods
-Z,6,1,author_madstat_10089,Arnaud Doucet,63,42,4,Bayesian modeling
-Z,6,2,author_697b555968419edd,Sylvia Richardson,52,23,3,Bayesian modeling
-Z,7,1,author_1e9e6f0d64138454,David B. Dunson,146,129,48,Bayesian nonparametrics
-Z,7,2,author_665dee511656cd4a,Peter Müller,80,56,6,Bayesian nonparametrics
-Z,8,1,author_0914e00d43ddb5d9,Marc G. Genton,86,75,27,Spatial data & forecasting
-Z,8,2,author_2bb9e381bbe43753,Brian J. Reich,80,64,16,Spatial data & forecasting
-Z,9,1,author_796b946d481d70ed,Victor Chernozhukov,49,38,4,Econometrics
-Z,9,2,author_split_4df78ed5c17b4e27,Xiaohong Chen,45,35,13,Econometrics
-Z,10,1,author_ad622309232f3856,Peter X.-K. Song,66,43,11,Longitudinal data & measurement error
-Z,10,2,author_fee8d9dac04ecf0c,Jeremy M. G. Taylor,62,38,7,Longitudinal data & measurement error
-U,1,1,author_6ca423f5d0019ea0,Michael I. Jordan,1436,1048,92,Bayesian modeling
-U,1,2,author_1e9e6f0d64138454,David B. Dunson,1308,1425,355,Bayesian modeling
-U,2,1,author_f61dfa99d12ff2f3,Trevor Hastie,2571,2488,696,Sparse models
-U,2,2,author_0a3a31b16e123e0a,Hui Zou,2473,2829,1047,Sparse models
-U,3,1,author_5f39b5298e96844c,Donglin Zeng,959,972,189,Biostatistics
-U,3,2,author_madstat_17976,Joseph G. Ibrahim,749,500,57,Biostatistics
-U,4,1,author_madstat_32910,Adrian E. Raftery,1131,817,369,Spatial data & forecasting
-U,4,2,author_ccaf3906bedee804,Tilmann Gneiting,916,892,363,Spatial data & forecasting
-U,5,1,author_f7cc7c2a371eb4f3,Matthew Stephens,521,305,143,Computational biology
-U,5,2,author_af8d462b6c8c6d77,W. Evan Johnson,466,212,0,Computational biology
-U,6,1,author_aefa0c3f263ecc18,Peter Hall,1512,1690,604,Functional data
-U,6,2,author_17b0e5609ff1aeeb,Raymond J. Carroll,1279,1081,170,Functional data
-U,7,1,author_796b946d481d70ed,Victor Chernozhukov,1135,1368,285,Econometrics
-U,7,2,author_318720d516df8cc0,Joël L. Horowitz,766,610,236,Econometrics
-U,8,1,author_b2cbffd57da15b74,Jianqing Fan,2096,3567,699,Semiparametric models
-U,8,2,author_5063f9cdd9cfe3ff,Runze Li,1334,1867,280,Semiparametric models
-V,1,1,author_1e9e6f0d64138454,David B. Dunson,1061,1046,274,Bayesian modeling
-V,1,2,author_0794f35b4b2e839c,Faming Liang,533,379,104,Bayesian modeling
-V,2,1,author_b2cbffd57da15b74,Jianqing Fan,1055,1490,233,Sparse models
-V,2,2,author_madstat_5141,T. Tony Cai,869,1022,195,Sparse models
-V,3,1,author_5f39b5298e96844c,Donglin Zeng,690,572,113,Biostatistics
-V,3,2,author_9826102da56ebfd2,Rui Song,617,579,87,Biostatistics
-V,4,1,author_2bb9e381bbe43753,Brian J. Reich,702,544,114,Spatial data & forecasting
-V,4,2,author_0914e00d43ddb5d9,Marc G. Genton,533,467,150,Spatial data & forecasting
-V,5,1,author_madstat_17976,Joseph G. Ibrahim,476,293,53,Computational biology
-V,5,2,author_f7cc7c2a371eb4f3,Matthew Stephens,204,111,48,Computational biology
-V,6,1,author_8aabdcd10b3a49f8,Hongtu Zhu,830,727,78,Functional data
-V,6,2,author_17b0e5609ff1aeeb,Raymond J. Carroll,697,626,79,Functional data
-V,7,1,author_c43dd9991531b4c5,Xiaofeng Shao,509,482,182,Time series & change points
-V,7,2,author_ffbc364d3914927d,Wei Biao Wu,407,337,118,Time series & change points
-V,8,1,author_5063f9cdd9cfe3ff,Runze Li,897,1114,122,Semiparametric models
-V,8,2,author_c769810e26a31a53,Yanyuan Ma,675,533,126,Semiparametric models
+role,group,rank,author_id,name,peers,robust_peers,support,peers_cap2,topic
+Z,1,1,author_6ca423f5d0019ea0,Michael I. Jordan,132,126,91,13,Machine learning
+Z,1,2,author_d07d119fe9a01cd8,Yee Whye Teh,72,66,40,9,Machine learning
+Z,2,1,author_17b0e5609ff1aeeb,Raymond J. Carroll,189,184,114,12,Longitudinal data & measurement error
+Z,2,2,author_madstat_17976,Joseph G. Ibrahim,151,144,96,8,Longitudinal data & measurement error
+Z,3,1,author_5063f9cdd9cfe3ff,Runze Li,131,128,105,17,High-dimensional data
+Z,3,2,author_b2cbffd57da15b74,Jianqing Fan,125,121,119,25,High-dimensional data
+Z,4,1,author_00315c06ac02978c,Aviv Regev,131,124,43,6,Computational biology
+Z,4,2,author_0b41d8ccd762979f,Rob Knight,94,86,31,1,Computational biology
+Z,5,1,author_c3a56be371974cc6,Dylan S. Small,110,102,90,18,Biostatistics
+Z,5,2,author_622846d4b7720dcf,Tianxi Cai,103,99,83,13,Biostatistics
+Z,6,1,author_aefa0c3f263ecc18,Peter Hall,98,94,85,39,Nonparametric methods
+Z,6,2,author_031126daee36943e,Holger Dette,86,84,96,34,Nonparametric methods
+Z,7,1,author_1e9e6f0d64138454,David B. Dunson,156,150,132,48,Bayesian modeling
+Z,7,2,author_madstat_10089,Arnaud Doucet,63,57,42,4,Bayesian modeling
+Z,8,1,author_f70ac44fed90d31c,Brent A. Coull,90,85,41,2,Bayesian health studies
+Z,8,2,author_665dee511656cd4a,Peter Müller,84,79,56,4,Bayesian health studies
+Z,9,1,author_e3efb9c2872a19ad,Éric Moulines,48,45,34,6,Statistical theory
+Z,9,2,author_1ec2aa8b68fda1e6,Francis R. Bach,47,44,29,8,Statistical theory
+Z,10,1,author_0914e00d43ddb5d9,Marc G. Genton,99,95,82,29,Spatial data & forecasting
+Z,10,2,author_3f5e948a63c187dd,Håvard Rue,62,57,34,6,Spatial data & forecasting
+Z,11,1,author_158f44ef5c2ade03,Malay Ghosh,55,52,37,10,Surveys & epidemiology
+Z,11,2,author_697b555968419edd,Sylvia Richardson,53,49,23,3,Surveys & epidemiology
+Z,12,1,author_madstat_8084,Ciprian M. Crainiceanu,86,82,53,2,Imaging & signals
+Z,12,2,author_fb92bf3f1fcc656a,Brian Caffo,83,79,40,1,Imaging & signals
+U,1,1,author_1e9e6f0d64138454,David B. Dunson,1411,1369,1416,326,Bayesian modeling
+U,1,2,author_6ca423f5d0019ea0,Michael I. Jordan,1524,1310,1053,86,Bayesian modeling
+U,2,1,author_5f39b5298e96844c,Donglin Zeng,1058,962,977,174,Biostatistics
+U,2,2,author_madstat_17976,Joseph G. Ibrahim,786,723,486,50,Biostatistics
+U,3,1,author_ca6d756f8bac62fa,Robert Tibshirani,2547,2176,2430,439,High-dimensional data
+U,3,2,author_f61dfa99d12ff2f3,Trevor Hastie,2760,2113,2503,683,High-dimensional data
+U,4,1,author_df63aa488da25580,Richard J. Samworth,754,673,673,223,Machine learning
+U,4,2,author_13333b0253608d29,Alessandro Rinaldo,670,563,438,190,Machine learning
+U,5,1,author_2bb9e381bbe43753,Brian J. Reich,913,813,590,178,Spatial data & forecasting
+U,5,2,author_madstat_32910,Adrian E. Raftery,1225,798,826,348,Spatial data & forecasting
+U,6,1,author_f7cc7c2a371eb4f3,Matthew Stephens,537,459,304,129,Computational biology
+U,6,2,author_9b8838ff807554db,Rafael A. Irizarry,320,267,166,15,Computational biology
+U,7,1,author_796b946d481d70ed,Victor Chernozhukov,1222,1158,1403,222,Econometrics
+U,7,2,author_8f040984d32bfa39,Alexandre Belloni,766,670,685,168,Econometrics
+U,8,1,author_aefa0c3f263ecc18,Peter Hall,1614,1545,1698,587,Functional data
+U,8,2,author_17b0e5609ff1aeeb,Raymond J. Carroll,1369,1273,1084,164,Functional data
+V,1,1,author_1e9e6f0d64138454,David B. Dunson,1072,1044,1043,265,Bayesian modeling
+V,1,2,author_ff7a34d60b25ed50,Veerabhadran Baladandayuthapani,411,387,299,17,Bayesian modeling
+V,2,1,author_c769810e26a31a53,Yanyuan Ma,679,652,537,106,Biostatistics
+V,2,2,author_5f39b5298e96844c,Donglin Zeng,672,637,561,69,Biostatistics
+V,3,1,author_b2cbffd57da15b74,Jianqing Fan,1065,1002,1498,205,High-dimensional data
+V,3,2,author_5063f9cdd9cfe3ff,Runze Li,915,879,1135,124,High-dimensional data
+V,4,1,author_6ca423f5d0019ea0,Michael I. Jordan,556,512,329,39,Machine learning
+V,4,2,author_df63aa488da25580,Richard J. Samworth,523,478,487,143,Machine learning
+V,5,1,author_2bb9e381bbe43753,Brian J. Reich,702,664,547,100,Spatial data & forecasting
+V,5,2,author_0914e00d43ddb5d9,Marc G. Genton,533,498,467,115,Spatial data & forecasting
+V,6,1,author_madstat_17976,Joseph G. Ibrahim,464,439,278,17,Computational biology
+V,6,2,author_ba9f36dd3a31891e,Xihong Lin,294,277,185,28,Computational biology
+V,7,1,author_031126daee36943e,Holger Dette,686,649,710,205,Time series & change points
+V,7,2,author_c43dd9991531b4c5,Xiaofeng Shao,517,499,504,166,Time series & change points
+V,8,1,author_8aabdcd10b3a49f8,Hongtu Zhu,826,783,721,71,Functional data
+V,8,2,author_17b0e5609ff1aeeb,Raymond J. Carroll,684,630,612,64,Functional data

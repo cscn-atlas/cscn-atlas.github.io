@@ -17,10 +17,10 @@ def copy(path,out):
     assert path.is_file()
     shutil.copyfile(path,release/out)
 people=read('authors')
-assert len(people)==len({p['author_id'] for p in people})==27331
+assert len(people)==len({p['author_id'] for p in people})==30045
 assert all(not any('\u4e00'<=c<='\u9fff' for c in p['display']) for p in people)
 keys=['author_id','display','R','h','appendix']+[r+'_'+col for r in 'ZUV' for col in
-     ['support','papers','x','y','uniform_x','uniform_y','group','shown','topic','distinct_peers','peers_cap2','percentile','hub']]
+     ['support','papers','x','y','uniform_x','uniform_y','group','shown','topic','distinct_peers','robust_peers','peers_cap2','percentile','hub']]
 with (release/'authors.csv').open('w',encoding='utf8',newline='') as f:
     wr=csv.DictWriter(f,keys,lineterminator='\n',extrasaction='ignore')
     wr.writeheader()

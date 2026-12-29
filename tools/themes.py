@@ -18,6 +18,10 @@ SETTINGS = {
 
 def match(title, key):
     text = " ".join(re.findall("[a-z0-9]+", unicodedata.normalize("NFKC", title).lower()))
+    if key == 'bayesBio':
+        # Show the actual keywords, omitting intervening title words.
+        a, b = match(title, 'bayes'), match(title, 'health')
+        return sorted(set(a + b)) if a and b else []
     return sorted({m.group() for m in PATTERNS[key].finditer(text)})
 
 def score(row):
@@ -55,6 +59,11 @@ def verify(folder, *, bilingual=True):
     def read(name):
         with (folder / (name + ".csv")).open(encoding="utf8", newline="") as f:
             return list(csv.DictReader(f))
+    assert match("Clinical trials with Bayesian priors", "bayesBio")
+    assert match("Bayesian models for cancer", "bayesBio")
+    assert not match("Bayesian models for surveys", "bayesBio")
+    assert not match("Clinical trials", "bayesBio")
+    assert match("Small-area estimation", "population")
     assert not match("Gene–environment interactions", "spLong")
     assert not match("False discovery rates", "rates")
     assert match("False discovery rates", "tests")

@@ -1,27 +1,29 @@
 role,group,members,absent_cap2,peers,peers_cap2,topic
-Z,1,3471,2220,22209,2275,Machine learning
-Z,2,3301,1604,24508,4111,High-dimensional data
-Z,3,2657,1495,18988,2381,Causal inference
-Z,4,2451,1924,24437,720,Computational biology
-Z,5,1752,705,9100,2275,Nonparametric methods
-Z,6,1634,821,8874,1619,Bayesian modeling
-Z,7,1063,622,7022,875,Bayesian nonparametrics
-Z,8,1034,549,5941,1029,Spatial data & forecasting
-Z,9,669,150,3474,1200,Econometrics
-Z,10,669,387,4651,575,Longitudinal data & measurement error
-U,1,3201,1800,104880,19525,Bayesian modeling
-U,2,3010,1643,156825,33237,Sparse models
-U,3,2508,1430,83372,13482,Biostatistics
-U,4,1793,907,47126,10090,Spatial data & forecasting
-U,5,1385,865,40215,4359,Computational biology
-U,6,1508,822,61935,11424,Functional data
-U,7,1404,440,59606,19957,Econometrics
-U,8,949,463,54809,10361,Semiparametric models
-V,1,2933,1305,105484,20462,Bayesian modeling
-V,2,2972,1174,147082,30538,Sparse models
-V,3,2467,1170,86777,13962,Biostatistics
-V,4,1685,666,49521,10661,Spatial data & forecasting
-V,5,1990,1212,39341,4340,Computational biology
-V,6,1512,608,63193,12393,Functional data
-V,7,1438,302,61376,20506,Time series & change points
-V,8,828,229,57455,10086,Semiparametric models
+Z,1,3604,2305,22564,2298,Machine learning
+Z,2,3257,1961,23804,2805,Longitudinal data & measurement error
+Z,3,2713,1179,16626,3503,High-dimensional data
+Z,4,2686,2080,26240,881,Computational biology
+Z,5,1883,1168,13619,1375,Biostatistics
+Z,6,1625,759,8722,1879,Nonparametric methods
+Z,7,1440,766,8755,1393,Bayesian modeling
+Z,8,1222,815,8243,710,Bayesian health studies
+Z,9,1070,484,5448,1196,Statistical theory
+Z,10,903,507,4926,811,Spatial data & forecasting
+Z,11,878,526,4770,637,Surveys & epidemiology
+Z,12,739,496,5120,426,Imaging & signals
+U,1,3194,1849,108160,17985,Bayesian modeling
+U,2,2827,1728,96383,13342,Biostatistics
+U,3,2033,1124,157664,28331,High-dimensional data
+U,4,2159,1248,67708,11449,Machine learning
+U,5,1930,1052,52345,9901,Spatial data & forecasting
+U,6,1420,923,41545,4194,Computational biology
+U,7,1670,616,69085,20818,Econometrics
+U,8,1520,883,63409,10344,Functional data
+V,1,3097,1406,109029,19040,Bayesian modeling
+V,2,3005,1607,100617,13487,Biostatistics
+V,3,2572,950,157534,26993,High-dimensional data
+V,4,1938,942,60751,10988,Machine learning
+V,5,2029,885,52561,10020,Spatial data & forecasting
+V,6,2050,1269,41303,4259,Computational biology
+V,7,1748,445,71831,21427,Time series & change points
+V,8,1668,722,63645,10767,Functional data

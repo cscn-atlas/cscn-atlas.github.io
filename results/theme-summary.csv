@@ -1,27 +1,29 @@
 group,key,in_hits,in_total,out_hits,out_total,difference,h1,h2,topic,chinese,members,hub1,total1,hub2,total2
-Z1,learn,2122,3439,4856,20207,0.3767270742580214,38,18,Machine learning,机器学习,3471,Michael I. Jordan,100,Robert Tibshirani,75
-Z2,high,1339,3236,4025,20363,0.2161200205151651,24,14,High-dimensional data,高维数据,3301,Raymond J. Carroll,129,Joseph G. Ibrahim,117
-Z3,causal,761,2616,1932,21023,0.1990027923400044,66,15,Causal inference,因果推断,2657,Dylan S. Small,100,Tianxi Cai,98
-Z4,gen,1939,2389,2342,21231,0.7013262728850865,36,29,Computational biology,计算生物学,2451,Aviv Regev,43,Rob Knight,32
-Z5,nonparam,519,1717,3372,21929,0.1485024218972369,36,6,Nonparametric methods,非参数方法,1752,Ingrid Van Keilegom,80,Axel Munk,45
-Z6,bayes,637,1608,3550,22047,0.2351246387466667,8,14,Bayesian modeling,贝叶斯建模,1634,Arnaud Doucet,46,Sylvia Richardson,25
-Z7,bnp,95,1013,366,22620,0.0776004776106896,27,12,Bayesian nonparametrics,贝叶斯非参数方法,1063,David B. Dunson,163,Peter Müller,63
-Z8,spPred,301,998,2244,22645,0.2025084835159389,35,43,Spatial data & forecasting,空间数据与预测,1034,Marc G. Genton,91,Brian J. Reich,76
-Z9,econ,405,659,2846,23014,0.490903669772559,23,7,Econometrics,计量经济学,669,Victor Chernozhukov,52,Xiaohong Chen,41
-Z10,repeated,92,638,1990,23013,0.0577277637949492,13,10,Longitudinal data & measurement error,纵向数据与测量误差,669,Peter X.-K. Song,53,Jeremy M. G. Taylor,49
-U1,bayes,1305,3166,1600,13674,0.2951816557579245,16,90,Bayesian modeling,贝叶斯建模,3201,Michael I. Jordan,83,David B. Dunson,137
-U2,sparse,864,2997,1602,13874,0.1728205068265613,15,20,Sparse models,稀疏建模,3010,Trevor Hastie,39,Hui Zou,44
-U3,health,1530,2480,2838,14369,0.4194269585734522,54,29,Biostatistics,生物统计,2508,Donglin Zeng,89,Joseph G. Ibrahim,75
-U4,spPred,622,1781,1193,15087,0.2701672988041249,9,18,Spatial data & forecasting,空间数据与预测,1793,Adrian E. Raftery,29,Tilmann Gneiting,25
-U5,gen,997,1376,1178,15505,0.648588461711526,16,3,Computational biology,计算生物学,1385,Matthew Stephens,21,W. Evan Johnson,3
-U6,function,653,1494,1613,15358,0.3320549637888272,24,16,Functional data,函数型数据,1508,Peter Hall,111,Raymond J. Carroll,95
-U7,econ,686,1402,1721,15488,0.3781827134494995,22,11,Econometrics,计量经济学,1404,Victor Chernozhukov,47,Joël L. Horowitz,20
-U8,semi,205,940,1174,15920,0.1443413877900139,14,22,Semiparametric models,半参数模型,949,Jianqing Fan,124,Runze Li,92
-V1,bayes,1365,2903,1871,13897,0.3355698639201045,91,13,Bayesian modeling,贝叶斯建模,2933,David B. Dunson,143,Faming Liang,43
-V2,sparse,1111,2960,1676,13855,0.2543706779677548,21,22,Sparse models,稀疏建模,2972,Jianqing Fan,127,T. Tony Cai,124
-V3,health,1693,2443,3632,14367,0.440198850204229,64,22,Biostatistics,生物统计,2467,Donglin Zeng,108,Rui Song,51
-V4,spPred,687,1653,1487,15147,0.3174367304469436,43,35,Spatial data & forecasting,空间数据与预测,1685,Brian J. Reich,76,Marc G. Genton,75
-V5,gen,1495,1975,1335,14821,0.6668871315845888,15,19,Computational biology,计算生物学,1990,Joseph G. Ibrahim,69,Matthew Stephens,25
-V6,function,723,1487,1925,15299,0.3603886360616332,20,18,Functional data,函数型数据,1512,Hongtu Zhu,83,Raymond J. Carroll,101
-V7,time,769,1432,2837,15390,0.3526706923526486,22,27,Time series & change points,时间序列与变点,1438,Xiaofeng Shao,47,Wei Biao Wu,37
-V8,semi,239,816,1337,15998,0.2093192102444178,24,23,Semiparametric models,半参数模型,828,Runze Li,109,Yanyuan Ma,88
+Z1,learn,2151,3564,5369,22693,0.3669425716202255,38,11,Machine learning,机器学习,3604,Michael I. Jordan,100,Yee Whye Teh,52
+Z2,repeated,620,3175,1613,23023,0.1252152161429806,39,23,Longitudinal data & measurement error,纵向数据与测量误差,3257,Raymond J. Carroll,130,Joseph G. Ibrahim,117
+Z3,high,1020,2683,4877,23580,0.1733436296829502,75,64,High-dimensional data,高维数据,2713,Runze Li,116,Jianqing Fan,138
+Z4,gen,2050,2617,2399,23612,0.6817388210407834,36,28,Computational biology,计算生物学,2686,Aviv Regev,43,Rob Knight,31
+Z5,health,1108,1833,6924,24409,0.3208076796908262,40,56,Biostatistics,生物统计,1883,Dylan S. Small,100,Tianxi Cai,100
+Z6,nonparam,402,1575,3721,24667,0.1043887823909715,52,20,Nonparametric methods,非参数方法,1625,Peter Hall,128,Holger Dette,130
+Z7,bayes,629,1393,4016,24848,0.2899207656348156,101,8,Bayesian modeling,贝叶斯建模,1440,David B. Dunson,164,Arnaud Doucet,46
+Z8,bayesBio,206,1166,886,25076,0.1413397952899001,6,13,Bayesian health studies,贝叶斯健康研究,1222,Brent A. Coull,44,Peter Müller,63
+Z9,rates,330,1046,3934,25228,0.1595497248648728,15,6,Statistical theory,统计理论,1070,Éric Moulines,45,Francis R. Bach,35
+Z10,spPred,318,864,2488,25384,0.2700410582344084,38,10,Spatial data & forecasting,空间数据与预测,903,Marc G. Genton,95,Håvard Rue,36
+Z11,population,152,860,2080,25413,0.0948963129107149,12,7,Surveys & epidemiology,调查抽样与流行病学,878,Malay Ghosh,40,Sylvia Richardson,25
+Z12,image,161,704,2699,25550,0.1230571739903931,18,25,Imaging & signals,成像与信号,739,Ciprian M. Crainiceanu,55,Brian Caffo,45
+U1,bayes,1371,3160,1687,14622,0.3184866656624576,89,16,Bayesian modeling,贝叶斯建模,3194,David B. Dunson,138,Michael I. Jordan,83
+U2,health,1705,2792,2855,14997,0.4203019448206738,52,28,Biostatistics,生物统计,2827,Donglin Zeng,87,Joseph G. Ibrahim,71
+U3,high,1145,2023,3127,15792,0.3679794508541839,30,19,High-dimensional data,高维数据,2033,Robert Tibshirani,64,Trevor Hastie,38
+U4,learn,1183,2151,3886,15677,0.3020976965043413,9,6,Machine learning,机器学习,2159,Richard J. Samworth,45,Alessandro Rinaldo,25
+U5,spPred,656,1909,1227,15889,0.2664121750089122,33,9,Spatial data & forecasting,空间数据与预测,1930,Brian J. Reich,63,Adrian E. Raftery,29
+U6,gen,1018,1402,1180,16419,0.6542376056270358,16,15,Computational biology,计算生物学,1420,Matthew Stephens,21,Rafael A. Irizarry,19
+U7,econ,683,1667,1818,16169,0.2972806762167883,22,7,Econometrics,计量经济学,1670,Victor Chernozhukov,47,Alexandre Belloni,19
+U8,function,670,1509,1685,16287,0.3405459061191273,24,17,Functional data,函数型数据,1520,Peter Hall,111,Raymond J. Carroll,94
+V1,bayes,1590,3061,2043,16051,0.3921563028301389,90,17,Bayesian modeling,贝叶斯建模,3097,David B. Dunson,142,Veerabhadran Baladandayuthapani,29
+V2,health,2040,2965,3827,16154,0.4511197139004201,29,62,Biostatistics,生物统计,3005,Yanyuan Ma,87,Donglin Zeng,105
+V3,high,1670,2551,3334,16579,0.4535474628691172,62,75,High-dimensional data,高维数据,2572,Jianqing Fan,127,Runze Li,110
+V4,learn,972,1926,4258,17216,0.2573448302817634,20,8,Machine learning,机器学习,1938,Michael I. Jordan,49,Richard J. Samworth,47
+V5,spPred,773,1985,1593,17123,0.2963878919614212,43,35,Spatial data & forecasting,空间数据与预测,2029,Brian J. Reich,75,Marc G. Genton,75
+V6,gen,1550,2036,1381,17074,0.6804134458739987,14,21,Computational biology,计算生物学,2050,Joseph G. Ibrahim,68,Xihong Lin,48
+V7,time,890,1734,3066,17396,0.3370167159826478,31,22,Time series & change points,时间序列与变点,1748,Holger Dette,99,Xiaofeng Shao,47
+V8,function,796,1640,2089,17469,0.3657825918805298,21,17,Functional data,函数型数据,1668,Hongtu Zhu,84,Raymond J. Carroll,97

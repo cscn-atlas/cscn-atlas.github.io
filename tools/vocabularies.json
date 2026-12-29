@@ -168,5 +168,15 @@
     "en": "Bayesian nonparametrics",
     "zh": "贝叶斯非参数方法",
     "pattern": "bayes(?:ian)? non ?parametric\\w*|non ?parametric bayes\\w*|dirichlet (?:process\\w*|mixtures?)|stick breaking|polya trees?|pitman yor|beta processes|normalized random measures?"
+  },
+  "bayesBio": {
+    "en": "Bayesian health studies",
+    "zh": "贝叶斯健康研究",
+    "pattern": "(?:bayes\\w*|priors?|posterior\\w*|dirichlet\\w*|hierarchical models?|hierarchical modeling|gaussian processes?|shrinkage priors?)\\b.*?\\b(?:patients?|clinical|trials?|treatments?|survival|censored|censoring|case control|epidemiolog\\w*|cancer|disease[s]?|health\\w*|mortality|diagnos\\w*|medical|biomarkers?|prognos\\w*|drug[s]?|risk[s]?|failure time|exposures?|pollution|randomized|randomised|causal\\w*|confound\\w*|interventions?|vaccine\\w*|infectio\\w*|covid|hiv|hospital[s]?|screening tests?|dose[s]?|competing risks?|meta analys\\w*|evidence synthesis|meta regression|meta analyti\\w*|healthcare|health care|systematic review\\w*)|(?:patients?|clinical|trials?|treatments?|survival|censored|censoring|case control|epidemiolog\\w*|cancer|disease[s]?|health\\w*|mortality|diagnos\\w*|medical|biomarkers?|prognos\\w*|drug[s]?|risk[s]?|failure time|exposures?|pollution|randomized|randomised|causal\\w*|confound\\w*|interventions?|vaccine\\w*|infectio\\w*|covid|hiv|hospital[s]?|screening tests?|dose[s]?|competing risks?|meta analys\\w*|evidence synthesis|meta regression|meta analyti\\w*|healthcare|health care|systematic review\\w*)\\b.*?\\b(?:bayes\\w*|priors?|posterior\\w*|dirichlet\\w*|hierarchical models?|hierarchical modeling|gaussian processes?|shrinkage priors?)"
+  },
+  "population": {
+    "en": "Surveys & epidemiology",
+    "zh": "调查抽样与流行病学",
+    "pattern": "surveys?|census|nonresponse|non response|small areas?|population based|finite populations?|sampling designs?|case control|epidemiolog\\w*|prevalence|incidence|cohorts?|disease mapping|surveillance|mortality|confound\\w*|ecological studies|public health|environmental health|population health"
   }
 }

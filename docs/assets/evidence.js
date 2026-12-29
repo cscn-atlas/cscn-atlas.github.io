@@ -34,8 +34,8 @@ function sourceStage(s) {
       '从局部网络中没有共同联系人的近邻对开始。右侧数字列出扩展后首次出现联系的两种来源。'),
     L('First add all authors, keeping teams of up to four for coauthorship and two per side for citations.',
       '先加入全库作者。合作团队仍限四人，引用两端仍各限两人。'),
-    L('Next allow ten coauthors and five authors per citation side. Larger teams reveal nearly two in five new links in each citation role, versus one in seven for coauthorship.',
-      '再把合作团队放宽到十人，引用两端各放宽到五人。引用两侧各有约五分之二的新增联系需要更大的团队，合作网络中这一比例约为七分之一。')
+    L('Next allow ten coauthors and five authors per citation side. Larger teams reveal about two in five new links in each citation role, versus one in eight for coauthorship.',
+      '再把合作团队放宽到十人，引用两端各放宽到五人。引用两侧各有约五分之二的新增联系需要更大的团队，合作网络中这一比例约为八分之一。')
   ][s];
 }
 
@@ -92,11 +92,11 @@ function validationPanel(){
     '<p>'+L('Hide one author at a time, keeping the other authors and their roles fixed. Top ten measures how often the missing author ranks among the first ten, averaging over ties. Eligible is the share of queries with another candidate of the same positive training frequency in that role. SCALE and Uniform win rates in this group count ties as half.',
       '每次遮住一位作者，固定其余成员和角色。前十命中率衡量该作者进入前十名的比例，并列时取平均。可匹配比例指有其他候选人在该角色的训练频次与目标相同且大于零的题目占比。同频胜率比较目标与这些候选人的排序，平局计半分。')+'</p>'+
     recovery(L('D.5 · Five hyperedge splits (%)','D.5 · 五次超边划分（%）'),rows.slice(0,3))+
-    '<p>'+L('Queries carry equal weight within a split, and each split carries equal weight. For coauthors SCALE led on both measures in all five splits. For citations, frequency led on top-ten hits. Among equally frequent authors, SCALE beat Uniform in three of five splits per role.',
-      '每次划分内各题等权，五次划分等权。合作图中 SCALE 在五次划分的两项指标上均领先。引用两侧按频次排序的前十命中率最高。同频比较中，五次划分中，SCALE 在两个角色上各有三次领先 Uniform。')+'</p>'+
+    '<p>'+L('Queries carry equal weight within a split, and each split carries equal weight. For coauthors SCALE led on both measures in all five splits. For citations, frequency led on top-ten hits. Among authors with the same training frequency, SCALE had the higher win rate in '+d.matched_wins[1]+' of five splits on the cited side and '+d.matched_wins[2]+' of five on the citing side.',
+      '每次划分内各题等权，五次划分等权。合作图中 SCALE 在五次划分的两项指标上均领先。引用两侧按频次排序的前十命中率最高。比较同频作者时，五次划分中 SCALE 的胜率高于 Uniform 的次数在被引侧为 '+d.matched_wins[1]+' 次，在施引侧为 '+d.matched_wins[2]+' 次。')+'</p>'+
     '<p>'+L('On average, '+d.shared_paper+'% of test pairs shared a citing paper with a training pair. We also held out whole citing papers once. Of '+fmt(d.pairs+d.duplicate)+' pairs, '+fmt(d.duplicate)+' also appeared in training and stayed there. The remaining '+fmt(d.pairs)+' came from '+fmt(d.papers)+' papers.',
       '平均有 '+d.shared_paper+'% 的测试团队对与训练团队对出自同一篇施引论文。为此又按整篇施引论文留出一次。'+fmt(d.pairs+d.duplicate)+' 个团队对中有 '+fmt(d.duplicate)+' 个也出现在训练论文中，仍归入训练集。余下 '+fmt(d.pairs)+' 个来自 '+fmt(d.papers)+' 篇论文。')+'</p>'+
     recovery(L('D.5 · One split by citing paper (%)','D.5 · 按施引论文划分一次（%）'),rows.slice(3))+
-    '<p>'+L('The table weights queries equally. Giving each paper with eligible queries equal weight gives '+w[0]+' for SCALE and '+w[1]+' for Uniform on the cited side. The small gap reverses on the citing side, with '+w[2]+' and '+w[3]+', respectively.',
-      '表内按题等权。改为有可匹配题目的论文等权后，被引侧 SCALE 和 Uniform 的同频胜率分别为 '+w[0]+' 和 '+w[1]+'，施引侧的微小差异方向反转，分别为 '+w[2]+' 和 '+w[3]+'。')+'</p></details></section>';
+    '<p>'+L('The table weights queries equally. Giving each paper with eligible queries equal weight gives '+w[0]+' for SCALE and '+w[1]+' for Uniform on the cited side. On the citing side the rates are '+w[2]+' and '+w[3]+', respectively.',
+      '表内按题等权。改为有可匹配题目的论文等权后，被引侧 SCALE 和 Uniform 的同频胜率分别为 '+w[0]+' 和 '+w[1]+'，施引侧分别为 '+w[2]+' 和 '+w[3]+'。')+'</p></details></section>';
 }
