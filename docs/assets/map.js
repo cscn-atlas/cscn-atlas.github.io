@@ -397,8 +397,11 @@ function flowCanvas(){
    }
    for(let j=1;j<=2;j++){
     let left=j===1,num=denom[j][i],X=left?x:y,g=i+1,c=cols(j,g),tx=X+(left?-17:17),u='ZUV'[j]+g;
-    const abbreviated=compact||topic(j,g).length*fs*.56+25>margin;
-    nodes+='<g class="node" data-side="'+j+'" data-gr="'+g+'" tabindex="0" role="button" aria-label="'+role(j)+' '+topic(j,g)+'" fill="'+c+'"><rect rx="2" x="'+(left?X-7:X)+'" y="'+top(j,i)+'" width="7" height="'+num*unit+'"/><text x="'+tx+'" y="'+(cy(i)-2)+'" font-size="'+fs+'" font-weight="600" text-anchor="'+(left?'end':'start')+'">'+(abbreviated?u:topic(j,g))+'</text><text x="'+tx+'" y="'+(cy(i)+fs+2)+'" font-size="'+(sm?8.8:fs-1)+'" fill="#b1c0d6" text-anchor="'+(left?'end':'start')+'">'+(abbreviated?'':u+' · ')+fmt(num)+'</text></g>';
+    // A label that is too long for the margin takes two lines, and the number stands alone if a line is still too long.
+    const fits=t=>[...t].reduce((w,ch)=>w+(ch>'\u2e7f'?1:.56),0)*fs+25<=margin,name=topic(j,g),cut=name.search(/ & |与/)+(zh?1:2);
+    const lines=compact?[u]:fits(name)?[name]:[name.slice(0,cut),name.slice(cut).trim()].every(t=>t&&fits(t))?[name.slice(0,cut),name.slice(cut).trim()]:[u];
+    const abbreviated=lines[0]===u,lift=(lines.length-1)*(fs+2)/2,anchor='" text-anchor="'+(left?'end':'start')+'">';
+    nodes+='<g class="node" data-side="'+j+'" data-gr="'+g+'" tabindex="0" role="button" aria-label="'+role(j)+' '+topic(j,g)+'" fill="'+c+'"><rect rx="2" x="'+(left?X-7:X)+'" y="'+top(j,i)+'" width="7" height="'+num*unit+'"/>'+lines.map((t,l)=>'<text x="'+tx+'" y="'+(cy(i)-2-lift+l*(fs+2))+'" font-size="'+fs+'" font-weight="600'+anchor+t+'</text>').join('')+'<text x="'+tx+'" y="'+(cy(i)+fs+2+lift)+'" font-size="'+(sm?8.8:fs-1)+'" fill="#b1c0d6'+anchor+(abbreviated?'':u+' · ')+fmt(num)+'</text></g>';
    }
   }
   wrap.innerHTML=svg+diag+off+labels+nodes+'</svg>';

@@ -15,7 +15,7 @@ p{color:var(--slate);line-height:1.6}p b{color:var(--ink)}.kicker,.eyebrow,.tabl
 .dash{height:1px;width:20px;background:currentColor;opacity:.7}.spark{width:6px;height:6px;background:var(--sea);border-radius:50%;box-shadow:0 0 12px #6ee6d1aa;margin-right:3px}
 .atlas{height:calc(100dvh - var(--top));min-height:580px;display:grid;grid-template-columns:clamp(288px,23.8vw,369px) minmax(0,1fr);background:radial-gradient(ellipse at 63% 42%,#0f1b30 0%,#080e19 64%);isolation:isolate}
 #rail{padding:clamp(24px,4.4vh,58px) clamp(21px,2.1vw,38px) 22px clamp(25px,2.8vw,52px);position:relative;z-index:2;background:linear-gradient(140deg,#0e1827c4,#0b1422cf);border-right:1px solid #1d2a3a;overflow:auto;scrollbar-width:thin;scrollbar-color:#394e66 transparent}
-#rail h1{font-size:clamp(37px,3.05vw,50px)}#rail h2{margin-bottom:14px;overflow-wrap:anywhere}
+#rail h1{font-size:clamp(37px,3.05vw,50px)}#rail h2{margin-bottom:14px;overflow-wrap:anywhere;text-wrap:balance}
 .metrics{margin:24px 0 28px;padding-bottom:24px;border-bottom:1px solid var(--edge);gap:20px}
 .stat{flex:1;font-variant-numeric:tabular-nums;min-width:0}.stat strong,.stat small{display:block}.stat strong{line-height:1.16;font-size:clamp(21px,1.75vw,28px);font-weight:500;letter-spacing:-.55px}.stat small{font-size:12px;color:var(--slate);margin-top:4px}
 .stat+.stat{border-left:1px solid var(--edge);padding-left:21px}.between,.mapTop,.mapFoot,.topline{justify-content:space-between}
