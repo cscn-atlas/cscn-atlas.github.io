@@ -29,15 +29,6 @@ function measure(a,b){return '<div class="stat"><strong>'+a+'</strong><small>'+b
 function groupCode(r,k){
  return '<b class="groupCode" style="color:'+cols(r,k)+'">'+'ZUV'[r]+k+'</b>'
 }
-function relatedFields(r,k){
- const entry=window.CSCN.refinements?.['ZUV'[r]+k];if(!entry)return '';
- const [en,cn,others,changed]=entry,links=others.map(j=>{
-  const url=addr(view.page,{group:j,...(r?{r:'ZUV'[r]}:{}),...(view.space?{view:'space'}:{})});
-  return '<a href="'+url+'">'+'ZUV'[r]+j+' · '+topic(r,j)+'</a>'
- }).join(L(', ','、'));
- if(!changed)return '<p class="relatedField">'+L('This community and '+links+' ranked '+en.toLowerCase()+' first. No unused alternative qualified, so this community keeps that label.', '本社区与 '+links+' 的首选方向均为'+cn+'。没有合格且未占用的备选，本社区保留首选方向。')+'</p>';
- return '<p class="relatedField">'+L('The top choice here was '+en.toLowerCase()+', also the top choice for '+links+'. The displayed label is the highest-ranked unused alternative that meets the coverage requirements.', '本社区与 '+links+' 的首选方向均为'+cn+'。这里显示的是未占用的备选中得分最高且满足全部覆盖要求的方向。')+'</p>'
-}
 function groupRow(r,k,number){
  return '<button class="groupRow" data-k="'+k+'" data-r="'+r+'" style="--hue:'+cols(r,k)+'">'+groupCode(r,k)+'<span class="groupName">'+topic(r,k)+'</span><small>'+fmt(number)+'</small></button>'
 }
@@ -112,16 +103,15 @@ function rail(){
    str+='<div class="tablehead">'+[L('Frequent coauthors','常合作的作者'),L('Cited most often by','引用次数最多的作者'),L('Cites most often','最常引用的作者')][r]+'</div>'+list.join('');
   }
  }else if(group){
-  const [title,n,missing,limited,hubs,field,total,chinese,evidence,examples,reach]=group;
+  const [,n,missing,limited,hubs,,total,,evidence,examples,reach]=group;
   const [inside,eligible,outside,other]=evidence;
   str+='<div class="kicker">'+dot(r,k)+' '+('ZUV'[r])+k+' · '+role(r)+'</div><h2>'+topic(r,k)+'</h2><div class="metrics">'+measure(fmt(n),L('Members','成员'))+measure(pc(n/full[r].length),L('Of active authors','占活跃作者'))+'</div>'+
-  (field?'<div class="tablehead">'+L('Title coverage without hub papers','排除枢纽署名的论文后的标题覆盖率')+'</div>'+
-  '<p>'+L('Among authors with at least one remaining paper, <b>'+pc(inside/eligible)+'</b> in this community ('+fmt(inside)+' of '+fmt(eligible)+') used terms from this subject in a title, compared with <b>'+pc(outside/other)+'</b> elsewhere.', '在仍有论文的作者中，社区内 <b>'+pc(inside/eligible)+'</b>（'+fmt(inside)+' / '+fmt(eligible)+'）的标题含该方向的词，社区外为 <b>'+pc(outside/other)+'</b>。')+'</p>'+
-  '<div class="tablehead">'+L('Hubs · matching titles / total','枢纽作者 · 命中标题数 / 总篇数')+'</div>':
-  '<p>'+L('None of the 36 subject vocabularies met the coverage requirements in this community.','36 个方向的词表在本社区均未满足覆盖要求。')+'</p><div class="tablehead">'+L('Hubs','枢纽作者')+'</div>')+
-  hubs.map((i,j)=>personLink(i,r,field?evidence[4+2*j]+' / '+evidence[5+2*j]:fmt(info(i,r)[4])+' '+roleN(r).toLowerCase())).join('')+
-  '<p class="note">'+L('Hubs are the two members who keep the most distinct contacts after removal of any one paper. They keep at least <b>'+fmt(reach[0])+'</b> and <b>'+fmt(reach[1])+'</b> contacts.','枢纽是移除任意一篇论文后保留联系人最多的两位成员，分别至少保留 <b>'+fmt(reach[0])+'</b> 和 <b>'+fmt(reach[1])+'</b> 位联系人。')+'</p>'+
-  titleEvidence(hubs,examples)+relatedFields(r,k)+sharedLink(r)+
+  '<div class="tablehead">'+L('Title words','标题用词')+'</div>'+
+  '<p>'+L('In this community <b>'+pc(inside/eligible)+'</b> of the authors ('+fmt(inside)+' of '+fmt(eligible)+') used words of the label in a title, compared with <b>'+pc(outside/other)+'</b> elsewhere.', '社区内 <b>'+pc(inside/eligible)+'</b> 的作者（'+fmt(inside)+' / '+fmt(eligible)+'）在标题中用过标签对应的词，社区外为 <b>'+pc(outside/other)+'</b>。')+'</p>'+
+  '<div class="tablehead">'+L('Hubs · matching titles / total','枢纽作者 · 命中标题数 / 总篇数')+'</div>'+
+  hubs.map((i,j)=>personLink(i,r,evidence[4+2*j]+' / '+evidence[5+2*j])).join('')+
+  '<p class="note">'+L('Hubs are the two members who keep the most distinct contacts after removal of any one paper, among those with words of the label in at least a quarter of their titles. They keep at least <b>'+fmt(reach[0])+'</b> and <b>'+fmt(reach[1])+'</b> contacts.','枢纽从至少四分之一的标题含标签对应词的成员中选出，是移除任意一篇论文后保留联系人最多的两位，分别至少保留 <b>'+fmt(reach[0])+'</b> 和 <b>'+fmt(reach[1])+'</b> 位联系人。')+'</p>'+
+  titleEvidence(hubs,examples)+sharedLink(r)+
   '<div class="tablehead">'+L('Without larger teams','如果没有较大的团队')+'</div><h2 class="figure" style="color:'+cols(r,k)+'">'+pc(missing/n)+'</h2><p>'+L('of these authors have no '+(r?'citation with at most two authors per side.':'two-author team.'),'的成员没有'+(r?'两侧均不超过两人的引用记录。':'两人合作记录。'))+'</p>'+
   '<p>'+L('Members keep '+pc(limited/total)+' of their combined contacts at that limit. Each contact is counted once per member.', '这个人数上限下，成员合计保留 '+pc(limited/total)+' 的联系。每位成员的联系人分别去重。')+'</p>';
   if(r&&flowMap){

@@ -1,0 +1,5 @@
+{
+  "Z": [["learning", "optimization"], ["genomics"], ["survival", "missing"], ["causal", "trials"], ["high"], ["minimax", "process"], ["extreme", "copula"], ["montecarlo"], ["bayes"], ["brain", "longitudinal"], ["error", "spatial"], ["survey", "el"], ["econ", "time"]],
+  "U": [["high", "learning"], ["bayes"], ["survival", "causal"], ["spatial", "extreme"], ["genomics"], ["functional"], ["econ", "time"], ["survey", "recapture"], ["change", "density"]],
+  "V": [["high", "learning"], ["bayes"], ["survival", "causal"], ["spatial", "extreme"], ["genomics"], ["functional"], ["econ", "time"], ["survey", "recapture"], ["change", "density"]]
+}

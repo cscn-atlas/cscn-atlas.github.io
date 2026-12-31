@@ -18,7 +18,7 @@ import pandas as pd
 import scipy.sparse as sp
 
 import tables
-from themes import VOCAB, match, select
+from themes import match, name as label, topics
 
 HOME = Path(__file__).resolve().parents[1]
 ASSETS = HOME/"docs/assets"
@@ -112,16 +112,15 @@ def caps(n, cites, hastie, zou):
     return pd.DataFrame(rows)
 
 
-def agreement(read, sensitivity):
-    """Adjusted Rand indices between repeated partitions, and how often the labels stay the same."""
+def agreement(read):
+    """Adjusted Rand indices between repeated partitions."""
     out = {}; upper = lambda M: M.to_numpy()[np.triu_indices(len(M), 1)]
     for net in "CD":
         a = read(f"communities-{net}-ari").set_index("Unnamed: 0"); fit = [k for k in a if not k.startswith("flat")]; flat = [k for k in a if k.startswith("flat")]; inside = upper(a.loc[fit, fit]); runs = read(f"communities-{net}")
         out[net] = dict(lo=round(float(inside.min()), 2), hi=round(float(inside.max()), 2), single=round(float(runs[runs.weights != "flat"].single_run_ari.mean()), 2), flat=round(float(a.loc[flat, fit].to_numpy().mean()), 2))
         if net == "D":
             same = 100*runs.same/runs.both; out["same"] = [int(round(v)) for v in (same[runs.weights == "flat"].mean(), same[runs.weights != "flat"].min(), same[runs.weights != "flat"].max())]
-    d = sensitivity.fillna(""); d = d[d.standard != ""]; changed = d[[c for c in d if c not in ("group", "standard", "retained") and not c.startswith("omit_")]].ne(d.standard, axis=0).any(axis=1)
-    return out | dict(labels=[int(d.retained.sum()), 5*len(d)], moved=d.group[changed].tolist(), omitted=d.group[d.retained < 5].tolist())
+    return out
 
 
 def validation(read, partial):
@@ -173,7 +172,7 @@ def main():
     registry, C, D = read("registry"), read("C-authors"), read("D-authors")
     if n != 30045 or any(d.author_id.tolist() != ids for d in (registry, C, D)) or not all(a.startswith("author_") for a in ids) or registry.display.str.contains("[\u4e00-\u9fff]").any():
         raise ValueError("unexpected registry")
-    frames = {"Z": C, "U": D, "V": D}; merged = {k: pd.concat([read(f"C-{k}"), read(f"D-{k}")], ignore_index=True) for k in ("hubs", "topics", "theme-summary", "theme-titles", "theme-scores", "theme-sensitivity")}
+    frames = {"Z": C, "U": D, "V": D}; merged = {k: pd.concat([read(f"C-{k}"), read(f"D-{k}")], ignore_index=True) for k in ("hubs", "topics", "theme-summary", "theme-titles", "theme-scores")}
     # Counts of the records against the hypergraphs.
     A, B = contacts(n, list(teams.values())), contacts(n, cites=[(a, E) for (a, _), E in cites.items()]); full = dict(Z=A.getnnz(axis=1), U=B.getnnz(axis=1), V=B.getnnz(axis=0))
     visits = dict(Z=sum(np.bincount(E.ravel(), minlength=n) for E in teams.values()), U=sum(np.bincount(E[:, :a].ravel(), minlength=n) for (a, _), E in cites.items()), V=sum(np.bincount(E[:, a:].ravel(), minlength=n) for (a, _), E in cites.items()))
@@ -190,26 +189,17 @@ def main():
         raise ValueError("list of authors with high citation counts differs")
     labels = merged["theme-summary"].set_index("group"); titles = merged["theme-titles"]; titles["matches"] = titles.matches.fillna("")
     for t in titles.itertuples():
-        key = labels.key[t.group]
-        if (" | ".join(match(t.title, key)) if isinstance(key, str) else "") != t.matches:
+        if " | ".join(match(t.title, topics(t.group[0], t.group[1:]))) != t.matches:
             raise ValueError(f"title match differs: {t.title}")
-    # Communities whose first choice of a subject is also the first choice of another community in the same role.
-    refinements = {}
-    for r in "ZUV":
-        options = {g: d.to_dict("records") for g, d in merged["theme-scores"].groupby("group") if g[0] == r}; first = select(options, refine=False)
-        for g, key in first.items():
-            others = [int(x[1:]) for x in options if x != g and first[x] == key]
-            if key and others:
-                refinements[g] = [VOCAB[key]["en"], VOCAB[key]["zh"], sorted(others), key != labels.key[g]]
     groups = []
     for r in "ZUV":
         d, part = frames[r], [None]; top = merged["topics"][merged["topics"].role == r].sort_values("group")
         if top.group.tolist() != list(range(1, len(top)+1)):
             raise ValueError("communities are not numbered in order")
         for t in top.itertuples():
-            g = f"{r}{t.group}"; inside = group[r] == t.group; few = d[r+"_contacts_small"][inside]; row = labels.loc[g]; key = row.key if isinstance(row.key, str) else ""
+            g = f"{r}{t.group}"; inside = group[r] == t.group; few = d[r+"_contacts_small"][inside]; row = labels.loc[g]; keys = topics(r, t.group)
             hubs = [index[a] for a in merged["hubs"][(merged["hubs"].role == r) & (merged["hubs"].group == t.group)].sort_values("rank").author_id]
-            if inside.sum() != t.members or (few == 0).sum() != t.only_larger or row.members != t.members or len(hubs) != 2 or row.topic != (VOCAB[key]["en"] if key else "Mixed themes"):
+            if inside.sum() != t.members or (few == 0).sum() != t.only_larger or row.members != t.members or len(hubs) != 2 or row.key != "+".join(keys) or row.topic != label(keys):
                 raise ValueError(f"record of {g} differs")
             support = []
             for k, h in enumerate(hubs, 1):
@@ -217,7 +207,7 @@ def main():
                 if set(own.author_id) != {ids[h]} or len(own) != row[f"total{k}"] or (own.matches != "").sum() != row[f"h{k}"]:
                     raise ValueError(f"titles of {g} differ")
                 support.append([[v.title, v.matches, v.doi if isinstance(v.doi, str) else ""] for v in sorted((v for v in own.itertuples() if v.matches), key=lambda v: (-len(v.matches.split(" | ")), v.title.casefold(), v.paper))])
-            part.append([row.topic, int(t.members), int(t.only_larger), int(few.sum()), hubs, key, int(d[r+"_contacts"][inside].sum()), VOCAB[key]["zh"] if key else "混合主题",
+            part.append([row.topic, int(t.members), int(t.only_larger), int(few.sum()), hubs, row.key, int(d[r+"_contacts"][inside].sum()), label(keys, "zh"),
                          [int(row[k]) for k in ("in_hits", "in_total", "out_hits", "out_total", "h1", "total1", "h2", "total2")], support, [int(d[r+"_robust_contacts"][h]) for h in hubs]])
         groups.append(part)
     q = len(groups[1])-1
@@ -232,8 +222,8 @@ def main():
         raise ValueError("map positions are incomplete")
     name = {re.sub(r" \[.*", "", v): i for i, v in reversed(list(enumerate(registry.display)))}; by_order, by_cap = orders(n, teams), caps(n, cites, name["Trevor Hastie"], name["Hui Zou"]); selected = shared(ids, teams, cites, read("shared"))
     flat = [abs(D[r+"_y"][D[r+"_hyperedges"] > 0]) for r in "UV"]
-    bundle("atlas-data", "CSCN", dict(display_name="CSCN V2", version="V2", frozen_on="2026-12-29", people=people, groups=groups, flows=square(bands), flows22=square(bands22), refinements=refinements,
-                                      caps=by_cap[["cited_cap", "citing_cap", "Hastie", "Zou"]].values.tolist(), orders=by_order[["order", "edges", "authors_up_to_m", "largest"]].values.tolist(), shared=selected, second=[round(float((v > .05).mean()), 4) for v in flat], agreement=agreement(read, merged["theme-sensitivity"])))
+    bundle("atlas-data", "CSCN", dict(display_name="CSCN V2", version="V2", frozen_on="2026-12-29", people=people, groups=groups, flows=square(bands), flows22=square(bands22), 
+                                      caps=by_cap[["cited_cap", "citing_cap", "Hastie", "Zou"]].values.tolist(), orders=by_order[["order", "edges", "authors_up_to_m", "largest"]].values.tolist(), shared=selected, second=[round(float((v > .05).mean()), 4) for v in flat], agreement=agreement(read)))
     bundle("teams", "LINKS", [layout, [e for E in teams.values() for e in E.tolist()], [[a, b, len(E), base64.b64encode(E.astype("<u2").tobytes()).decode("ascii")] for (a, b), E in cites.items()]])
     bundle("validation-data", "CSCNValidation", check)
     tables.export(arg.records, read, registry, frames, group, merged, dict(coverage=coverage, orders=by_order, caps=by_cap), selected, ids, complete=check["complete"])

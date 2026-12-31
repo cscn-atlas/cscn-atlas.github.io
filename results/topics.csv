@@ -1,32 +1,32 @@
 role,group,members,only_larger,topic,chinese
-Z,1,3292,2078,Machine learning,机器学习
-Z,2,2817,2183,Computational biology,计算生物学
-Z,3,1999,1208,Longitudinal data & measurement error,纵向数据与测量误差
-Z,4,1894,1199,Causal inference,因果推断
+Z,1,3292,2078,Machine learning & optimization,机器学习与优化
+Z,2,2817,2183,Genomics,基因组学
+Z,3,1999,1208,Survival analysis & missing data,生存分析与缺失数据
+Z,4,1894,1199,Causal inference & clinical trials,因果推断与临床试验
 Z,5,1698,812,High-dimensional data,高维数据
-Z,6,1326,611,Statistical theory,统计理论
-Z,7,1226,514,Nonparametric methods,非参数方法
-Z,8,1210,654,Bayesian computation,贝叶斯计算
+Z,6,1326,611,Minimax theory & stochastic processes,极小极大理论与随机过程
+Z,7,1226,514,Extremes & copulas,极值与Copula
+Z,8,1210,654,Monte Carlo methods,蒙特卡洛方法
 Z,9,1111,684,Bayesian modeling,贝叶斯建模
-Z,10,789,505,Functional data,函数型数据
-Z,11,778,485,Spatial & longitudinal data,空间与纵向数据
-Z,12,679,356,Testing & confidence sets,检验与置信集
-Z,13,677,169,Econometrics,计量经济学
-U,1,3356,1908,High-dimensional data,高维数据
+Z,10,789,505,Brain imaging & longitudinal data,脑影像与纵向数据
+Z,11,778,485,Measurement error & spatial data,测量误差与空间数据
+Z,12,679,356,Survey sampling & empirical likelihood,抽样调查与经验似然
+Z,13,677,169,Econometrics & time series,计量经济与时间序列
+U,1,3356,1908,High-dimensional data & machine learning,高维数据与机器学习
 U,2,3340,1968,Bayesian modeling,贝叶斯建模
-U,3,2764,1682,Biostatistics,生物统计
-U,4,1696,912,Spatial data & forecasting,空间数据与预测
-U,5,1391,909,Computational biology,计算生物学
+U,3,2764,1682,Survival analysis & causal inference,生存分析与因果推断
+U,4,1696,912,Spatial data & extremes,空间数据与极值
+U,5,1391,909,Genomics,基因组学
 U,6,1654,973,Functional data,函数型数据
-U,7,1318,428,Econometrics,计量经济学
-U,8,729,388,Mixed themes,混合主题
-U,9,510,250,Time series & change points,时间序列与变点
-V,1,3651,1453,High-dimensional data,高维数据
+U,7,1318,428,Econometrics & time series,计量经济与时间序列
+U,8,729,388,Survey sampling & capture-recapture,抽样调查与捕获再捕获
+U,9,510,250,Change points & density estimation,变点与密度估计
+V,1,3651,1453,High-dimensional data & machine learning,高维数据与机器学习
 V,2,3293,1574,Bayesian modeling,贝叶斯建模
-V,3,2965,1566,Biostatistics,生物统计
-V,4,1828,812,Spatial data & forecasting,空间数据与预测
-V,5,2036,1273,Computational biology,计算生物学
+V,3,2965,1566,Survival analysis & causal inference,生存分析与因果推断
+V,4,1828,812,Spatial data & extremes,空间数据与极值
+V,5,2036,1273,Genomics,基因组学
 V,6,1763,783,Functional data,函数型数据
-V,7,1448,346,Econometrics,计量经济学
-V,8,700,310,Survey sampling,调查抽样
-V,9,429,120,Time series & change points,时间序列与变点
+V,7,1448,346,Econometrics & time series,计量经济与时间序列
+V,8,700,310,Survey sampling & capture-recapture,抽样调查与捕获再捕获
+V,9,429,120,Change points & density estimation,变点与密度估计

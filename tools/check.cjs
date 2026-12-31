@@ -77,15 +77,14 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  assert.equal(await p.locator('.groupRow').count(),13);
 
  // Community panels.
- for(const [g,name] of [[3,'Longitudinal data & measurement error'],[4,'Causal inference'],[13,'Econometrics']])
+ for(const [g,name] of [[3,'Survival analysis & missing data'],[4,'Causal inference & clinical trials'],[13,'Econometrics & time series']])
    assert.equal(await text('.groupRow[data-k="'+g+'"] .groupName'),name);
- await click('.groupRow[data-k="3"]');await wait('.relatedField a');
- assert.equal(await text('#rail h2'),'Longitudinal data & measurement error');
- assert.equal(await p.locator('.evidence details li').count(),36);
- await click('.relatedField a');await wait('.relatedField a[href="#map?group=3"]');
- assert.equal(await text('#rail h2'),'Causal inference');
- assert.equal(await p.locator('.evidence details li').count(),81);
- await click('#return');await wait('.groupList');
+ for(const [g,name,titles] of [[3,'Survival analysis & missing data',98],[4,'Causal inference & clinical trials',81]]){
+   await click('.groupRow[data-k="'+g+'"]');await wait('.evidence');
+   assert.equal(await text('#rail h2'),name);
+   assert.equal(await p.locator('.evidence details li').count(),titles);
+   await click('#return');await wait('.groupList');
+ }
 
  // Team size slider, zoom and language with the same view state.
  await p.locator('#teamN').press('Home');
@@ -99,12 +98,12 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  await click('#lang');await wait('#teamN');
  await namesOnly();
  assert.equal(new URL(p.url()).hash,hash);assert.equal(await text('#rail h1'),'合作网络');assert.equal(await text('#reset'),'132%');
- for(const [g,name] of [[3,'纵向数据与测量误差'],[4,'因果推断'],[13,'计量经济学']])
+ for(const [g,name] of [[3,'生存分析与缺失数据'],[4,'因果推断与临床试验'],[13,'计量经济与时间序列']])
    assert.equal(await text('.groupRow[data-k="'+g+'"] .groupName'),name);
  await click('#fit');await p.locator('#teamN').press('End');
  await click('.groupRow[data-k="1"]');await wait('.evidence');
  await click('.evidence > summary');await click('.evidence details > summary');
- assert.equal(await p.locator('.evidence details').first().locator('li').count(),38);
+ assert.equal(await p.locator('.evidence details').first().locator('li').count(),27);
  await click('#return');await wait('#tour');
  await click('#tour');await click('#next');await click('#prev');await click('#jump');await wait('#paired0');
 
@@ -152,7 +151,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
    assert((await text('#rail')).includes(share),'axis note, role '+r);
  }
  await click('[data-mode="1"]');await click('.groupRow[data-k="8"]');await wait('#return');
- assert.equal(await text('#rail h2'),'Mixed themes');assert.equal(await p.locator('.evidence').count(),0);
+ assert.equal(await text('#rail h2'),'Survey sampling & capture-recapture');assert.equal(await p.locator('.evidence').count(),1);
 
  // Search by name and identifier, also across roles.
  await nav('map');await wait('#teamN');
@@ -214,7 +213,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  assert.match(await text('.finding:nth-of-type(2)'),/Zou leads by 350/);
  await click('[data-set=a][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 22/);
  await click('[data-set=b][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 69/);
- assert.match(await text('.finding:nth-of-type(1)'),/15,307[\s\S]*25%[\s\S]*econometrics[\s\S]*77%[\s\S]*computational biology/);
+ assert.match(await text('.finding:nth-of-type(1)'),/15,307[\s\S]*25%[\s\S]*econometrics[\s\S]*77%[\s\S]*genomics/);
  assert.match(await text('.finding:nth-of-type(3)'),/Wenbin Lu[\s\S]*Hongtu Zhu[\s\S]*7 coauthors[\s\S]*to 9\./);
  assert.equal(await p.locator('.finding:nth-of-type(3) a.tour').count(),3);
  await click('#lang');await wait('#order');

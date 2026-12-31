@@ -9,7 +9,7 @@ The atlas shows coauthorship and citation roles in a revision of the Cross-Stati
 * [Play the shared contacts](https://cscn-atlas.github.io/#shared?r=Z&author=3b874bf799595487&peer=8aabdcd10b3a49f8&play=1) of Wenbin Lu and Hongtu Zhu. They have no common coauthor among the 400 selected authors, seven with all authors and the same limit of four per team, and nine with all team sizes. Select a shared contact to inspect both teams.
 * Select a community to see its two hubs, title coverage and the titles supporting its label. An available DOI opens in a new tab.
 * Select an author and choose **Compare team sizes**. Change the limits on the present teams with the fitted positions and communities held fixed.
-* Citation ribbons connect the same people in their cited and citing roles. Choose a ribbon and use **2 × 2 only** to see who remains active in both roles. Compare [computational biology](https://cscn-atlas.github.io/#citations?r=U&flow=5-5) and [econometrics](https://cscn-atlas.github.io/#citations?r=U&flow=7-7).
+* Citation ribbons connect the same people in their cited and citing roles. Choose a ribbon and use **2 × 2 only** to see who remains active in both roles. Compare [genomics](https://cscn-atlas.github.io/#citations?r=U&flow=5-5) and [econometrics and time series](https://cscn-atlas.github.io/#citations?r=U&flow=7-7).
 * The **Cited** and **Citing** views give every community its own row. The horizontal position is the first fitted coordinate, because the second coordinate is within 0.05 of zero for 99% of the authors in either role.
 
 ## Data and fits
@@ -30,11 +30,11 @@ The [held-out section](https://cscn-atlas.github.io/#about?section=validation) c
 
 ## Community labels
 
-For each author we omit each paper in turn and record the smallest number of distinct contacts left. The two authors with the largest numbers in a community and role are its hubs. Ties are resolved by distinct contacts on all papers, then present hyperedges, then identifier.
+Labels come from paper titles, which the fits do not use. The [vocabularies](tools/vocabularies.json) define 26 topics in statistics by title words, and an author counts for a topic if one of the author's titles contains such a word. The [label of a community](tools/communities.json) names one or two topics, each more common there than in any other community of the role. A label describes a pattern in the titles, and individual authors may work in several areas.
 
-Each role uses the same [36 subject vocabularies](tools/vocabularies.json). We exclude papers by either hub and compare the share of authors with a matching title inside and outside the community. The share inside must be at least five percentage points larger and at least 1.4 times as large. Each hub must have two or more matching titles covering at least 10% of their titles in that role. Scores multiply the excess, the base-two logarithm of the ratio and the geometric mean of the two hub shares. When several communities in one role share their first choice, we reserve every first choice and visit these communities in numerical order. Each takes the highest-ranked unused alternative that meets the same thresholds, and keeps its first choice if none is available. For example, [Z3](https://cscn-atlas.github.io/#map?group=3) and [Z4](https://cscn-atlas.github.io/#map?group=4) both rank biostatistics first, and take longitudinal data with measurement error and causal inference. No subject qualifies in [U8](https://cscn-atlas.github.io/#citations?r=U&view=space&group=8), which is called mixed themes. A label describes a pattern in the titles, and individual authors may work in several areas.
+The hubs follow from the labels. For each author we omit each paper in turn and record the smallest number of distinct contacts left. The hubs of a community are the two authors with the largest numbers among the members with words of the label in at least a quarter of their titles. Ties are resolved by distinct contacts on all papers, then present hyperedges, then identifier.
 
-Run `python3 tools/themes.py` to check all 1,116 scores, the bilingual labels and the threshold variants from the published counts. The [selection code](tools/themes.py) implements the tie and normalization rules. The [sensitivity table](results/theme-sensitivity.csv) records five omissions per community with the partition and hubs fixed.
+Run `python3 tools/themes.py` to check the bilingual labels against the [published counts](results/theme-scores.csv).
 
 ## Attribution and deployment
 
