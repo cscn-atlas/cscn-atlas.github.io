@@ -1,5 +1,5 @@
 'use strict';
-const spots=[null,[765,165,128,1.08,-.25],[928,455,119,1.06,.55],[405,562,100,1.12,.18],[690,570,97,1.10,-.30],[208,425,95,1.07,.45],[515,110,82,1.13,.20],[308,112,80,1.12,-.22],[545,286,79,1.10,.35],[716,378,74,1.06,-.45],[547,441,63,1.10,.50],[385,386,63,1.12,-.35],[388,246,59,1.13,.30],[214,238,59,1.08,-.40]];
+const spots=[null,[540,300,143,1.08,-.25],[838,185,119,1.06,.55],[275,152,107,1.12,.18],[812,560,102,1.10,-.30],[165,385,85,1.07,.45],[565,556,82,1.13,.20],[915,392,60,1.12,-.22],[78,205,47,1.06,.35],[362,520,47,1.10,-.45],[552,82,37,1.10,.50]];
 if(spots.length!==G[0].length)throw Error('Incomplete community layout');
 const coord=Array(P.length),adj=P.map(()=>new Map()),teamSizes=new Uint16Array(P.length);
 for(const team of teams)for(const i of team){teamSizes[i]|=1<<team.length;for(const j of team)if(i!==j)adj[i].set(j,(adj[i].get(j)||0)+1)}
@@ -372,8 +372,8 @@ function flowCanvas(){
  const denom=[0,flows.map(row=>row.reduce((a,b)=>a+b,0)),flows.map((_,i)=>flows.reduce((s,row)=>s+row[i],0))];
  function build(){
   const W=wrap.clientWidth,H=wrap.clientHeight;if(!W||!H)return;
-  const compact=W<790,sm=W<520,fs=sm?10:compact?11.5:Math.min(13,W*.0146), margin=sm?50:compact?62:Math.min(242,W*.28);
-  const x=margin,y=W-margin,bend=(y-x)*.455,pad=sm?90:113,step=(H-pad-(sm?38:70))/flowN;
+  const compact=W<790,sm=W<520,pad=sm?90:113,step=(H-pad-(sm?38:60))/flowN,fs=sm?10:compact?11.5:Math.max(11,Math.min(13,W*.0146,step/3-3.4)),margin=sm?50:compact?62:Math.min(242,W*.28);
+  const x=margin,y=W-margin,bend=(y-x)*.455;
   const cy=k=>pad+(k+.5)*step,unit=.79*step/Math.max(...denom[1],...denom[2]);
   const top=(j,i)=>cy(i)-denom[j][i]*unit/2;
   let svg='<svg role="group" aria-label="'+L('Authors by citation role','双侧作者流向')+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
@@ -397,9 +397,9 @@ function flowCanvas(){
    }
    for(let j=1;j<=2;j++){
     let left=j===1,num=denom[j][i],X=left?x:y,g=i+1,c=cols(j,g),tx=X+(left?-17:17),u='ZUV'[j]+g;
-    // A label that is too long for the margin takes two lines, and the number stands alone if a line is still too long.
+    // A label that is too long for the margin takes two lines, and the code stands alone if the lines do not fit.
     const fits=t=>[...t].reduce((w,ch)=>w+(ch>'\u2e7f'?1:.56),0)*fs+25<=margin,name=topic(j,g),cut=name.search(/ & |与/)+(zh?1:2);
-    const lines=compact?[u]:fits(name)?[name]:[name.slice(0,cut),name.slice(cut).trim()].every(t=>t&&fits(t))?[name.slice(0,cut),name.slice(cut).trim()]:[u];
+    const lines=compact?[u]:fits(name)?[name]:step>3*fs+6&&[name.slice(0,cut),name.slice(cut).trim()].every(t=>t&&fits(t))?[name.slice(0,cut),name.slice(cut).trim()]:[u];
     const abbreviated=lines[0]===u,lift=(lines.length-1)*(fs+2)/2,anchor='" text-anchor="'+(left?'end':'start')+'">';
     nodes+='<g class="node" data-side="'+j+'" data-gr="'+g+'" tabindex="0" role="button" aria-label="'+role(j)+' '+topic(j,g)+'" fill="'+c+'"><rect rx="2" x="'+(left?X-7:X)+'" y="'+top(j,i)+'" width="7" height="'+num*unit+'"/>'+lines.map((t,l)=>'<text x="'+tx+'" y="'+(cy(i)-2-lift+l*(fs+2))+'" font-size="'+fs+'" font-weight="600'+anchor+t+'</text>').join('')+'<text x="'+tx+'" y="'+(cy(i)+fs+2+lift)+'" font-size="'+(sm?8.8:fs-1)+'" fill="#b1c0d6'+anchor+(abbreviated?'':u+' · ')+fmt(num)+'</text></g>';
    }

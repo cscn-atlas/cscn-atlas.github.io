@@ -1,32 +1,35 @@
 group,key,topic,chinese,members,in_hits,in_total,out_hits,out_total,hub1,h1,total1,hub2,h2,total2
-Z1,learning+optimization,Machine learning & optimization,机器学习与优化,3292,1935,3292,3356,23006,Michael I. Jordan,27,104,Yoshua Bengio,16,25
-Z2,genomics,Genomics,基因组学,2817,2402,2817,2479,23481,Aviv Regev,51,66,Rob Knight,29,42
-Z3,survival+missing,Survival analysis & missing data,生存分析与缺失数据,1999,596,1999,2814,24299,Joseph G. Ibrahim,44,117,Donglin Zeng,54,133
-Z4,causal+trials,Causal inference & clinical trials,因果推断与临床试验,1894,678,1894,2386,24404,Dylan S. Small,60,102,Mark J. van der Laan,21,63
-Z5,high,High-dimensional data,高维数据,1698,636,1698,3262,24600,Runze Li,65,117,Jianqing Fan,40,139
-Z6,minimax+process,Minimax theory & stochastic processes,极小极大理论与随机过程,1326,475,1326,3050,24972,Alexandre B. Tsybakov,10,34,Aad van der Vaart,10,37
-Z7,extreme+copula,Extremes & copulas,极值与Copula,1226,254,1226,855,25072,Anthony C. Davison,12,34,Johan Segers,22,35
-Z8,montecarlo,Monte Carlo methods,蒙特卡洛方法,1210,264,1210,1053,25088,Arnaud Doucet,28,48,Gareth O. Roberts,22,48
-Z9,bayes,Bayesian modeling,贝叶斯建模,1111,569,1111,4136,25187,David B. Dunson,100,172,Peter Müller,42,64
-Z10,brain+longitudinal,Brain imaging & longitudinal data,脑影像与纵向数据,789,281,789,3303,25509,Ciprian M. Crainiceanu,14,56,Brian Caffo,19,45
-Z11,error+spatial,Measurement error & spatial data,测量误差与空间数据,778,185,778,2660,25520,Raymond J. Carroll,38,130,Marc G. Genton,32,96
-Z12,survey+el,Survey sampling & empirical likelihood,抽样调查与经验似然,679,104,679,1096,25619,Jing Qin [568df],28,98,J. N. K. Rao,26,29
-Z13,econ+time,Econometrics & time series,计量经济与时间序列,677,416,677,2545,25621,Xiaohong Chen,17,43,Oliver Linton,21,56
+Z1,high+multiple,High-dimensional data & multiple testing,高维数据与多重检验,5889,1703,5889,2661,20409,Runze Li,65,117,Jianqing Fan,45,139
+Z2,learning,Machine learning,机器学习,3984,1929,3984,2456,22314,Yoshua Bengio,13,25,Pradeep Ravikumar,13,50
+Z3,nonparametric+robust,Nonparametric estimation & robust statistics,非参数估计与稳健统计,3272,818,3272,2252,23026,Alexandre B. Tsybakov,12,34,Aad van der Vaart,10,37
+Z4,genomics,Genomics,基因组学,2898,2465,2898,2416,23400,Aviv Regev,51,66,Rob Knight,29,42
+Z5,computing+ecology,Statistical computing & ecology,统计计算与生态学,2047,565,2047,2160,24251,Arnaud Doucet,31,48,Gareth O. Roberts,22,48
+Z6,causal+trials,Causal inference & clinical trials,因果推断与临床试验,1896,669,1896,2395,24402,Dylan S. Small,60,102,Mark J. van der Laan,21,63
+Z7,bayes+clustering,Bayesian modeling & clustering,贝叶斯建模与聚类,998,521,998,5661,25300,David B. Dunson,106,172,Peter Müller,44,64
+Z8,longitudinal+survey,Longitudinal data & survey sampling,纵向数据与抽样调查,518,174,518,2447,25780,Geert Molenberghs,18,40,Geert Verbeke,20,27
+Z9,infectious+health,Infectious diseases & public health,传染病与公共卫生,516,279,516,2378,25782,Marc A. Suchard,16,41,M. Elizabeth Halloran,22,33
+Z10,design,Experimental design,试验设计,273,126,273,392,26025,C. F. Jeff Wu,11,30,Derek Bingham,8,14
 U1,high+learning,High-dimensional data & machine learning,高维数据与机器学习,3356,2085,3356,3774,14483,Robert Tibshirani,26,78,Trevor Hastie,20,53
-U2,bayes,Bayesian modeling,贝叶斯建模,3340,1579,3340,2129,14499,David B. Dunson,100,172,David M. Blei,22,73
+U2,bayes+computing,Bayesian modeling & statistical computing,贝叶斯建模与统计计算,3340,1958,3340,2542,14499,David B. Dunson,104,172,David M. Blei,36,73
 U3,survival+causal,Survival analysis & causal inference,生存分析与因果推断,2764,1422,2764,1684,15075,Donglin Zeng,54,133,Tianxi Cai,27,101
-U4,spatial+extreme,Spatial data & extremes,空间数据与极值,1696,755,1696,1555,16143,Brian J. Reich,48,80,Alan E. Gelfand,30,44
+U4,spatial+environment,Spatial data & environmental statistics,空间数据与环境统计,1696,724,1696,1631,16143,Brian J. Reich,51,80,Tilmann Gneiting,8,27
 U5,genomics,Genomics,基因组学,1391,1224,1391,1689,16448,Matthew Stephens,28,39,Rafael A. Irizarry,23,32
-U6,functional,Functional data,函数型数据,1654,605,1654,1236,16185,Hans-Georg Müller,46,87,Jane-Ling Wang,20,41
-U7,econ+time,Econometrics & time series,计量经济与时间序列,1318,777,1318,1753,16521,Joël L. Horowitz,9,24,Xiaohong Chen,17,43
-U8,survey+recapture,Survey sampling & capture-recapture,抽样调查与捕获再捕获,729,196,729,702,17110,J. N. K. Rao,26,29,Alessio Farcomeni,7,28
-U9,change+density,Change points & density estimation,变点与密度估计,510,198,510,1425,17329,Richard J. Samworth,17,52,Piotr Fryźlewicz,13,36
+U6,functional+dimension,Functional data & dimension reduction,函数型数据与降维,1654,670,1654,1924,16185,Hans-Georg Müller,46,87,Jane-Ling Wang,20,41
+U7,econometrics+time,Econometrics & time series,计量经济与时间序列,1318,777,1318,1753,16521,Joël L. Horowitz,9,24,Xiaohong Chen,17,43
+U8,survey+ecology,Survey sampling & ecology,抽样调查与生态学,729,194,729,954,17110,J. N. K. Rao,24,29,Alessio Farcomeni,7,28
+U9,change+nonparametric,Change points & nonparametric estimation,变点与非参数估计,510,201,510,2021,17329,Piotr Fryźlewicz,23,36,Axel Munk,17,48
+U10,multiple,Multiple testing,多重检验,403,174,403,591,17436,Rina Foygel Barber,11,40,Yoav Benjamini,9,18
+U11,design,Experimental design,试验设计,275,162,275,267,17564,Holger Dette,40,136,C. F. Jeff Wu,11,30
+U12,networks+privacy,Networks & data privacy,网络数据与数据隐私,189,128,189,1426,17650,Eric P. Xing,12,38,Mark S. Handcock,14,26
 V1,high+learning,High-dimensional data & machine learning,高维数据与机器学习,3651,2220,3651,3461,15514,Jianqing Fan,47,139,Runze Li,69,117
-V2,bayes,Bayesian modeling,贝叶斯建模,3293,1722,3293,2313,15872,David B. Dunson,100,172,Faming Liang,17,54
+V2,bayes+computing,Bayesian modeling & statistical computing,贝叶斯建模与统计计算,3293,2018,3293,2718,15872,David B. Dunson,104,172,Faming Liang,31,54
 V3,survival+causal,Survival analysis & causal inference,生存分析与因果推断,2965,1573,2965,1908,16200,Donglin Zeng,54,133,Rui Song,23,57
-V4,spatial+extreme,Spatial data & extremes,空间数据与极值,1828,853,1828,1666,17337,Brian J. Reich,48,80,Marc G. Genton,35,96
+V4,spatial+environment,Spatial data & environmental statistics,空间数据与环境统计,1828,829,1828,1795,17337,Brian J. Reich,51,80,Marc G. Genton,39,96
 V5,genomics,Genomics,基因组学,2036,1805,2036,1722,17129,Xihong Lin,29,74,Matthew Stephens,28,39
-V6,functional,Functional data,函数型数据,1763,700,1763,1339,17402,Hans-Georg Müller,46,87,Fang Yao,33,48
-V7,econ+time,Econometrics & time series,计量经济与时间序列,1448,823,1448,1834,17717,Wei Biao Wu,25,51,Oliver Linton,21,56
-V8,survey+recapture,Survey sampling & capture-recapture,抽样调查与捕获再捕获,700,211,700,756,18465,Shonosuke Sugasawa,6,23,Alessio Farcomeni,7,28
-V9,change+density,Change points & density estimation,变点与密度估计,429,206,429,1492,18736,Richard J. Samworth,17,52,Paul Fearnhead,20,57
+V6,functional+dimension,Functional data & dimension reduction,函数型数据与降维,1763,753,1763,2026,17402,Hongtu Zhu,27,108,Hans-Georg Müller,46,87
+V7,econometrics+time,Econometrics & time series,计量经济与时间序列,1448,823,1448,1834,17717,Wei Biao Wu,25,51,Oliver Linton,21,56
+V8,survey+ecology,Survey sampling & ecology,抽样调查与生态学,700,220,700,1034,18465,Shonosuke Sugasawa,6,23,Alessio Farcomeni,7,28
+V9,change+nonparametric,Change points & nonparametric estimation,变点与非参数估计,429,209,429,2045,18736,Paul Fearnhead,21,57,Axel Munk,17,48
+V10,multiple,Multiple testing,多重检验,406,200,406,601,18759,Aaditya Ramdas,14,47,Lihua Lei,5,14
+V11,design,Experimental design,试验设计,229,145,229,280,18936,Weng Kee Wong,17,30,Fasheng Sun,11,16
+V12,networks+privacy,Networks & data privacy,网络数据与数据隐私,219,136,219,1379,18946,Charles Bouveyron,6,18,Pierre Latouche,9,14

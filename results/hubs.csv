@@ -1,30 +1,24 @@
 role,group,rank,author_id,name,contacts,robust_contacts,contacts_small,hyperedges
-Z,1,1,author_6ca423f5d0019ea0,Michael I. Jordan,132,126,13,91
-Z,1,2,author_cs_official_eae9f33b23fb4894,Yoshua Bengio,61,55,2,25
-Z,2,1,author_00315c06ac02978c,Aviv Regev,131,124,6,43
-Z,2,2,author_0b41d8ccd762979f,Rob Knight,94,86,1,31
-Z,3,1,author_madstat_17976,Joseph G. Ibrahim,151,144,8,96
-Z,3,2,author_5f39b5298e96844c,Donglin Zeng,132,127,10,93
-Z,4,1,author_c3a56be371974cc6,Dylan S. Small,110,102,18,90
-Z,4,2,author_8126a823a6623d3b,Mark J. van der Laan,90,83,12,52
-Z,5,1,author_5063f9cdd9cfe3ff,Runze Li,131,128,17,105
-Z,5,2,author_b2cbffd57da15b74,Jianqing Fan,125,121,25,119
-Z,6,1,author_madstat_41029,Alexandre B. Tsybakov,43,40,7,31
-Z,6,2,author_af44766d21aeee27,Aad van der Vaart,37,33,10,29
-Z,7,1,author_madstat_8812,Anthony C. Davison,45,42,14,29
-Z,7,2,author_5210184a6ed09f1c,Johan Segers,40,37,13,29
-Z,8,1,author_madstat_10089,Arnaud Doucet,63,57,4,42
-Z,8,2,author_madstat_33950,Gareth O. Roberts,49,44,13,41
-Z,9,1,author_1e9e6f0d64138454,David B. Dunson,156,150,48,132
-Z,9,2,author_665dee511656cd4a,Peter Müller,84,79,4,56
-Z,10,1,author_madstat_8084,Ciprian M. Crainiceanu,86,82,2,53
-Z,10,2,author_fb92bf3f1fcc656a,Brian Caffo,83,79,1,40
-Z,11,1,author_17b0e5609ff1aeeb,Raymond J. Carroll,189,184,12,114
-Z,11,2,author_0914e00d43ddb5d9,Marc G. Genton,99,95,29,82
-Z,12,1,author_6d184e8bcc0568df,Jing Qin [568df],91,86,14,70
-Z,12,2,author_6f8e345d244e39aa,J. N. K. Rao,26,24,9,22
-Z,13,1,author_split_4df78ed5c17b4e27,Xiaohong Chen,45,42,13,35
-Z,13,2,author_b1291a151d62725c,Oliver Linton,39,37,17,36
+Z,1,1,author_5063f9cdd9cfe3ff,Runze Li,131,128,17,105
+Z,1,2,author_b2cbffd57da15b74,Jianqing Fan,125,121,25,119
+Z,2,1,author_cs_official_eae9f33b23fb4894,Yoshua Bengio,61,55,2,25
+Z,2,2,author_c598800082013e37,Pradeep Ravikumar,60,55,4,39
+Z,3,1,author_madstat_41029,Alexandre B. Tsybakov,43,40,7,31
+Z,3,2,author_af44766d21aeee27,Aad van der Vaart,37,33,10,29
+Z,4,1,author_00315c06ac02978c,Aviv Regev,131,124,6,43
+Z,4,2,author_0b41d8ccd762979f,Rob Knight,94,86,1,31
+Z,5,1,author_madstat_10089,Arnaud Doucet,63,57,4,42
+Z,5,2,author_madstat_33950,Gareth O. Roberts,49,44,13,41
+Z,6,1,author_c3a56be371974cc6,Dylan S. Small,110,102,18,90
+Z,6,2,author_8126a823a6623d3b,Mark J. van der Laan,90,83,12,52
+Z,7,1,author_1e9e6f0d64138454,David B. Dunson,156,150,48,132
+Z,7,2,author_665dee511656cd4a,Peter Müller,84,79,4,56
+Z,8,1,author_173d77e7d093cdcf,Geert Molenberghs,73,67,3,34
+Z,8,2,author_bcd06e8ad7e944cb,Geert Verbeke,39,34,2,22
+Z,9,1,author_b963f1e6ae33ede9,Marc A. Suchard,73,67,3,32
+Z,9,2,author_b7e94fc384fed1e9,M. Elizabeth Halloran,60,57,1,27
+Z,10,1,author_wosx_e6190731c7eeb72e,C. F. Jeff Wu,37,34,6,25
+Z,10,2,author_9f87c2fbace452dd,Derek Bingham,36,31,2,14
 U,1,1,author_ca6d756f8bac62fa,Robert Tibshirani,2547,2176,439,2430
 U,1,2,author_f61dfa99d12ff2f3,Trevor Hastie,2760,2113,683,2503
 U,2,1,author_1e9e6f0d64138454,David B. Dunson,1411,1369,326,1416
@@ -32,7 +26,7 @@ U,2,2,author_aac6ebb03a059b75,David M. Blei,1136,926,113,881
 U,3,1,author_5f39b5298e96844c,Donglin Zeng,1058,962,174,977
 U,3,2,author_622846d4b7720dcf,Tianxi Cai,697,660,56,573
 U,4,1,author_2bb9e381bbe43753,Brian J. Reich,913,813,178,590
-U,4,2,author_03c9c32d124faaf1,Alan E. Gelfand,735,606,49,582
+U,4,2,author_ccaf3906bedee804,Tilmann Gneiting,1008,676,348,908
 U,5,1,author_f7cc7c2a371eb4f3,Matthew Stephens,537,459,129,304
 U,5,2,author_9b8838ff807554db,Rafael A. Irizarry,320,267,15,166
 U,6,1,author_madstat_28529,Hans-Georg Müller,1056,959,299,1487
@@ -41,8 +35,14 @@ U,7,1,author_318720d516df8cc0,Joël L. Horowitz,808,646,225,616
 U,7,2,author_split_4df78ed5c17b4e27,Xiaohong Chen,524,490,170,548
 U,8,1,author_6f8e345d244e39aa,J. N. K. Rao,208,180,73,183
 U,8,2,author_12ab7cb72fe1b5e3,Alessio Farcomeni,117,100,46,77
-U,9,1,author_df63aa488da25580,Richard J. Samworth,754,673,223,673
-U,9,2,author_848f24d29df1765b,Piotr Fryźlewicz,386,336,161,370
+U,9,1,author_848f24d29df1765b,Piotr Fryźlewicz,386,336,161,370
+U,9,2,author_1f9e0279b4ab5afa,Axel Munk,363,305,54,332
+U,10,1,author_0da03c052ee0cd69,Rina Foygel Barber,555,486,178,469
+U,10,2,author_d3cf782c586ca95a,Yoav Benjamini,467,372,106,395
+U,11,1,author_031126daee36943e,Holger Dette,640,601,164,589
+U,11,2,author_wosx_e6190731c7eeb72e,C. F. Jeff Wu,137,107,45,92
+U,12,1,author_9f7f44202f71c0b9,Eric P. Xing,551,365,33,364
+U,12,2,author_976a7142b364c14a,Mark S. Handcock,392,273,99,303
 V,1,1,author_b2cbffd57da15b74,Jianqing Fan,1065,1002,205,1498
 V,1,2,author_5063f9cdd9cfe3ff,Runze Li,915,879,124,1135
 V,2,1,author_1e9e6f0d64138454,David B. Dunson,1072,1044,265,1043
@@ -53,11 +53,17 @@ V,4,1,author_2bb9e381bbe43753,Brian J. Reich,702,664,100,547
 V,4,2,author_0914e00d43ddb5d9,Marc G. Genton,533,498,115,467
 V,5,1,author_ba9f36dd3a31891e,Xihong Lin,294,277,28,185
 V,5,2,author_f7cc7c2a371eb4f3,Matthew Stephens,204,182,48,111
-V,6,1,author_madstat_28529,Hans-Georg Müller,531,494,180,537
-V,6,2,author_748e19d43ca0b1f9,Fang Yao,473,442,123,386
+V,6,1,author_8aabdcd10b3a49f8,Hongtu Zhu,826,783,71,721
+V,6,2,author_madstat_28529,Hans-Georg Müller,531,494,180,537
 V,7,1,author_ffbc364d3914927d,Wei Biao Wu,412,384,104,337
 V,7,2,author_b1291a151d62725c,Oliver Linton,401,381,143,385
 V,8,1,author_32dcc8d4c53b1e50,Shonosuke Sugasawa,247,223,85,155
 V,8,2,author_12ab7cb72fe1b5e3,Alessio Farcomeni,224,189,68,132
-V,9,1,author_df63aa488da25580,Richard J. Samworth,523,478,143,487
-V,9,2,author_b9722a5a123828dd,Paul Fearnhead,436,407,101,379
+V,9,1,author_b9722a5a123828dd,Paul Fearnhead,436,407,101,379
+V,9,2,author_1f9e0279b4ab5afa,Axel Munk,366,342,69,331
+V,10,1,author_a57d2951ece67685,Aaditya Ramdas,328,287,93,272
+V,10,2,author_a9dbf5cba1afced9,Lihua Lei,262,232,52,184
+V,11,1,author_aa5183757bc46bed,Weng Kee Wong,97,80,15,78
+V,11,2,author_0909c99385d0ff4f,Fasheng Sun,84,62,28,94
+V,12,1,author_8d365f628061a278,Charles Bouveyron,159,132,17,97
+V,12,2,author_877cafd1a7011c7d,Pierre Latouche,137,109,18,95

@@ -64,7 +64,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
    await click('#xsearch');
  }
  await namesOnly();
- for(const [r,n] of [13,9,9].entries())for(const col of [0,7]){
+ for(const [r,n] of [10,12,12].entries())for(const col of [0,7]){
    const labels=await p.evaluate(([r,col])=>CSCN.groups[r].slice(1).map(v=>v[col].trim().toLowerCase()),[r,col]);
    assert.equal(labels.length,n);assert.equal(new Set(labels).size,n);
  }
@@ -73,13 +73,13 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  // Community sizes and active authors agree with the fitted positions and the published author table.
  assert.deepEqual(await p.evaluate(()=>G.map((groups,r)=>groups.slice(1).every((g,k)=>P.filter(t=>t[3+r]&&t[3+r][2]===k+1).length===g[1]))),[true,true,true]);
  assert.deepEqual(await p.evaluate(()=>[0,1,2].map(r=>P.filter(t=>t[3+r]).length)),[26298,17839,19165]);
- assert(await p.evaluate(()=>coord.filter(Boolean).length===19496&&coord.every(a=>!a||a.every(Number.isFinite))));
- assert.equal(await p.locator('.groupRow').count(),13);
+ assert(await p.evaluate(()=>coord.filter(Boolean).length===22291&&coord.every(a=>!a||a.every(Number.isFinite))));
+ assert.equal(await p.locator('.groupRow').count(),10);
 
  // Community panels.
- for(const [g,name] of [[3,'Survival analysis & missing data'],[4,'Causal inference & clinical trials'],[13,'Econometrics & time series']])
+ for(const [g,name] of [[3,'Nonparametric estimation & robust statistics'],[6,'Causal inference & clinical trials'],[10,'Experimental design']])
    assert.equal(await text('.groupRow[data-k="'+g+'"] .groupName'),name);
- for(const [g,name,titles] of [[3,'Survival analysis & missing data',98],[4,'Causal inference & clinical trials',81]]){
+ for(const [g,name,titles] of [[3,'Nonparametric estimation & robust statistics',22],[6,'Causal inference & clinical trials',81]]){
    await click('.groupRow[data-k="'+g+'"]');await wait('.evidence');
    assert.equal(await text('#rail h2'),name);
    assert.equal(await p.locator('.evidence details li').count(),titles);
@@ -90,7 +90,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  await p.locator('#teamN').press('Home');
  assert.equal(await text('#rail .stat strong'),'10,991');
  assert.equal(await text('#rail .stat+.stat strong'),'10,234');
- assert.equal(await text('.groupRow[data-k="13"] small'),'508');
+ assert.equal(await text('.groupRow[data-k="10"] small'),'129');
  await click('#replay');await p.waitForFunction(()=>document.getElementById('teamN').value==='3');await click('#replay');
  await p.locator('#teamN').press('Home');
  await click('#in');await p.waitForFunction(()=>document.querySelector('#reset').textContent==='132%');
@@ -98,12 +98,12 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  await click('#lang');await wait('#teamN');
  await namesOnly();
  assert.equal(new URL(p.url()).hash,hash);assert.equal(await text('#rail h1'),'合作网络');assert.equal(await text('#reset'),'132%');
- for(const [g,name] of [[3,'生存分析与缺失数据'],[4,'因果推断与临床试验'],[13,'计量经济与时间序列']])
+ for(const [g,name] of [[3,'非参数估计与稳健统计'],[6,'因果推断与临床试验'],[10,'试验设计']])
    assert.equal(await text('.groupRow[data-k="'+g+'"] .groupName'),name);
  await click('#fit');await p.locator('#teamN').press('End');
  await click('.groupRow[data-k="1"]');await wait('.evidence');
  await click('.evidence > summary');await click('.evidence details > summary');
- assert.equal(await p.locator('.evidence details').first().locator('li').count(),27);
+ assert.equal(await p.locator('.evidence details').first().locator('li').count(),65);
  await click('#return');await wait('#tour');
  await click('#tour');await click('#next');await click('#prev');await click('#jump');await wait('#paired0');
 
@@ -127,11 +127,11 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  // Citation roles.
  await nav('citations');await wait('[data-flow]');
  assert.equal(await text('#rail .stat strong'),'22,863');
- assert.deepEqual(await p.evaluate(()=>[flows.flat().reduce((s,v)=>s+v,0),flows.reduce((s,row,i)=>s+row[i],0)]),[13066,9376]);
+ assert.deepEqual(await p.evaluate(()=>[flows.flat().reduce((s,v)=>s+v,0),flows.reduce((s,row,i)=>s+row[i],0)]),[13981,9778]);
  assert.equal(await p.locator('path[data-flow]').count(),await p.evaluate(()=>flows.flat().filter(Boolean).length));
  await click('[data-diag="5"]');await wait('#subsetSize');
  assert.equal(await text('#subsetSize'),'309 / 1,066');
- assert.match(await text('.route+p'),/1,225.*U5.*87\.0%.*V5/);
+ assert.match(await text('.route+p'),/1,249.*U5.*85\.3%.*V5/);
  assert.deepEqual(await p.locator('.route .groupCode').allTextContents(),['U5','V5']);
  await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),309);
  await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),309);
@@ -151,7 +151,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
    assert((await text('#rail')).includes(share),'axis note, role '+r);
  }
  await click('[data-mode="1"]');await click('.groupRow[data-k="8"]');await wait('#return');
- assert.equal(await text('#rail h2'),'Survey sampling & capture-recapture');assert.equal(await p.locator('.evidence').count(),1);
+ assert.equal(await text('#rail h2'),'Survey sampling & ecology');assert.equal(await p.locator('.evidence').count(),1);
 
  // Search by name and identifier, also across roles.
  await nav('map');await wait('#teamN');
@@ -213,7 +213,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  assert.match(await text('.finding:nth-of-type(2)'),/Zou leads by 350/);
  await click('[data-set=a][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 22/);
  await click('[data-set=b][data-value="5"]');assert.match(await text('.finding:nth-of-type(2)'),/Hastie leads by 69/);
- assert.match(await text('.finding:nth-of-type(1)'),/15,307[\s\S]*25%[\s\S]*econometrics[\s\S]*77%[\s\S]*genomics/);
+ assert.match(await text('.finding:nth-of-type(1)'),/15,307[\s\S]*40%[\s\S]*nonparametric[\s\S]*77%[\s\S]*genomics/);
  assert.match(await text('.finding:nth-of-type(3)'),/Wenbin Lu[\s\S]*Hongtu Zhu[\s\S]*7 coauthors[\s\S]*to 9\./);
  assert.equal(await p.locator('.finding:nth-of-type(3) a.tour').count(),3);
  await click('#lang');await wait('#order');

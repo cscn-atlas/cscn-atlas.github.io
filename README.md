@@ -18,7 +18,7 @@ The coauthorship hypergraph has 25,718 distinct teams of two to ten authors. For
 
 Coauthorship follows an inner-product model with a degree parameter and a two-dimensional position for each author. SCALE maximizes its likelihood over all possible teams. Citations follow a tensor model with one two-dimensional position per role and no degree parameters. For this model SCALE sums a known part over all possible hyperedges and samples only the difference (difference sampling). Both fits use ridge penalties, and the atlas shows the best of three starts. The positions describe this corpus.
 
-Communities come from repeated runs of the [Leiden algorithm](https://doi.org/10.1038/s41598-019-41695-z) on the present hyperedges, weighted by the fitted interaction. The atlas shows the 13 coauthorship and nine citation communities with at least 2.5% of the active vertices. The [about page](https://cscn-atlas.github.io/#about) describes the procedure and its stability. The citation communities reflect the citations more than the tensor model.
+Communities come from repeated runs of the [Leiden algorithm](https://doi.org/10.1038/s41598-019-41695-z) on the present hyperedges, weighted by the fitted interaction. The atlas shows the ten coauthorship and 12 citation communities with at least 1% of the active vertices. The [about page](https://cscn-atlas.github.io/#about) describes the procedure and its stability. The citation communities reflect the citations more than the tensor model.
 
 ## Shared contacts
 
@@ -30,7 +30,7 @@ The [held-out section](https://cscn-atlas.github.io/#about?section=validation) c
 
 ## Community labels
 
-Labels come from paper titles, which the fits do not use. The [vocabularies](tools/vocabularies.json) define 26 topics in statistics by title words, and an author counts for a topic if one of the author's titles contains such a word. The [label of a community](tools/communities.json) names one or two topics, each more common there than in any other community of the role. A label describes a pattern in the titles, and individual authors may work in several areas.
+Labels come from paper titles, which the fits do not use. The [vocabularies](tools/vocabularies.json) define 27 topics in statistics by title words, and an author counts for a topic if one of the author's titles contains such a word. The [label of a community](tools/communities.json) names one or two topics, each more common there than in any other community of the role. A label describes a pattern in the titles, and individual authors may work in several areas.
 
 The hubs follow from the labels. For each author we omit each paper in turn and record the smallest number of distinct contacts left. The hubs of a community are the two authors with the largest numbers among the members with words of the label in at least a quarter of their titles. Ties are resolved by distinct contacts on all papers, then present hyperedges, then identifier.
 
