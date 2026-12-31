@@ -148,7 +148,7 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  for(const r of [1,2]){
    await click('[data-mode="'+r+'"]');await wait('.groupList');
    const share=await p.evaluate(r=>{const v=P.filter(t=>t[3+r]).map(t=>Math.abs(t[3+r][1])<=.05);return (100*v.filter(Boolean).length/v.length).toFixed(1)+'%'},r);
-   assert((await text('#rail')).includes(share),'axis note, role '+r);
+   await p.waitForFunction(s=>document.getElementById('rail').textContent.includes(s),share);
  }
  await click('[data-mode="1"]');await click('.groupRow[data-k="8"]');await wait('#return');
  assert.equal(await text('#rail h2'),'Survey sampling & ecology');assert.equal(await p.locator('.evidence').count(),1);
