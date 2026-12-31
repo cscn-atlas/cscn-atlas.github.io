@@ -1,0 +1,657 @@
+network,author_id,display,Z_active,U_active,V_active
+C,author_00111f96aa39596d,Stanislav Volgushev,True,,
+C,author_004cee2a57e7c47c,Ji Zhu [7c47c],True,,
+C,author_009456500e0b6c8b,Debashis Paul,False,,
+C,author_00b05838821e8bd8,Wei Pan,True,,
+C,author_00b41bc823034ba8,Matthew Reimherr,True,,
+C,author_00fb84b220e3bcde,Jinbo Chen,True,,
+C,author_016a6ae9ca20664c,Sham M. Kakade,False,,
+C,author_025937a8ea296e5f,Peter D. Hoff,False,,
+C,author_031126daee36943e,Holger Dette,True,,
+C,author_0321e93bbdade193,Nilanjan Chatterjee,True,,
+C,author_03c9c32d124faaf1,Alan E. Gelfand,True,,
+C,author_044931f9c69f0ba8,Qi Long,False,,
+C,author_0594fad5c9f0b20e,Stijn Vansteelandt,True,,
+C,author_05f0059d1b6d07d7,Francesco Bartolucci,False,,
+C,author_0617b9b5b4d72f89,Andrea Montanari,False,,
+C,author_06d035f503e6329d,Hajo Holzmann,True,,
+C,author_0794f35b4b2e839c,Faming Liang,True,,
+C,author_07d4f52afd60e3fc,Chris Sherlock,True,,
+C,author_0914e00d43ddb5d9,Marc G. Genton,True,,
+C,author_0917be003b943303,Degui Li,True,,
+C,author_0a39a03021390d34,Xingwei Tong,True,,
+C,author_0a3a31b16e123e0a,Hui Zou,True,,
+C,author_0b645ea1eabe7ef8,Anastasios A. Tsiatis,True,,
+C,author_0bfb30de3cb0e86d,Ming‐Hui Chen,True,,
+C,author_0cb20f6aec730f61,Yuxin Chen,True,,
+C,author_0cea288d027af2ce,Thomas S. Richardson,True,,
+C,author_0d0f47c00a030e3b,Liuquan Sun,True,,
+C,author_0d1e24026bd8f904,Hao Helen Zhang,True,,
+C,author_0d88d722321d0b36,Jason D. Lee,True,,
+C,author_0da03c052ee0cd69,Rina Foygel Barber,True,,
+C,author_0dced52297a3e5a1,Haoda Fu,True,,
+C,author_0e07026d325c31bf,Enno Mammen,True,,
+C,author_0e293e26d984b968,Harrison H. Zhou,True,,
+C,author_0ed11ba82c320836,Grace Y. Yi,True,,
+C,author_0f6c8ff12f9c27d3,Jian Kang,True,,
+C,author_107d364c834d5ea5,Hua Liang,True,,
+C,author_1086f9b86f3cea95,Ting Ye,True,,
+C,author_10b5b5237606eeb5,Marc Hallin,True,,
+C,author_10c32ae56aecb973,Gerhard Tutz,False,,
+C,author_117addaa503fae3f,Rui Wang [fae3f],True,,
+C,author_123d71ea525f5f7e,James M. Robins,True,,
+C,author_12b66b4e433249c1,Jiguo Cao,True,,
+C,author_12dfbc5db5bbf94c,Qiwei Yao,True,,
+C,author_13333b0253608d29,Alessandro Rinaldo,True,,
+C,author_137f873af95f5480,Kosuke Imai,True,,
+C,author_13a59de402a64e85,Ricardo Fraiman,False,,
+C,author_13f833c9f9a556b1,Shu Yang,True,,
+C,author_144cab075672c39b,Lu Tian,True,,
+C,author_14c34e3b347328f2,Lee-Jen Wei,True,,
+C,author_1555dbc381905945,Jiahua Chen,True,,
+C,author_157a3e00fac55253,Ian W. McKeague,True,,
+C,author_158f44ef5c2ade03,Malay Ghosh,True,,
+C,author_173d77e7d093cdcf,Geert Molenberghs,True,,
+C,author_17b0e5609ff1aeeb,Raymond J. Carroll,True,,
+C,author_18019b1e7bd812e9,Jinyuan Chang,True,,
+C,author_18d60027644f6264,Lajos Horváth,True,,
+C,author_18f09739a4d91c38,Xiangrong Yin,True,,
+C,author_1a89b781360bc551,Liangjun Su,True,,
+C,author_1bd47d83f94f7012,Dean Follmann,True,,
+C,author_1be66b1c751ac1ea,Luo Xiao,True,,
+C,author_1c72f9a0b4ea6fdd,Anru R. Zhang,True,,
+C,author_1dd8ad80a3d5027d,Zhiwei Zhang,True,,
+C,author_1e935c926d680a3a,Menggang Yu,True,,
+C,author_1e9e6f0d64138454,David B. Dunson,True,,
+C,author_1eb37a97463da6cd,Ying Zhang [da6cd],True,,
+C,author_1ec2aa8b68fda1e6,Francis R. Bach,True,,
+C,author_1f9e0279b4ab5afa,Axel Munk,True,,
+C,author_1faf4219901de42e,Xinyuan Song,True,,
+C,author_212320272fea8e6a,Timothy Hanson,False,,
+C,author_222bb639bb7e37e3,Emilio Porcu,False,,
+C,author_248a45f5d5f81542,Max Welling,True,,
+C,author_250ba409d64a4ccf,Tamara Broderick,False,,
+C,author_25842d2005bd1908,Jonas Peters,True,,
+C,author_25c488dcafe0c9e9,Min‐Qian Liu,True,,
+C,author_2627760b0585110c,Peter C.B. Phillips,True,,
+C,author_26da949d3708b8e0,Yongtao Guan [8b8e0],True,,
+C,author_270c519f3d691313,Changbao Wu,True,,
+C,author_277dfc8aff7707d7,Lan Wang,True,,
+C,author_281c4f045bd2e86a,Tatsuya Kubokawa,True,,
+C,author_28a17064ef1fa40d,Shuangge Ma,True,,
+C,author_28ad54e85453929f,Nancy Reid,True,,
+C,author_28b6e493abd3d8d2,David Ruppert,True,,
+C,author_28d6713343062e81,Niansheng Tang,True,,
+C,author_2a3fb7149ddc4d7b,Moulinath Banerjee,True,,
+C,author_2bb9e381bbe43753,Brian J. Reich,True,,
+C,author_2c5c323df013f9a3,Li Wang [3f9a3],True,,
+C,author_2cb11e6fc9d6e9f2,Davy Paindaveine,True,,
+C,author_2d12f864d24bffba,Junhui Wang,True,,
+C,author_2d560377d7a3f04d,Jiashun Jin,True,,
+C,author_2d79f5be91c36d22,Maria De Iorio,False,,
+C,author_2da8ed8a4b74899b,Qingzhao Zhang,True,,
+C,author_2dcd3a08d6cb04b0,Emily B. Fox,False,,
+C,author_2e6a68caf513ace1,Jianhua Hu [3ace1],True,,
+C,author_303fb84511255f1a,Li Hsu,True,,
+C,author_304ab8971792de3a,Jieping Ye,True,,
+C,author_3080d790d6c3fa1d,Ruey S. Tsay,False,,
+C,author_30dbbf69664aec39,Wei Sun [aec39],True,,
+C,author_33bf2ac9f359dc15,Mathias Drton,True,,
+C,author_33e7b04ff9bd236b,Guosheng Yin,True,,
+C,author_353b0ef28535e33e,Tao Wang [5e33e],True,,
+C,author_35475b8b6bc75ee2,Gongjun Xu,True,,
+C,author_36bef4c41b058ceb,Heng Peng,True,,
+C,author_36c7976cfdebdd76,Fabienne Comte,False,,
+C,author_36de75012ecc7d99,Yu-Xiang Wang,False,,
+C,author_3731e10559f15798,Arthur Gretton,False,,
+C,author_37d433fae02ab5b1,Jing Lei,True,,
+C,author_383350e42d1e1288,Bing Li [e1288],True,,
+C,author_383a21be0c802520,Jelle J. Goeman,False,,
+C,author_39ce0a736f474951,Weixin Yao,True,,
+C,author_3a0d014697aea307,Ming Yuan,True,,
+C,author_3a1fe8d5bc47d743,David Haziza,True,,
+C,author_3b874bf799595487,Wenbin Lu,True,,
+C,author_3c6d8ffa84a4b5af,Elizaveta Levina,True,,
+C,author_3ccc1e055be6bc16,Peter Bühlmann,True,,
+C,author_3d96a57c609bb600,Howard D. Bondell,True,,
+C,author_3f2e6a1f459a8cf8,Paul S. Albert,True,,
+C,author_3f5e948a63c187dd,Håvard Rue,True,,
+C,author_3fc39748a82ded21,Harry Joe,False,,
+C,author_41a7c6e03c2c917c,Haibo Zhou,True,,
+C,author_42aa83635bf4e035,Lixing Zhu,True,,
+C,author_43279a503fbd8643,Étienne Roquain,True,,
+C,author_43eb78f0f3d4fe13,Jian Huang,True,,
+C,author_445b855bd45556eb,Peter F. Thall,False,,
+C,author_44847bf8372b3282,Fang Han,True,,
+C,author_468d87bc4b22276d,Lexin Li,True,,
+C,author_4758f961e2aa93e6,Irène Gijbels,True,,
+C,author_47cbcd5e8ce7c957,Guohua Zou,True,,
+C,author_47e6de730fe1c92d,James G. Scott,False,,
+C,author_485e9a370ed1d4ca,Wenyang Zhang,True,,
+C,author_4936bd654df7e546,Subhashis Ghosal,True,,
+C,author_496732bbe7b6057e,Piotr Kokoszka,True,,
+C,author_4a317c03a4d0f4ed,Song Xi Chen,True,,
+C,author_4a675e3c18e00649,Yi Li [00649],True,,
+C,author_4b3a05c695d1e207,Yichao Wu,True,,
+C,author_4b44dcf791abbf6f,Mark Girolami,False,,
+C,author_4d4d0a15ec8f9dba,Richard J. Cook,False,,
+C,author_4da6ed0b2f2fe261,Annie Qu,True,,
+C,author_4f41cfcf15b48bfc,Christopher C. Holmes,True,,
+C,author_5063f9cdd9cfe3ff,Runze Li,True,,
+C,author_5191a0cf46cc0f65,Byeong U. Park,True,,
+C,author_5210184a6ed09f1c,Johan Segers,True,,
+C,author_53515037438df181,Nicolas Verzélen,True,,
+C,author_53afe3de32bde38c,Ingrid Van Keilegom,True,,
+C,author_53ff665fc4c728e4,Rong Chen,True,,
+C,author_55cf7dc372b97adf,Jonathan Taylor [97adf],True,,
+C,author_56291705e991b416,Jun Shao,True,,
+C,author_56cb5438a59cdc26,Guido W. Imbens,True,,
+C,author_56eb3e133986c889,Lorenzo Trippa,True,,
+C,author_57d1815dc5a13736,Paul R. Rosenbaum,True,,
+C,author_57fab6a164f6fa9c,Christian Genest,True,,
+C,author_5917cf5acd14b9af,Nial Friel,True,,
+C,author_5938e20c6327fa89,Ching‐Kang Ing,True,,
+C,author_59840dc79cd36821,Yuanjia Wang,True,,
+C,author_599ff077908bb14e,William E. Strawderman,True,,
+C,author_59d6f3d2709c28c4,Boxin Tang,True,,
+C,author_5dbc07873af600ae,Ryan J. Tibshirani,True,,
+C,author_5e23aa86e6953365,Larry Wasserman,True,,
+C,author_5e36266527c2f7fa,Jun Yan,True,,
+C,author_5e43c2d5f0c20061,Guang Cheng,True,,
+C,author_5e8988301a7c1d76,Lingzhou Xue,True,,
+C,author_5f39b5298e96844c,Donglin Zeng,True,,
+C,author_622846d4b7720dcf,Tianxi Cai,True,,
+C,author_63fbe28dab1bf9e1,Guangming Pan,True,,
+C,author_665dee511656cd4a,Peter Müller,True,,
+C,author_669d67c7fec03f35,Xiao-Hua Zhou,True,,
+C,author_66b8e7a66e5ccb22,Guodong Li,True,,
+C,author_66ef12fad33e32ea,Ery Arias-Castro,True,,
+C,author_67f8ea38ffcbba74,George Michailidis,True,,
+C,author_690a75e5d49ead01,Xingqiu Zhao,True,,
+C,author_693455549bc01577,Zhiliang Ying,True,,
+C,author_69808f70e575c367,Xiaotong Shen,True,,
+C,author_69847956798bfb1b,Kani Chen,True,,
+C,author_6a69f925d43e961d,Wang Zhou,True,,
+C,author_6ac3648f8441dd47,Xuening Zhu,False,,
+C,author_6aec7cbf44e4d0d8,Bin Yu,True,,
+C,author_6aed80cab50cd3e0,Jun S. Liu,True,,
+C,author_6bb1a2ac09ed6e95,Antonio Lijoi,True,,
+C,author_6ca423f5d0019ea0,Michael I. Jordan,True,,
+C,author_6d184e8bcc0568df,Jing Qin [568df],True,,
+C,author_6d86f41704746b25,Frank Bretz,False,,
+C,author_6ea52c765c3f8d33,Hansheng Wang,True,,
+C,author_6f8e345d244e39aa,J. N. K. Rao,True,,
+C,author_6f8f93c670ca5280,Wen‐Xin Zhou,True,,
+C,author_70200d32c8942f20,Stephen G. Walker,True,,
+C,author_72a8a9d4f4fa2c40,Nathan Srebro,False,,
+C,author_72e5d2303cfd6752,Sudipto Banerjee,True,,
+C,author_7330616fdd5a8bbd,Xinyu Zhang,True,,
+C,author_738cf2c6f5f42d64,Jon A. Wellner,True,,
+C,author_74375f71ece7cc77,Yang Feng [7cc77],True,,
+C,author_748e19d43ca0b1f9,Fang Yao,True,,
+C,author_74917bfefccd14a8,J. S. Marron,True,,
+C,author_7645b4ca274f682d,Dennis K. J. Lin,True,,
+C,author_7748b4252209c662,Shujie Ma,True,,
+C,author_789c5f1f5fe65a3f,Hongquan Xu,True,,
+C,author_796b946d481d70ed,Victor Chernozhukov,False,,
+C,author_7afc0b3d3cf7e479,Yong Zhou,True,,
+C,author_7c4d92cd71ae99c1,Ana‐Maria Staicu,True,,
+C,author_7c58601dbc940fdf,Cun-Hui Zhang,True,,
+C,author_7ca8c0ad06748098,John D. Kalbfleisch,True,,
+C,author_7d1f2d9e08cca4ac,Shurong Zheng,True,,
+C,author_80ac547df43a4756,Mladen Kolar,True,,
+C,author_8126a823a6623d3b,Mark J. van der Laan,True,,
+C,author_8191bfa3a7149f02,Yingcun Xia,True,,
+C,author_82264cb909a91b04,Shiqing Ling,True,,
+C,author_83a7c5cf6470ad2b,Ya’acov Ritov,True,,
+C,author_889746e832208cc3,Sonja Greven,True,,
+C,author_895e12375c16dda4,Bernhard Schölkopf,False,,
+C,author_8aabdcd10b3a49f8,Hongtu Zhu,True,,
+C,author_8be25bcca8b5a830,Chenlei Leng,True,,
+C,author_8c17dfb547a2304c,Wing Hung Wong,False,,
+C,author_8c48f67eb250451d,Giovanni Parmigiani,True,,
+C,author_8c73ac5e9a28551e,Tong Zhang,True,,
+C,author_8e213502143990e0,Yehua Li,True,,
+C,author_8ebdd5aeb55f7357,Peng Ding,True,,
+C,author_91523d507a924928,Tiejun Tong,True,,
+C,author_91b903c571789d8f,Lawrence Carin,False,,
+C,author_91c9bfa7223c661c,Carey E. Priebe,False,,
+C,author_91e137afcc130f0d,Dipankar Bandyopadhyay,True,,
+C,author_93d93417a49a8269,Andrew Gelman,True,,
+C,author_94692177cd3b782a,Erica E. M. Moodie,True,,
+C,author_948f0bae5fa290fb,Claudia Czado,True,,
+C,author_95256e4c69bd5363,Yingying Fan,True,,
+C,author_979cea85b4cdac4f,Xuming He,True,,
+C,author_9826102da56ebfd2,Rui Song,True,,
+C,author_983855d0df80d896,Jianfeng Yao,True,,
+C,author_9a2a2bc7644a295d,David A. Stephens,True,,
+C,author_9ab752a52a6a9d38,Martin J. Wainwright,True,,
+C,author_9ae9b0981d8b4710,Zhidong Bai,True,,
+C,author_9b07129f51e2800a,Liang Peng,True,,
+C,author_9b8838ff807554db,Rafael A. Irizarry,True,,
+C,author_9c4e14127ac3dbd9,Jorge Mateu,False,,
+C,author_9c7d306ac8468afa,Hernando Ombao,False,,
+C,author_9cde10684821b554,Han Liu,True,,
+C,author_9d26c7e9126fc504,Bhramar Mukherjee,True,,
+C,author_9e6b78f028b563f3,Noah Simon,True,,
+C,author_9f7f44202f71c0b9,Eric P. Xing,True,,
+C,author_a0179baa26ed9c2b,Jan Hannig,True,,
+C,author_a055030b752da427,Wei Lan,True,,
+C,author_a071adb4b9117f50,Igor Prünster,True,,
+C,author_a13973673cc17323,Anuj Srivastava,False,,
+C,author_a15cd7ee07887545,Xi Chen [87545],True,,
+C,author_a1aa84f5b303e368,Marina Vannucci,False,,
+C,author_a3fd3ec69265be3c,Jane-Ling Wang,True,,
+C,author_a4d254e348c4ca4d,Bin Nan,True,,
+C,author_a4dd15a2088583b4,Kun Chen [583b4],True,,
+C,author_a57d2951ece67685,Aaditya Ramdas,True,,
+C,author_a8096e939e1ecbd6,Jinhong You,True,,
+C,author_a9b702485834e007,Qihua Wang,True,,
+C,author_aa5183757bc46bed,Weng Kee Wong,True,,
+C,author_aac6ebb03a059b75,David M. Blei,True,,
+C,author_ab24d5186bd138bb,Michael G. Hudgens,True,,
+C,author_ab492194570dc472,Aurore Delaigle,True,,
+C,author_abc770bee6d888e7,Qi-Man Shao,True,,
+C,author_ac73a3041b938d4f,Xiao Wang [38d4f],True,,
+C,author_ad622309232f3856,Peter X.-K. Song,True,,
+C,author_aefa0c3f263ecc18,Peter Hall,True,,
+C,author_af44766d21aeee27,Aad van der Vaart,True,,
+C,author_afbd62c57a6c3de5,Jonathan Wakefield,False,,
+C,author_afd5a124212457b1,Ying Yuan [457b1],True,,
+C,author_b080f2cf79661d2a,Haipeng Shen,True,,
+C,author_b09863ef809e155f,Daniela Witten,True,,
+C,author_b1291a151d62725c,Oliver Linton,True,,
+C,author_b227c7fe935cd455,Heping Zhang,True,,
+C,author_b2cbffd57da15b74,Jianqing Fan,True,,
+C,author_b384de8655379a90,Robert Kohn,True,,
+C,author_b3ed0ec2f46b6765,Ajay Jasra,True,,
+C,author_b43ef89deb799cb7,Xingdong Feng,True,,
+C,author_b461d0b555695801,Zhi Geng,False,,
+C,author_b5dd0c41e7446db4,Jinchi Lv,True,,
+C,author_b6ff7a417a3bbd20,Yingye Zheng,True,,
+C,author_b75a24ba444de35b,Yuguo Chen,True,,
+C,author_b7dd5c655ebfba2b,Edoardo M. Airoldi,True,,
+C,author_b81f84ec7754ba3f,Peihua Qiu,True,,
+C,author_b8918ac484931a04,Leonhard Held,True,,
+C,author_b9333cb693172cc9,Kshitij Khare,True,,
+C,author_b9722a5a123828dd,Paul Fearnhead,True,,
+C,author_ba0dbff281dd9c39,Stefan Wager,False,,
+C,author_ba9f36dd3a31891e,Xihong Lin,True,,
+C,author_baf1846f0155aae6,Zoubin Ghahramani,False,,
+C,author_bb6e4e793a3f3960,Wolfgang Karl Härdle,True,,
+C,author_bc32c813af8417de,Sivaraman Balakrishnan,True,,
+C,author_bc60565971072b12,Dag Tjøstheim,True,,
+C,author_bcc140e7119b16bf,Cheng Yong Tang,True,,
+C,author_bcd06e8ad7e944cb,Geert Verbeke,True,,
+C,author_be0af4f03c164be9,Dipak K. Dey,True,,
+C,author_bfa8df0b8e4ac4b0,Yufeng Liu,True,,
+C,author_c2421fd5bb45138c,Hongzhe Li,True,,
+C,author_c306036882cc2834,Peter B. Gilbert,True,,
+C,author_c3a56be371974cc6,Dylan S. Small,True,,
+C,author_c43dd9991531b4c5,Xiaofeng Shao,True,,
+C,author_c4d0bc2cdc19526c,Victor M. Panaretos,False,,
+C,author_c518a7617b79cebd,Göran Kauermann,False,,
+C,author_c588b1cb07f94ead,Ian L. Dryden,False,,
+C,author_c5953e473c365301,Raphaël Huser,True,,
+C,author_c598800082013e37,Pradeep Ravikumar,False,,
+C,author_c750c224f8ef4126,Gerda Claeskens,True,,
+C,author_c769810e26a31a53,Yanyuan Ma,True,,
+C,author_c7df0c7d15a05efc,Jialiang Li,True,,
+C,author_c89c0cc994d492bb,Ngai Hang Chan,True,,
+C,author_c96b6a89cfc35115,Emmanuel J. Candès,True,,
+C,author_ca6d756f8bac62fa,Robert Tibshirani,True,,
+C,author_cb8f7b4fcedaa582,Lijian Yang,True,,
+C,author_cc87d0c3dfd44c12,Weidong Liu,True,,
+C,author_ccaf3906bedee804,Tilmann Gneiting,True,,
+C,author_ccf083b4d5589a53,Yang Ning,True,,
+C,author_cd00a0c50b656b62,Hulin Wu,True,,
+C,author_cd02515f12490a0b,Andrew B. Nobel,False,,
+C,author_cef59a6e90d4c667,Pengfei Li,True,,
+C,author_cfac671dc30922aa,Siem Jan Koopman,False,,
+C,author_cfb55e9d417f959e,Huazhen Lin,True,,
+C,author_d07d119fe9a01cd8,Yee Whye Teh,True,,
+C,author_d380453ec9666036,Jing Ning,True,,
+C,author_d4f07039e1c7f3c5,Wei Zhong,True,,
+C,author_d5c04a5006773493,J.H.J. Einmahl,True,,
+C,author_d6c91eeec88bb54a,Judith Rousseau,False,,
+C,author_d819f6a569e54e01,Eric B. Laber,True,,
+C,author_d9acd06034d29505,Stéphane Robin,False,,
+C,author_da070f7847209c57,Jiti Gao,True,,
+C,author_da0c795b5cd9fe9f,Michael R. Kosorok,True,,
+C,author_dd3fcbb2ca0ce4ac,Eric J. Tchetgen Tchetgen,True,,
+C,author_dde04f83a94fab10,Jason P. Fine,True,,
+C,author_de170f3982aac3ed,Jianguo Sun,True,,
+C,author_dec4718e0c354bab,Stéphane Girard,False,,
+C,author_df63aa488da25580,Richard J. Samworth,True,,
+C,author_df79011f8dcd5cfa,Jianwen Cai,True,,
+C,author_df97a200fae26694,Thomas Kneib,True,,
+C,author_e27f37568873244c,N. Balakrishnan,True,,
+C,author_e36d34d488f7ccad,David J. Nott,True,,
+C,author_e3efb9c2872a19ad,Éric Moulines,True,,
+C,author_e6298c5af9158513,Limin Peng,True,,
+C,author_e6504955041e5202,Daniel J. Nordman,True,,
+C,author_e713bb1973352ebd,Long Feng [52ebd],True,,
+C,author_e91537b1fb986fa4,Hongyu Zhao,True,,
+C,author_ec0bdf3533d3310d,Ying Wei [3310d],True,,
+C,author_ed151d52dae1e84b,Gaorong Li,True,,
+C,author_ef4f123fbb239da8,John A. D. Aston,False,,
+C,author_efecfe6a7076e792,Alexander Aue,True,,
+C,author_f073eb47c1c3e237,Zhaoran Wang,True,,
+C,author_f154cdbcf03c19ba,Heng Lian,True,,
+C,author_f2379bc3305269c2,Bani K. Mallick,False,,
+C,author_f2460ef1b37c9088,Christopher C. Drovandi,False,,
+C,author_f45407035db724c9,Chiung‐Yu Huang,True,,
+C,author_f4a2351dea44820f,Ying Huang,True,,
+C,author_f4d4480a9ad69fea,Bodhisattva Sen,True,,
+C,author_f61dfa99d12ff2f3,Trevor Hastie,True,,
+C,author_f70ac44fed90d31c,Brent A. Coull,True,,
+C,author_f747bcadace27261,J. K. Kim,True,,
+C,author_f7cc7c2a371eb4f3,Matthew Stephens,False,,
+C,author_f8c9311ad58ffb7c,Jonathan A. Tawn,True,,
+C,author_f8f0d21639b18722,Zhongyi Zhu,False,,
+C,author_f98e9241594e2406,Thomas C. M. Lee,True,,
+C,author_fa0ddaa401236c65,Changliang Zou,True,,
+C,author_fac78928bf3bf8fb,Chun Yip Yau,True,,
+C,author_fb6a784286f661c5,Xin Zhang [661c5],True,,
+C,author_fb92bf3f1fcc656a,Brian Caffo,True,,
+C,author_fbc13490df4f6394,Philippe Rigollet,True,,
+C,author_fbe394f488d24479,Huixia Wang,True,,
+C,author_fd81a18c0c0b6a8c,Francesca Dominici,True,,
+C,author_fe186e239541fee4,Stefano Favaro,True,,
+C,author_fece4e4e8f95311b,Yu Shen,True,,
+C,author_fee8d9dac04ecf0c,Jeremy M. G. Taylor,False,,
+C,author_ff0ccc71779b6c36,Idris A. Eckley,True,,
+C,author_ffbc364d3914927d,Wei Biao Wu,True,,
+C,author_madstat_10089,Arnaud Doucet,True,,
+C,author_madstat_14196,Wenceslao González-Manteiga,False,,
+C,author_madstat_16464,Amy H. Herring,True,,
+C,author_madstat_17976,Joseph G. Ibrahim,True,,
+C,author_madstat_21954,Soumendra Nath Lahiri,True,,
+C,author_madstat_23884,Dan-Yu Lin,True,,
+C,author_madstat_24809,Jean–Michel Loubes,False,,
+C,author_madstat_28529,Hans-Georg Müller,True,,
+C,author_madstat_30430,Art B. Owen,False,,
+C,author_madstat_31890,Natesh S. Pillai,False,,
+C,author_madstat_32420,Ross L. Prentice,True,,
+C,author_madstat_32813,Fernando A. Quintana,True,,
+C,author_madstat_32910,Adrian E. Raftery,True,,
+C,author_madstat_33934,Christian P. Robert,False,,
+C,author_madstat_33950,Gareth O. Roberts,True,,
+C,author_madstat_3399,Peter J. Bickel,True,,
+C,author_madstat_35595,Douglas E. Schaubel,True,,
+C,author_madstat_38468,Michael L. Stein,False,,
+C,author_madstat_40900,Chih-ling Tsai,True,,
+C,author_madstat_41029,Alexandre B. Tsybakov,True,,
+C,author_madstat_41748,Tyler Vanderweele,True,,
+C,author_madstat_42622,Matt P. Wand,True,,
+C,author_madstat_42896,Mei‐Cheng Wang,True,,
+C,author_madstat_46450,Nancy R. Zhang,True,,
+C,author_madstat_47086,Liping Zhu,True,,
+C,author_madstat_5141,T. Tony Cai,True,,
+C,author_madstat_5444,Bradley P. Carlin,True,,
+C,author_madstat_6750,Ming-Yen Cheng,True,,
+C,author_madstat_7772,R. Dennis Cook,True,,
+C,author_madstat_8084,Ciprian M. Crainiceanu,True,,
+C,author_madstat_8588,Michael J. Daniels,False,,
+C,author_madstat_8798,Richard A. Davis,True,,
+C,author_madstat_8812,Anthony C. Davison,True,,
+C,author_madstat_9243,Petros Dellaportas,True,,
+C,author_split_4df78ed5c17b4e27,Xiaohong Chen,True,,
+C,author_split_f55034ecf275b68b,Jianhua Z. Huang,True,,
+C,author_wosx_e6190731c7eeb72e,C. F. Jeff Wu,True,,
+D,author_00111f96aa39596d,Stanislav Volgushev,,True,True
+D,author_00315c06ac02978c,Aviv Regev,,False,False
+D,author_004cee2a57e7c47c,Ji Zhu [7c47c],,True,True
+D,author_0067b2bab02ec00b,Yiyuan She,,True,True
+D,author_00b41bc823034ba8,Matthew Reimherr,,True,True
+D,author_01eb65244470f2b6,Thomas Brendan Murphy,,False,False
+D,author_025937a8ea296e5f,Peter D. Hoff,,True,True
+D,author_031126daee36943e,Holger Dette,,True,True
+D,author_05ff84d57bdc909b,Jim E. Griffin,,True,True
+D,author_0617b9b5b4d72f89,Andrea Montanari,,True,True
+D,author_071a9f6cd7be805d,M. Hashem Pesaran,,True,True
+D,author_0794f35b4b2e839c,Faming Liang,,False,False
+D,author_0803fd09f22c3211,Taisuke Otsu,,True,True
+D,author_0914e00d43ddb5d9,Marc G. Genton,,True,True
+D,author_0a3a31b16e123e0a,Hui Zou,,True,True
+D,author_0d1e24026bd8f904,Hao Helen Zhang,,True,True
+D,author_0d779a5d9fcb231e,Kunpeng Li,,True,True
+D,author_0da03c052ee0cd69,Rina Foygel Barber,,True,True
+D,author_0e07026d325c31bf,Enno Mammen,,True,True
+D,author_0e293e26d984b968,Harrison H. Zhou,,True,True
+D,author_0ecc182bfb2dd353,Serena Ng,,True,True
+D,author_0ff2c700bb80b408,Zhiqiang Tan,,True,True
+D,author_10309c0907ad1a09,Susan Athey,,True,True
+D,author_107d364c834d5ea5,Hua Liang,,True,True
+D,author_1094cf2598680e97,Hanzhong Liu,,True,True
+D,author_10b5b5237606eeb5,Marc Hallin,,True,True
+D,author_123d71ea525f5f7e,James M. Robins,,True,True
+D,author_13333b0253608d29,Alessandro Rinaldo,,True,True
+D,author_137f873af95f5480,Kosuke Imai,,False,False
+D,author_13f833c9f9a556b1,Shu Yang,,True,True
+D,author_1555dbc381905945,Jiahua Chen,,True,True
+D,author_17b0e5609ff1aeeb,Raymond J. Carroll,,True,True
+D,author_17ec45d92edfa10c,Per A. Mykland,,True,True
+D,author_18f09739a4d91c38,Xiangrong Yin,,True,True
+D,author_19702f99e1cfafb3,Dimitris N. Politis,,True,True
+D,author_1a70f3b0fab31295,Saharon Rosset,,True,True
+D,author_1a89b781360bc551,Liangjun Su,,True,True
+D,author_1bafa54e109571ba,George Casella,,True,True
+D,author_1c72f9a0b4ea6fdd,Anru R. Zhang,,True,True
+D,author_1c806ba8b31a210f,Christophe Andrieu,,True,False
+D,author_1e9e6f0d64138454,David B. Dunson,,True,True
+D,author_1ec2aa8b68fda1e6,Francis R. Bach,,True,True
+D,author_1f9e0279b4ab5afa,Axel Munk,,False,False
+D,author_22de6708656b4a97,Adel Javanmard,,True,True
+D,author_25221e3d2ade328e,Olivier Scaillet,,True,True
+D,author_2627760b0585110c,Peter C.B. Phillips,,False,True
+D,author_26b80bda5050752b,Zehua Chen,,True,True
+D,author_26da949d3708b8e0,Yongtao Guan [8b8e0],,True,True
+D,author_277dfc8aff7707d7,Lan Wang,,True,True
+D,author_28f50e9dd0cc3bd0,Ting Zhang,,True,True
+D,author_2bb9e381bbe43753,Brian J. Reich,,True,True
+D,author_2cb11e6fc9d6e9f2,Davy Paindaveine,,True,False
+D,author_2d12f864d24bffba,Junhui Wang,,True,True
+D,author_2d560377d7a3f04d,Jiashun Jin,,True,True
+D,author_3082ebaa57484c08,Matteo Barigozzi,,True,True
+D,author_318720d516df8cc0,Joël L. Horowitz,,True,True
+D,author_31b9759089d8c750,Vladimir Koltchinskii,,True,True
+D,author_327fe7d9a051939d,Rajen D. Shah,,True,True
+D,author_33bf2ac9f359dc15,Mathias Drton,,True,True
+D,author_33e7b04ff9bd236b,Guosheng Yin,,True,True
+D,author_341de555bfd4a929,Rainer Dahlhaus,,True,False
+D,author_35571d020fc5a083,Xianyang Zhang,,True,True
+D,author_37d433fae02ab5b1,Jing Lei,,True,True
+D,author_383350e42d1e1288,Bing Li [e1288],,False,True
+D,author_384eea387a48cba8,Jean Jacod,,True,True
+D,author_3a0d014697aea307,Ming Yuan,,True,True
+D,author_3ad76c41cb05ba01,James P. Hobert,,False,True
+D,author_3b874bf799595487,Wenbin Lu,,True,True
+D,author_3c6d8ffa84a4b5af,Elizaveta Levina,,True,True
+D,author_3ccc1e055be6bc16,Peter Bühlmann,,True,True
+D,author_3d96a57c609bb600,Howard D. Bondell,,True,True
+D,author_3db0a810610d5dfa,Qing Mai,,True,True
+D,author_3fc39748a82ded21,Harry Joe,,False,True
+D,author_42aa83635bf4e035,Lixing Zhu,,True,True
+D,author_42d5b56bfce8934f,Claudia Kirch,,True,True
+D,author_43279a503fbd8643,Étienne Roquain,,True,True
+D,author_43eb78f0f3d4fe13,Jian Huang,,True,True
+D,author_468d87bc4b22276d,Lexin Li,,True,True
+D,author_47930af330510f0c,Zhou Zhou,,True,True
+D,author_47e6de730fe1c92d,James G. Scott,,False,False
+D,author_4912fc59e77f7b7e,Karim Lounici,,True,True
+D,author_4936bd654df7e546,Subhashis Ghosal,,True,True
+D,author_496732bbe7b6057e,Piotr Kokoszka,,True,True
+D,author_4a317c03a4d0f4ed,Song Xi Chen,,True,True
+D,author_4b3a05c695d1e207,Yichao Wu,,True,True
+D,author_4b44dcf791abbf6f,Mark Girolami,,False,False
+D,author_4bb197303deedac0,Iain M. Johnstone,,True,False
+D,author_4be3bac6075b88a0,Peter M. Robinson,,True,True
+D,author_4da6ed0b2f2fe261,Annie Qu,,True,True
+D,author_5037d64eada8dbf7,James J. Heckman,,False,False
+D,author_5063f9cdd9cfe3ff,Runze Li,,True,True
+D,author_5210184a6ed09f1c,Johan Segers,,True,True
+D,author_53515037438df181,Nicolas Verzélen,,True,True
+D,author_53afe3de32bde38c,Ingrid Van Keilegom,,False,True
+D,author_54ca5e92c8ff3509,Ismaël Castillo,,True,True
+D,author_5504d650b986bfa2,Qiyang Han,,True,True
+D,author_55cf7dc372b97adf,Jonathan Taylor [97adf],,True,True
+D,author_55e8a2917bee04de,Siegfried Hörmann,,True,True
+D,author_5655baa91e875bf2,Bradley Efron,,True,True
+D,author_56cb5438a59cdc26,Guido W. Imbens,,True,True
+D,author_579720989588208d,Andrew J. Patton,,True,True
+D,author_57d1815dc5a13736,Paul R. Rosenbaum,,True,True
+D,author_593b9b61c5e1e3b2,Zongming Ma,,True,True
+D,author_59c0ac9f49371c81,Axel Bücher,,True,True
+D,author_5b91146285e11ff1,Jushan Bai,,True,True
+D,author_5b97ba445f65e937,Roger Koenker,,True,True
+D,author_5bf343439820b3c4,Nicolai Meinshausen,,True,True
+D,author_5d1ce425fc20bcbb,Viktor Todorov,,True,True
+D,author_5dbc07873af600ae,Ryan J. Tibshirani,,True,True
+D,author_5e23aa86e6953365,Larry Wasserman,,True,True
+D,author_5e43c2d5f0c20061,Guang Cheng,,True,True
+D,author_5f2b4c06f03aab55,Mark Podolskij,,True,True
+D,author_5f39b5298e96844c,Donglin Zeng,,True,False
+D,author_67f8ea38ffcbba74,George Michailidis,,True,True
+D,author_6aec7cbf44e4d0d8,Bin Yu,,True,True
+D,author_6b9eeb764295ece6,Stéphane Bonhomme,,False,False
+D,author_6d184e8bcc0568df,Jing Qin [568df],,False,False
+D,author_6ea52c765c3f8d33,Hansheng Wang,,True,True
+D,author_70200d32c8942f20,Stephen G. Walker,,True,True
+D,author_70640dc3d9714a41,Susanne M. Schennach,,True,True
+D,author_706ea637ddd51d16,Mark F. J. Steel,,True,True
+D,author_707094996b346f8b,Yacine Aït-Sahalia,,True,True
+D,author_71d177167fc3c599,Nathan Kallus,,True,True
+D,author_7330616fdd5a8bbd,Xinyu Zhang,,True,True
+D,author_738cf2c6f5f42d64,Jon A. Wellner,,True,True
+D,author_74375f71ece7cc77,Yang Feng [7cc77],,False,True
+D,author_748e19d43ca0b1f9,Fang Yao,,True,True
+D,author_74917bfefccd14a8,J. S. Marron,,False,False
+D,author_76477978d72ab752,Guillaume Lecué,,True,True
+D,author_76cbd1e9ebe69293,Zhijie Xiao,,True,True
+D,author_7748b4252209c662,Shujie Ma,,True,True
+D,author_789b1f5235722215,Genevera I. Allen,,True,True
+D,author_78d081cf691f9e28,Po‐Ling Loh,,True,True
+D,author_796b946d481d70ed,Victor Chernozhukov,,True,True
+D,author_7c57f7890259422b,Peter Radchenko,,False,True
+D,author_7c58601dbc940fdf,Cun-Hui Zhang,,True,True
+D,author_7c82cf68d72ab6bd,Antonio F. Galvao,,True,True
+D,author_7d12c4a5d812812f,Yun Yang [2812f],,True,True
+D,author_8191bfa3a7149f02,Yingcun Xia,,True,True
+D,author_82264cb909a91b04,Shiqing Ling,,True,False
+D,author_837fed7ce4816005,Dacheng Xiu,,True,True
+D,author_848f24d29df1765b,Piotr Fryźlewicz,,True,True
+D,author_8645196bd3fc303f,Jacob Bien,,True,True
+D,author_86f8b88f0ff06f77,José R. Zubizarreta,,True,True
+D,author_8709d522f4a1ea8e,Sokbae Lee,,True,True
+D,author_8793effb44b73993,Kehui Chen,,True,True
+D,author_8906fd45285874f3,Yuhong Yang,,True,True
+D,author_8afde22acb773742,Sara van de Geer,,True,True
+D,author_8be25bcca8b5a830,Chenlei Leng,,True,True
+D,author_8c73ac5e9a28551e,Tong Zhang,,True,True
+D,author_8e213502143990e0,Yehua Li,,True,True
+D,author_8ebdd5aeb55f7357,Peng Ding,,False,True
+D,author_8f040984d32bfa39,Alexandre Belloni,,True,True
+D,author_923840e8f2803e2e,Ke Zhu,,True,True
+D,author_946905d1d5394209,Ryan Martin,,True,True
+D,author_95256e4c69bd5363,Yingying Fan,,True,True
+D,author_955dd2a109b420b5,Zongwu Cai,,True,True
+D,author_976a7142b364c14a,Mark S. Handcock,,False,True
+D,author_979cea85b4cdac4f,Xuming He,,True,True
+D,author_9826102da56ebfd2,Rui Song,,True,True
+D,author_9ab752a52a6a9d38,Martin J. Wainwright,,True,True
+D,author_9b7f3527db693848,Richard Nickl,,True,True
+D,author_9be072feea8f7fcd,Veronika Ročková,,True,True
+D,author_9cde10684821b554,Han Liu,,False,False
+D,author_a02e20dbdf3a50d3,Suhasini Subba Rao,,True,True
+D,author_a3fd3ec69265be3c,Jane-Ling Wang,,True,True
+D,author_a48c138625aa5f19,Jelena Bradić,,True,True
+D,author_a57d2951ece67685,Aaditya Ramdas,,True,True
+D,author_a5a48a677f5f2ba5,Wenguang Sun,,True,True
+D,author_aac6ebb03a059b75,David M. Blei,,False,True
+D,author_ab24d5186bd138bb,Michael G. Hudgens,,False,True
+D,author_ab492194570dc472,Aurore Delaigle,,True,True
+D,author_ac108aa5d59a6c7a,Harry van Zanten,,True,True
+D,author_aefa0c3f263ecc18,Peter Hall,,True,True
+D,author_af44766d21aeee27,Aad van der Vaart,,True,True
+D,author_b09863ef809e155f,Daniela Witten,,True,True
+D,author_b1291a151d62725c,Oliver Linton,,True,True
+D,author_b2cbffd57da15b74,Jianqing Fan,,True,True
+D,author_b5dd0c41e7446db4,Jinchi Lv,,True,True
+D,author_b657b4e45ce5503e,Anirban Bhattacharya,,True,True
+D,author_b9333cb693172cc9,Kshitij Khare,,False,True
+D,author_b9722a5a123828dd,Paul Fearnhead,,True,False
+D,author_ba0dbff281dd9c39,Stefan Wager,,True,True
+D,author_bcc140e7119b16bf,Cheng Yong Tang,,True,True
+D,author_be9ef901e8fca3cf,Yuan Liao,,True,True
+D,author_bed840583668d112,Peter Reinhard Hansen,,True,True
+D,author_bfa8df0b8e4ac4b0,Yufeng Liu,,True,True
+D,author_c2421fd5bb45138c,Hongzhe Li,,False,False
+D,author_c3a56be371974cc6,Dylan S. Small,,True,True
+D,author_c4179296277a7260,Clifford Lam,,True,True
+D,author_c43dd9991531b4c5,Xiaofeng Shao,,True,True
+D,author_c45b4836f1239387,Juan Carlos Escanciano,,True,True
+D,author_c4d0bc2cdc19526c,Victor M. Panaretos,,False,False
+D,author_c5953e473c365301,Raphaël Huser,,False,False
+D,author_c769810e26a31a53,Yanyuan Ma,,True,True
+D,author_c95f69965dd6a6ce,David Rossell,,False,True
+D,author_c96b6a89cfc35115,Emmanuel J. Candès,,True,True
+D,author_ca6d756f8bac62fa,Robert Tibshirani,,True,True
+D,author_cc87d0c3dfd44c12,Weidong Liu,,True,True
+D,author_ccaf3906bedee804,Tilmann Gneiting,,True,True
+D,author_ce09947d05cbe4a3,Haeran Cho,,True,True
+D,author_cef6111164b37d55,Pierre Alquier,,True,True
+D,author_d3f589d62735ecc1,Kengo Kato,,True,True
+D,author_d44c7cb8e6728467,Donald B. Rubin,,True,False
+D,author_d6329c9d1ccf297c,Simon N. Wood,,True,False
+D,author_d6c91eeec88bb54a,Judith Rousseau,,True,True
+D,author_d71e4b410e3be4cb,Yanqin Fan,,True,True
+D,author_d7d30f364144f5ff,Markus Reiß,,True,True
+D,author_da0c795b5cd9fe9f,Michael R. Kosorok,,True,False
+D,author_dd3fcbb2ca0ce4ac,Eric J. Tchetgen Tchetgen,,True,True
+D,author_deba566efc61d2e0,Allan Timmermann,,True,True
+D,author_df63aa488da25580,Richard J. Samworth,,True,True
+D,author_e0d6f1e2e3ac0422,Alexei Onatski,,True,True
+D,author_e7a9411145969ce6,Lan Zhang,,True,True
+D,author_e89289855f524928,Hannes Leeb,,True,True
+D,author_ec33ff6459d50a96,Tailen Hsing,,True,True
+D,author_eccef2e581d222a3,Sourav Chatterjee,,True,True
+D,author_ee32566062d91ac8,Ulrike von Luxburg,,True,False
+D,author_ef15fdf0db36362d,Yves F. Atchadé,,True,True
+D,author_f09409efe7b8fbc3,Arnak S. Dalalyan,,True,True
+D,author_f154cdbcf03c19ba,Heng Lian,,True,True
+D,author_f4d4480a9ad69fea,Bodhisattva Sen,,False,True
+D,author_f61dfa99d12ff2f3,Trevor Hastie,,True,False
+D,author_f747bcadace27261,J. K. Kim,,True,False
+D,author_f79f103affbf1fb8,Ali Shojaie,,True,True
+D,author_f7cc7c2a371eb4f3,Matthew Stephens,,True,True
+D,author_f9d7e205454e671a,Bruce E. Hansen,,True,True
+D,author_fb6a784286f661c5,Xin Zhang [661c5],,True,True
+D,author_fbc13490df4f6394,Philippe Rigollet,,True,True
+D,author_fbe394f488d24479,Huixia Wang,,True,True
+D,author_fc06e282b16f1270,Chao Gao,,True,True
+D,author_ffbc364d3914927d,Wei Biao Wu,,True,True
+D,author_madstat_10089,Arnaud Doucet,,True,True
+D,author_madstat_14421,Robert B. Gramacy,,False,False
+D,author_madstat_21954,Soumendra Nath Lahiri,,True,True
+D,author_madstat_23884,Dan-Yu Lin,,True,False
+D,author_madstat_24013,Yi Lin,,True,True
+D,author_madstat_28529,Hans-Georg Müller,,True,True
+D,author_madstat_30430,Art B. Owen,,True,True
+D,author_madstat_30944,Trevor Park,,True,True
+D,author_madstat_32910,Adrian E. Raftery,,True,True
+D,author_madstat_33950,Gareth O. Roberts,,True,False
+D,author_madstat_3399,Peter J. Bickel,,True,True
+D,author_madstat_34237,Joseph P. Romano,,True,False
+D,author_madstat_38273,Muni S. Srivastava,,False,False
+D,author_madstat_38468,Michael L. Stein,,True,False
+D,author_madstat_41029,Alexandre B. Tsybakov,,True,True
+D,author_madstat_46515,Stephanie S. Zhang,,True,True
+D,author_madstat_47086,Liping Zhu,,True,True
+D,author_madstat_5141,T. Tony Cai,,True,True
+D,author_madstat_7772,R. Dennis Cook,,True,True
+D,author_madstat_8588,Michael J. Daniels,,False,False
+D,author_madstat_8798,Richard A. Davis,,False,True
+D,author_madstat_8812,Anthony C. Davison,,False,False
+D,author_split_4df78ed5c17b4e27,Xiaohong Chen,,True,True
+D,author_split_f55034ecf275b68b,Jianhua Z. Huang,,True,True

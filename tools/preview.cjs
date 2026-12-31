@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 (async()=>{
-const b=await chromium.launch({channel:'chrome',headless:true});
+const b=await chromium.launch();
 const dir=path.resolve(process.env.ATLAS_SCREENSHOTS||'screenshots');fs.mkdirSync(dir,{recursive:true});
 const sizes={desk:[1440,900],small:[1190,768],phone:[390,844],narrow:[360,740],tablet:[810,1080]};
 try{const p=await b.newPage();p.on('pageerror',err=>console.log('ERROR',err.message,err.stack));

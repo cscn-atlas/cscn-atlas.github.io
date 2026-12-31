@@ -20,10 +20,10 @@ const keys=P.map(a=>norm(a[0])), fmt=x=>x.toLocaleString('en-US'), pc=(x,d=1)=>(
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const info=(i,r)=>P[i]?.[3+r], nameOf=i=>esc(P[i][0]), role=r=>L(['Coauthorship','Cited','Citing'][r],['合作','被引','施引'][r]);
 const roleN=r=>L(['Coauthors','Citing authors','Authors cited'][r],['合作者','引用该作者的人','被该作者引用的人'][r]);
-const palette=[['#8294ad','#8c9fff','#46e1d4','#ff9283','#cd8cff','#89db99','#ffc566','#52baf7','#fa94c6','#e7d573','#5fd2ff','#bcde84','#f588a7'],
+const palette=[['#8294ad','#8c9fff','#46e1d4','#ff9283','#cd8cff','#89db99','#ffc566','#52baf7','#fa94c6','#e7d573','#5fd2ff','#bcde84','#f588a7','#a3b8ff'],
 ['#8294ad','#72b8ff','#ff8eaa','#ffcb73','#49dec6','#abd77a','#b293ff','#56d1ff','#ff9360','#ed95d8','#c596ff','#f29a65','#8ed1ae','#a4acff','#cad876','#f0799f']];
 const cols=(r,k)=>(G[r][k]&&palette[+!!r][k])||palette[0][0];
-const topic=(r,k)=>!k?L('No record','无记录'):G[r][k]?L(G[r][k][0],G[r][k][7]):L('Smaller groups','其余小组');
+const topic=(r,k)=>!k?L('No record','无记录'):G[r][k]?L(G[r][k][0],G[r][k][7]):L('Smaller communities','其余小社区');
 const dot=(r,k)=>'<span class="dot" style="--c:'+cols(r,k)+'"></span>';
 const paths={
  pause:'<path d="M8 4v16M16 4v16" stroke-width="4"/>',
@@ -47,14 +47,14 @@ const paths={
 };
 const ic=(k,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>';
 const btn=(k,id,title,c='')=>'<button class="icon '+c+'" id="'+id+'" title="'+title+'" aria-label="'+title+'">'+ic(k)+'</button>';
-const nav=[['map',L('Coauthorship','合作网络')],['citations',L('Citations','引用网络')],['local',L('Local fits','局部拟合')],['compare',L('Team size','团队规模')],['findings',L('Findings','研究发现')],['about',L('About','关于')]];
+const nav=[['map',L('Coauthorship','合作网络')],['citations',L('Citations','引用网络')],['shared',L('Shared contacts','共同联系人')],['compare',L('Team size','团队规模')],['findings',L('Findings','研究发现')],['about',L('About','关于')]];
 const featured=['Peter Hall','Aviv Regev','Michael I. Jordan','Trevor Hastie','Hui Zou','Tianxi Cai','T. Tony Cai'].map(n=>P.findIndex(a=>a[0]===n)).filter(i=>i>=0);
 let view={},dispose=()=>{},timerToast,drawCurrent=null;
 const addr=(page,opts={})=>'#'+page+(Object.keys(opts).length?'?'+new URLSearchParams(opts):'');
 const languageHref=()=> (standalone?(zh?'?lang=en':'?lang=zh'):(zh?'../index.html':'cn/index.html'))+(location.hash||'#map');
 function syncUrl(replace=true){
- const opt={}; if(view.page==='citations'||view.page==='compare'||view.page==='local')opt.r='ZUV'[view.r];
- if(view.page==='local'&&view.partner!=null)opt.peer=P[view.partner][1];
+ const opt={}; if(view.page==='citations'||view.page==='compare'||view.page==='shared')opt.r='ZUV'[view.r];
+ if(view.page==='shared'&&view.partner!=null)opt.peer=P[view.partner][1];
  if(view.space)opt.view='space';if(view.id!=null)opt.author=P[view.id][1];
  if(view.k)opt.group=view.k;if(view.flow)opt.flow=view.flow.join('-');
  if(view.hide)opt.labels='off';if(view.extra)opt.more=1;
@@ -66,8 +66,9 @@ function syncUrl(replace=true){
 }
 function fromUrl(){
  let [page,raw]=location.hash.slice(1).split('?'),q=new URLSearchParams(raw);
+ if(page==='local')page='shared';
  if(!nav.some(a=>a[0]===page))page='map';
- const r=page==='map'?0:page==='citations'?(q.get('r')==='V'?2:1):(page==='compare'||page==='local')?Math.max(0,['Z','U','V'].indexOf(q.get('r'))):0;
+ const r=page==='map'?0:page==='citations'?(q.get('r')==='V'?2:1):(page==='compare'||page==='shared')?Math.max(0,['Z','U','V'].indexOf(q.get('r'))):0;
  let id=byId.get(q.get('author')),k=+q.get('group')||0,[z,dx,dy]=(q.get('camera')||'').split(',').map(Number);
  if(page==='compare'&&id==null)id=featured[r?3:0];
  const maximum=(key,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(+q.get(key)||(page==='compare'?2:hi))));
@@ -102,9 +103,9 @@ function selectAuthor(i,r=view.r){
  go(r?'citations':'map',{author:P[i][1],...(r?{r:'ZUV'[r]}:{}),...(space?{view:'space'}:{}),...(view.hide?{labels:'off'}:{})})
 }
 function go(page,opts){const target=addr(page,opts);if(target===location.hash)render();else location.hash=target}
-function search(localOnly=false){
- const restricted=localOnly===true&&view.page==='local';
- const roster=restricted?window.CSCN.local['ZUV'[view.r]].people.map(t=>t.i):null;
+function search(selectedOnly=false){
+ const restricted=selectedOnly===true&&view.page==='shared';
+ const roster=restricted?window.CSCN.shared['ZUV'[view.r]].active:null;
  const dlg=$('search');if(dlg.open)return;
  dlg.innerHTML='<div class="query">'+ic('search',22)+'<input id="query" autocomplete="off" placeholder="'+L('English name, pinyin or ID','输入英文姓名、拼音或编号')+'" aria-label="'+L('Author search','查找作者')+'">'+btn('close','xsearch',L('Close','关闭'))+'</div><div class="searchGroup" id="hits"></div>';
  const input=$('query');let at=-1;
@@ -112,7 +113,7 @@ function search(localOnly=false){
    input.placeholder=L('Name, pinyin or ID · '+roster.length+' authors','英文名、拼音或编号 · '+roster.length+' 人');
    $('hits').onclick=e=>{const row=e.target.closest('[data-person]');if(!row)return;
      e.stopPropagation();dlg.close();view.partner=null;
-     go('local',{r:'ZUV'[view.r],author:P[+row.dataset.person][1],...(view.hide?{labels:'off'}:{})})
+     go('shared',{r:'ZUV'[view.r],author:P[+row.dataset.person][1]})
    };
  }
  function fill(){
@@ -150,7 +151,7 @@ function render(){
   atlas();
   if((view.id!=null||view.k||view.flow)&&innerWidth<801)requestAnimationFrame(()=>window.scrollTo(0,Math.max(0,($('rail')?.offsetTop||0)-innerHeight*.38)));
  }
- else if(view.page==='local')localFits();
+ else if(view.page==='shared')sharedPage();
  else if(view.page==='compare')compare();
  else if(view.page==='findings')findings();
  else about();

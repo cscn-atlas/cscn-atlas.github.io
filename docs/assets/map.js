@@ -1,5 +1,5 @@
 'use strict';
-const spots=[null,[480,365,126,1.09,-.28],[218,306,117,1.09,.40],[803,272,118,1.05,-.38],[744,526,104,1.13,.41],[430,124,86,1.18,-.28],[298,544,84,1.10,-.20],[161,101,70,1.11,-.55],[105,513,66,1.10,.62],[957,462,68,1.05,-.49],[659,109,63,1.12,.44],[510,587,66,1.2,-.37],[934,106,59,1.08,.37]];
+const spots=[null,[765,165,128,1.08,-.25],[928,455,119,1.06,.55],[405,562,100,1.12,.18],[690,570,97,1.10,-.30],[208,425,95,1.07,.45],[515,110,82,1.13,.20],[308,112,80,1.12,-.22],[545,286,79,1.10,.35],[716,378,74,1.06,-.45],[547,441,63,1.10,.50],[385,386,63,1.12,-.35],[388,246,59,1.13,.30],[214,238,59,1.08,-.40]];
 if(spots.length!==G[0].length)throw Error('Incomplete community layout');
 const coord=Array(P.length),adj=P.map(()=>new Map()),teamSizes=new Uint16Array(P.length);
 for(const team of teams)for(const i of team){teamSizes[i]|=1<<team.length;for(const j of team)if(i!==j)adj[i].set(j,(adj[i].get(j)||0)+1)}
@@ -35,8 +35,8 @@ function relatedFields(r,k){
   const url=addr(view.page,{group:j,...(r?{r:'ZUV'[r]}:{}),...(view.space?{view:'space'}:{})});
   return '<a href="'+url+'">'+'ZUV'[r]+j+' · '+topic(r,j)+'</a>'
  }).join(L(', ','、'));
- if(!changed)return '<p class="relatedField">'+L('This group and '+links+' ranked '+en.toLowerCase()+' first. This group keeps that label.', '本组与 '+links+' 的首选方向均为'+cn+'。本组保留首选方向。')+'</p>';
- return '<p class="relatedField">'+L('The top choice here was '+en.toLowerCase()+', also the top choice for '+links+'. The displayed label is the highest ranked available alternative that meets the coverage requirements.', '本组与 '+links+' 的首选方向均为'+cn+'。这里显示的是可用备选中得分最高且满足全部覆盖要求的方向。')+'</p>'
+ if(!changed)return '<p class="relatedField">'+L('This community and '+links+' ranked '+en.toLowerCase()+' first. No unused alternative qualified, so this community keeps that label.', '本社区与 '+links+' 的首选方向均为'+cn+'。没有合格且未占用的备选，本社区保留首选方向。')+'</p>';
+ return '<p class="relatedField">'+L('The top choice here was '+en.toLowerCase()+', also the top choice for '+links+'. The displayed label is the highest-ranked unused alternative that meets the coverage requirements.', '本社区与 '+links+' 的首选方向均为'+cn+'。这里显示的是未占用的备选中得分最高且满足全部覆盖要求的方向。')+'</p>'
 }
 function groupRow(r,k,number){
  return '<button class="groupRow" data-k="'+k+'" data-r="'+r+'" style="--hue:'+cols(r,k)+'">'+groupCode(r,k)+'<span class="groupName">'+topic(r,k)+'</span><small>'+fmt(number)+'</small></button>'
@@ -58,21 +58,24 @@ function smallRolePairs(){
  }
  return smallBoth;
 }
-function localLink(r,id){
+function sharedLink(r,id){
  const opt={r:'ZUV'[r]};if(id!=null)opt.author=P[id][1];
- return '<a class="tour" href="'+addr('local',opt)+'">'+ic('scatter',16)+L('Small Full vs. large SCALE','小图 Full 对比大图 SCALE')+ic('arrow',16)+'</a>'
+ return '<a class="tour" href="'+addr('shared',opt)+'">'+ic('network',16)+L('Shared contacts','共同联系人')+ic('arrow',16)+'</a>'
 }
+// Most citation positions lie close to one axis, so the citation views give each community a row.
+const spread=i=>((Math.imul(i+1,2654435761)>>>0)/4294967296-.5)*.8;
+const rowOf=(i,r)=>Math.min(info(i,r)[2],G[r].length)-1;
 function rail(){
  const {r,k,id,flow,space}=view,flowMap=r&&!space,group=G[r][k];
  let str='';
  if(id==null&&!k&&!flow){
  let total=G[r].slice(1).reduce((n,g)=>n+g[1],0);
  str='<div class="kicker"><span class="spark"></span>CSCN V2 &nbsp; · &nbsp; 2005 <span class="dash"></span> 2024</div><h1>'+(!r?L('Coauthorship','合作网络'):!space?L('Citation roles','引用角色'):r===1?L('Cited authors','被引作者'):L('Citing authors','施引作者'))+'</h1>'+
- '<div class="metrics">'+measure(fmt(!r?full[0].length:flowMap?22863:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?173360:teams.length),r?L('Citations','引用超边'):L('Distinct teams','合作团队'))+'</div>';
- str+='<a class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+L('Play network growth','播放网络扩展')+ic('arrow',16)+'</a>';
+ '<div class="metrics">'+measure(fmt(!r?full[0].length:flowMap?P.filter(a=>a[4]||a[5]).length:full[r].length),L('Active authors','活跃作者'))+measure(fmt(r?173360:teams.length),r?L('Hyperedges','超边'):L('Distinct teams','合作团队'))+'</div>';
+ str+='<a class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+L('Shared contacts as the network grows','播放网络扩展与共同联系人')+ic('arrow',16)+'</a>';
  if(flowMap)str+='<div class="seg roleSwitch">'+[1,2].map(j=>'<button data-rr="'+j+'" class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
  str+='<div class="between tablehead"><span>'+L('Community','社区主题')+'</span><span>'+L('Authors','作者数')+'</span></div><div class="groupList">'+G[r].slice(1).map((g,i)=>groupRow(r,i+1,g[1])).join('')+'</div>';
- str+='<p class="note">'+(space?L('Gray points belong to smaller groups.','灰点属于其余小组。'):flowMap?L('The list counts all members. The bands count only authors shown on both sides. Select a band to see their names.','列表统计每组全部成员，色带只统计在两侧都展示的作者。点击色带查看姓名。'):L('Showing '+fmt(total)+' authors in the 12 largest groups.','展示 12 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
+ str+='<p class="note">'+(space?(r?L('Rows are communities, and the horizontal position is the first fitted coordinate. The second coordinate is within 0.05 of zero for '+pc(1-window.CSCN.second[r-1])+' of the authors. Heights within a row carry no information.','每行一个社区，横坐标为第一拟合坐标。'+pc(1-window.CSCN.second[r-1])+' 的作者第二坐标与零相差不到 0.05。行内的高低没有含义。'):L('Gray points belong to smaller communities.','灰点属于其余小社区。')):flowMap?L('The list counts all members. The bands count only authors shown on both sides. Select a band to see their names.','列表统计每个社区的全部成员，色带只统计在两侧都展示的作者。点击色带查看姓名。'):L('Showing '+fmt(total)+' authors in the '+(G[0].length-1)+' largest communities.','展示 '+(G[0].length-1)+' 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
  str+='<button id="tour" class="tour">'+ic('play',14)+L('Take a guided tour','跟随导览')+ic('arrow',17)+'</button>';
  }else{
  str='<button class="back" id="return">'+ic('back',16)+L('All communities','全部社区')+'</button>';
@@ -82,9 +85,9 @@ function rail(){
   const bothRoles=flows[u-1].reduce((a,b)=>a+b,0);
   const active=smallRolePairs(),subset=items.filter(i=>active[i]===3);
   const comparison='<div class="cutoff"><div class="between"><b>'+L('Active in both roles','两侧均活跃')+'</b><span id="subsetSize">'+fmt(subset.length)+' / '+fmt(items.length)+'</span></div>'+
-  '<p>'+L('With at most two authors per side, ','两端最多各两人时，这批作者中的 ')+pc(subset.length/items.length)+L(' of these authors remain active in both roles. We keep the large-network groups fixed.',' 仍在两侧都活跃。沿用大图分组。')+'</p>'+
+  '<p>'+L('With at most two authors per side, ','两端最多各两人时，这批作者中的 ')+pc(subset.length/items.length)+L(' of these authors remain active in both roles. The communities stay fixed.',' 仍在两侧都活跃。社区保持不变。')+'</p>'+
   '<div class="seg">'+[false,true].map(flag=>'<button data-subset="'+Number(flag)+'" aria-pressed="'+(view.extra===flag)+'" class="'+(view.extra===flag?'chosen':'')+'">'+(flag?L('2 × 2 only','仅看 2 × 2'):L('All 5 × 5','全部 5 × 5'))+'</button>').join('')+'</div></div>';
-  str+='<div class="kicker">'+L('Role overlap','角色交集')+'</div><h2>'+fmt(items.length)+L(' authors',' 位作者')+'</h2><div class="route">'+groupCode(1,u)+' '+topic(1,u)+'<br>'+groupCode(2,v)+' '+topic(2,v)+'</div><p>'+L('Of the '+fmt(bothRoles)+' authors in U'+u+' shown on both sides, '+pc(items.length/bothRoles)+' belong to V'+v+' when citing.', '在两侧均展示的 '+fmt(bothRoles)+' 位 U'+u+' 作者中，'+pc(items.length/bothRoles)+' 在施引时属于 V'+v+'。')+'</p>'+comparison+'<div class="tablehead">'+L('By total peers at 5 × 5','按 5 × 5 两侧同行数之和排序')+'</div><div id="memberList"></div>';
+  str+='<div class="kicker">'+L('Role overlap','角色交集')+'</div><h2>'+fmt(items.length)+L(' authors',' 位作者')+'</h2><div class="route">'+groupCode(1,u)+' '+topic(1,u)+'<br>'+groupCode(2,v)+' '+topic(2,v)+'</div><p>'+L('Of the '+fmt(bothRoles)+' authors in U'+u+' shown on both sides, '+pc(items.length/bothRoles)+' belong to V'+v+' when citing.', '在两侧都展示的 '+fmt(bothRoles)+' 位 U'+u+' 作者中，'+pc(items.length/bothRoles)+' 在施引时属于 V'+v+'。')+'</p>'+comparison+'<div class="tablehead">'+L('By total contacts at 5 × 5','按 5 × 5 两侧联系人数之和排序')+'</div><div id="memberList"></div>';
   window.flowMembers=view.extra?subset:items;
  }else if(id!=null){
   const a=info(id,r),g=a?.[2],has=!!a;
@@ -92,34 +95,34 @@ function rail(){
   str+='<div class="kicker">'+role(r)+' · '+L('Author','作者')+'</div><h2>'+nameOf(id)+'</h2><div class="identity">#'+esc(P[id][1].slice(-8))+'</div>';
   if(has){
    str+=G[r][g]?groupRow(r,g,G[r][g][1]):'<p>'+topic(r,g)+'</p>';
-   str+='<div class="metrics">'+measure(fmt(a[3]),r?L('Hyperedges','超边数'):L('Teams','团队数'))+measure(fmt(a[4]),roleN(r))+'</div>';
-   if(!inMap&&!space)str+='<p>'+L('This author lies outside the displayed network. Switch to latent space to see their position.','该作者所在的小组仅在潜在空间展示。')+'</p>';
+   str+='<div class="metrics">'+measure(fmt(a[3]),r?L('Hyperedges','超边'):L('Teams','团队'))+measure(fmt(a[4]),roleN(r))+'</div>';
+   if(!inMap&&!space)str+='<p>'+L('This author belongs to a smaller community. Switch to latent space to see the position.','该作者所在的小社区仅在潜在空间展示。')+'</p>';
    str+='<div class="coords"><span>'+L('Latent position','潜在坐标')+'</span><code>'+a[0].toFixed(2)+', '+a[1].toFixed(2)+'</code></div>';
   }else str+='<p>'+L('No recorded hyperedges in this role.','当前角色下没有超边记录。')+'</p>';
   str+='<div class="seg roleSwitch">'+[0,1,2].map(j=>'<button data-side="'+j+'" '+(!info(id,j)?'disabled':'')+' class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
-  const entry=Object.keys(window.CSCN.local).find(c=>c[0]==='ZUV'[r]&&window.CSCN.local[c].people.some(a=>a.i===id));
-  if(entry)str+=localLink(r,id);
+  if(window.CSCN.shared['ZUV'[r]].active.includes(id))str+=sharedLink(r,id);
   if(has)str+='<a class="tour" href="'+addr('compare',{author:P[id][1],r:'ZUV'[r]})+'">'+L('Compare team sizes','对比团队规模')+ic('arrow',17)+'</a>';
   if(has){
-   let nearest;
-   if(!r&&!space){
-    nearest=[...adj[id]].sort((a,b)=>b[1]-a[1]||info(b[0],0)[4]-info(a[0],0)[4]).slice(0,8).map(([j,n])=>personLink(j,0,n+L(n===1?' team':' teams',' 个团队')));
-   }else{
-    const dis=i=>Math.hypot(info(i,r)[0]-a[0],info(i,r)[1]-a[1]);
-    nearest=full[r].filter(j=>j!==id).map(j=>[j,dis(j)]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(([j,d])=>personLink(j,r,d.toFixed(3)));
+   let list;
+   if(!r)list=[...adj[id]].sort((a,b)=>b[1]-a[1]||info(b[0],0)[4]-info(a[0],0)[4]).slice(0,8).map(([j,n])=>personLink(j,0,n+L(n===1?' team':' teams',' 个团队')));
+   else{
+    const side=3-r,tally=contacts(links(id,r),5,5).tally;
+    list=[...tally].sort((a,b)=>b[1]-a[1]||info(b[0],side)[4]-info(a[0],side)[4]||a[0]-b[0]).slice(0,8).map(([j,n])=>personLink(j,side,n+L(n===1?' hyperedge':' hyperedges',' 条超边')));
    }
-   str+='<div class="tablehead">'+(!r&&!space?L('Frequent coauthors','常合作的作者'):L('Nearest in latent space','潜在空间近邻'))+'</div>'+nearest.join('');
+   str+='<div class="tablehead">'+[L('Frequent coauthors','常合作的作者'),L('Cited most often by','引用次数最多的作者'),L('Cites most often','最常引用的作者')][r]+'</div>'+list.join('');
   }
  }else if(group){
-  const [title,n,missing,limited,hubs,field,total,local,evidence,examples,reach]=group;
+  const [title,n,missing,limited,hubs,field,total,chinese,evidence,examples,reach]=group;
   const [inside,eligible,outside,other]=evidence;
   str+='<div class="kicker">'+dot(r,k)+' '+('ZUV'[r])+k+' · '+role(r)+'</div><h2>'+topic(r,k)+'</h2><div class="metrics">'+measure(fmt(n),L('Members','成员'))+measure(pc(n/full[r].length),L('Of active authors','占活跃作者'))+'</div>'+
-  '<div class="tablehead">'+L('Title coverage without hub papers','排除任一枢纽署名的论文后')+'</div>'+
-  '<p>'+L('Among authors with at least one remaining paper, <b>'+pc(inside/eligible)+'</b> in this group ('+fmt(inside)+' of '+fmt(eligible)+') used terms from this field in a title, compared with <b>'+pc(outside/other)+'</b> elsewhere.', '在仍有论文的作者中，组内 <b>'+pc(inside/eligible)+'</b>（'+fmt(inside)+' / '+fmt(eligible)+'）的标题含该方向的词，组外为 <b>'+pc(outside/other)+'</b>。')+'</p>'+
-  '<div class="tablehead">'+L('Hubs · matching titles / total','枢纽作者 · 命中标题数 / 总篇数')+'</div>'+hubs.map((i,j)=>personLink(i,r,evidence[4+2*j]+' / '+evidence[5+2*j])).join('')+
-  '<p class="note">'+L('We rank authors by how many distinct contacts remain after removing the paper that accounts for the most unique contacts. The two hubs retain <b>'+fmt(reach[0])+'</b> and <b>'+fmt(reach[1])+'</b> contacts, respectively.','对每位作者逐篇移除一篇论文，按最少还能联系到多少人排序。两位枢纽分别至少保留 <b>'+fmt(reach[0])+'</b> 和 <b>'+fmt(reach[1])+'</b> 位联系人。')+'</p>'+
-  titleEvidence(hubs,examples)+relatedFields(r,k)+localLink(r)+
-  '<div class="tablehead">'+L('What gets left out?','哪些作者会消失？')+'</div><h2 class="figure" style="color:'+cols(r,k)+'">'+pc(missing/n)+'</h2><p>'+L('of these authors have no '+(r?'citation with at most two authors per side.':'two-author team.'),'的成员没有'+(r?'两侧均不超过两人的引用记录。':'两人合作记录。'))+'</p>'+
+  (field?'<div class="tablehead">'+L('Title coverage without hub papers','排除枢纽署名的论文后的标题覆盖率')+'</div>'+
+  '<p>'+L('Among authors with at least one remaining paper, <b>'+pc(inside/eligible)+'</b> in this community ('+fmt(inside)+' of '+fmt(eligible)+') used terms from this subject in a title, compared with <b>'+pc(outside/other)+'</b> elsewhere.', '在仍有论文的作者中，社区内 <b>'+pc(inside/eligible)+'</b>（'+fmt(inside)+' / '+fmt(eligible)+'）的标题含该方向的词，社区外为 <b>'+pc(outside/other)+'</b>。')+'</p>'+
+  '<div class="tablehead">'+L('Hubs · matching titles / total','枢纽作者 · 命中标题数 / 总篇数')+'</div>':
+  '<p>'+L('None of the 36 subject vocabularies met the coverage requirements in this community.','36 个方向的词表在本社区均未满足覆盖要求。')+'</p><div class="tablehead">'+L('Hubs','枢纽作者')+'</div>')+
+  hubs.map((i,j)=>personLink(i,r,field?evidence[4+2*j]+' / '+evidence[5+2*j]:fmt(info(i,r)[4])+' '+roleN(r).toLowerCase())).join('')+
+  '<p class="note">'+L('Hubs are the two members who keep the most distinct contacts after removal of any one paper. They keep at least <b>'+fmt(reach[0])+'</b> and <b>'+fmt(reach[1])+'</b> contacts.','枢纽是移除任意一篇论文后保留联系人最多的两位成员，分别至少保留 <b>'+fmt(reach[0])+'</b> 和 <b>'+fmt(reach[1])+'</b> 位联系人。')+'</p>'+
+  titleEvidence(hubs,examples)+relatedFields(r,k)+sharedLink(r)+
+  '<div class="tablehead">'+L('Without larger teams','如果没有较大的团队')+'</div><h2 class="figure" style="color:'+cols(r,k)+'">'+pc(missing/n)+'</h2><p>'+L('of these authors have no '+(r?'citation with at most two authors per side.':'two-author team.'),'的成员没有'+(r?'两侧均不超过两人的引用记录。':'两人合作记录。'))+'</p>'+
   '<p>'+L('Members keep '+pc(limited/total)+' of their combined contacts at that limit. Each contact is counted once per member.', '这个人数上限下，成员合计保留 '+pc(limited/total)+' 的联系。每位成员的联系人分别去重。')+'</p>';
   if(r&&flowMap){
     str+='<button class="tour" data-latent="'+r+'">'+L('See latent positions','查看潜在位置')+ic('arrow',16)+'</button><div class="tablehead">'+L('Shared with the '+(r===1?'citing':'cited')+' side',r===1?'对应施引端':'对应被引端')+'</div>';
@@ -181,8 +184,9 @@ function scatter(){
  canvas.setAttribute('aria-label',L('Author map. Use the author search to select a point by name.','作者地图，可用作者搜索按姓名选点。'));
  host.append(canvas);
  const ctx=canvas.getContext('2d'),ids=space?full[r]:layout.map(a=>a[0]),hubs=G[r].slice(1).flatMap(g=>g[4]);
- const kOf=i=>info(i,r)?.[2];const frame=space?[4.35,6.35,5.2][r]:0;
- const allPos=space?P.map(a=>a[3+r]):coord;
+ const kOf=i=>info(i,r)?.[2],strip=space&&r>0,rows=G[r].length;
+ const frame=space?Math.ceil(2*Math.max(...ids.flatMap(i=>[Math.abs(info(i,r)[0]),strip?0:Math.abs(info(i,r)[1])])))/2+.15:0;
+ let allPos=space&&!strip?P.map(a=>a[3+r]):coord,step1=1,rowH=1,inset=0,rise=0;
  const nodeScale=ids.map(i=>Math.sqrt(info(i,r)[4]));
  let W,H,b,originX,originY,inspect,drag,points=[],pads=[],hover=0,booking,disposed=false,skip=false,box;
  function request(){if(!booking&&!disposed)booking=requestAnimationFrame(paint)}
@@ -190,7 +194,13 @@ function scatter(){
    W=host.clientWidth;H=host.clientHeight;if(W<1||H<1)return;
    const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
    b=space?Math.min(W-40,H-116)/(frame*2):Math.min((W-4)/1070,(H-92)/685);
-   b=Math.max(.05,b);request()
+   b=Math.max(.05,b);
+   if(strip){
+    // Rows from top to bottom, with room for the row names on wide screens.
+    b=1;rise=W<660?-3:-13;inset=W<660?0:14;step1=(W-(W<660?34:70)-inset)/(2*frame);rowH=(H-(W<660?178:192))/rows;allPos=[];
+    for(const i of ids)allPos[i]=[inset+info(i,r)[0]*step1,((rows-1)/2-rowOf(i,r)-spread(i))*rowH-rise];
+   }
+   request()
  }
  const color=i=>cols(r,kOf(i));
  function paint(){
@@ -203,9 +213,18 @@ function scatter(){
   const centers=spots.map(c=>c&&xy(c)),pts=[];
   for(let i of ids)pts[i]=xy(allPos[i]);
   const a=ctx;
-  const near=mark?new Set(space?ids.filter(i=>i!==id).map(i=>[i,Math.hypot(info(i,r)[0]-mark[0],info(i,r)[1]-mark[1])]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]).slice(0,10).map(x=>x[0]):adj[id].keys()):null;
+  const near=mark?new Set(strip?ids.filter(i=>rowOf(i,r)===rowOf(id,r)):adj[id].keys()):null;
   const ok=i=>mark?(near.has(i)||i===id):!k||k===kOf(i);
-  if(space){
+  if(strip){
+    a.lineWidth=.8;a.font=(W<660?10.5:12)+'px system-ui';a.textBaseline='alphabetic';
+    const at=j=>originY-(((rows-1)/2-j)*rowH-rise)*scale,line=x=>originX+(inset+x*step1)*scale,unit=view.z>2.5?.5:1;
+    for(let j=0;j<rows;j++){const y=at(j);a.fillStyle=j%2?'#0f1c3055':'#14253c66';a.fillRect(0,y-rowH*scale/2,W,rowH*scale)}
+    a.fillStyle='#8595ad';
+    for(let x=-Math.floor(frame/unit)*unit;x<=frame;x+=unit){
+      a.strokeStyle=x?'#8ab3cd24':'#a0c0d970';a.beginPath();a.moveTo(line(x),at(0)-rowH*scale/2);a.lineTo(line(x),at(rows-1)+rowH*scale/2);a.stroke();
+      a.fillText(x,line(x)-4,Math.min(H-52,at(rows-1)+rowH*scale/2+15))
+    }
+  }else if(space){
     a.strokeStyle='#8ab3cd31';a.fillStyle='#8595ad';a.lineWidth=.8;a.font='11px system-ui';a.setLineDash([3,5]);
     const step=view.z>4?.5:view.z>1.5?1:2;
     for(let m=-Math.floor(frame/step)*step;m<=frame;m+=step){
@@ -246,25 +265,32 @@ function scatter(){
   }
   a.globalCompositeOperation='source-over';
   if(mark&&!space){const [x,y]=pts[id];a.lineWidth=1.3;for(const j of near){if(!pts[j])continue;a.strokeStyle=hex(color(j),.66);a.beginPath();a.moveTo(x,y);a.lineTo(...pts[j]);a.stroke()}}
-  const dotSize=Math.min(3.9,Math.pow(z,.58))*(space?Math.min(1.0,Math.max(.56,b/56)):Math.max(.7,Math.min(1.14,b)));
+  const dotSize=Math.min(3.9,Math.pow(z,.58))*(strip?(W<660?.62:.86):space?Math.min(1.0,Math.max(.56,b/56)):Math.max(.7,Math.min(1.14,b)));
   points=[];pads=[];
   for(let j=0;j<ids.length;j++){
    const i=ids[j],[x,y]=pts[i];if(cutoff(i)>cap&&!space)continue;if(x<0||y<0||x>W||y>H)continue;
    const on=ok(i),rad=(.53+(space?.105:.19)*nodeScale[j]+.33*(.5+.5*Math.sin(i*1234)))*dotSize;
    if(on)points.push([x,y,i]);
-   a.fillStyle=color(i);a.globalAlpha=on?(mark?1:space?(k?.79:.52):.84):.115;
-   const rr=mark&&on?Math.max(rad,3.25):rad;
+   a.fillStyle=color(i);a.globalAlpha=on?(mark&&!strip?1:space?(k||mark?.79:.52):.84):.115;
+   const rr=mark&&on&&!strip?Math.max(rad,3.25):rad;
    if(rr<1.02)a.fillRect(x-rr,y-rr,rr*2,rr*2);
    else{a.beginPath();a.arc(x,y,rr,0,Math.PI*2);a.fill()}
   }
   a.globalAlpha=1;
+  if(strip){
+    a.font='600 '+(W<660?10.5:12)+'px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+    for(let j=0;j<rows;j++){
+      const c=j+1<rows?j+1:rows,y=originY-(((rows-1)/2-j)*rowH-rise)*scale-rowH*scale/2+(W<660?12:16),name=c<rows?('UV'[r-1]+c+(W<660?'':'  '+(zh?G[r][c][7]:G[r][c][0]))):L('Other','其他');
+      a.lineWidth=4;a.strokeStyle='#0b1524d9';a.strokeText(name,9,y);a.fillStyle=cols(r,c);a.fillText(name,9,y)
+    }
+  }
   function beacon(i){
     let [x,y]=pts[i],c=color(i);
     a.beginPath();a.arc(x,y,9.5,0,7);a.fillStyle=hex(c,.22);a.fill();
     a.beginPath();a.arc(x,y,5.9,0,7);a.strokeStyle=c;a.lineWidth=1.4;a.stroke();
     a.fillStyle='#07101c';a.fill();a.beginPath();a.arc(x,y,3.45,0,7);a.fillStyle=mark&&i===id?'white':c;a.fill()
   }
-  const angles=[0,-.46,2.55,-.41,.74,-.83,2.44,2.79,2.66,.23,.05,1.01,-.82];
+  const angles=[0,-.46,.55,2.41,.74,2.63,-.44,2.79,-.66,.23,.95,2.41,-.82,2.62];
   function label(i,ang,focus=false){
    if(!pts[i])return;
    let [x,y]=pts[i];if(x<0||x>W||y<10||y>H-12)return;
@@ -283,13 +309,13 @@ function scatter(){
    }
   }
   if(mark){beacon(id);if(!view.hide)label(id,-.8,true);
-    if(!view.hide&&z>1.65)[...near].sort((i,j)=>info(j,r)[4]-info(i,r)[4]).slice(0,10).forEach((i,a)=>label(i,a*2.31))
+    if(!view.hide&&z>1.65&&!strip)[...near].sort((i,j)=>info(j,r)[4]-info(i,r)[4]).slice(0,10).forEach((i,a)=>label(i,a*2.31))
   }else{
     for(let j=1;j<G[r].length;j++){
      if(k&&j!==k)continue;
      const [h,q]=G[r][j][4];if(!space&&cutoff(h)>cap)continue;beacon(h);
-     if(!view.hide&&(W>530||j<5||z>1.35||k))label(h,angles[j]);
-     if((z>1.47||k)&&(space||cutoff(q)<=cap)){beacon(q);if(!view.hide)label(q,angles[j]+Math.PI)}
+     if(!view.hide&&(W>530||!strip&&j<5||z>1.35||k))label(h,strip?-.35:angles[j]);
+     if((z>1.47||k)&&(space||cutoff(q)<=cap)){beacon(q);if(!view.hide)label(q,strip?2.8:angles[j]+Math.PI)}
     }
   }
   $('reset').textContent=Math.round(z*100)+'%';
@@ -334,7 +360,7 @@ function scatter(){
    $('teamN').value=cap;$('teamVal').textContent=cap===2?'2':'2–'+cap;
    const sums=$$('#rail .stat strong');sums[0].textContent=fmt(w[2]);sums[1].textContent=fmt(orders.slice(0,cap-1).reduce((s,v)=>s+v[1],0));
    $$('#rail .groupRow small').forEach((el,i)=>el.textContent=fmt(q[i+1]));
-   document.querySelector('#rail .note').textContent=L('Showing '+fmt(tot)+' authors in the 12 largest full-network groups.','展示固定的 12 个主要社区中的 '+fmt(tot)+' 位活跃作者。');
+   document.querySelector('#rail .note').textContent=L('Showing '+fmt(tot)+' active authors in the '+(G[0].length-1)+' largest communities, which stay fixed.','展示固定的 '+(G[0].length-1)+' 个主要社区中的 '+fmt(tot)+' 位活跃作者。');
    syncUrl();request()
  }
  function stop(){clearInterval(timeline);timeline=0;if($('replay'))$('replay').innerHTML=ic('play',14)}

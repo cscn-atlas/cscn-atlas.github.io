@@ -1,178 +1,246 @@
-"""Bundle verified CSCN V2 results as fully local bilingual display files."""
-import argparse, base64, csv, json
-from pathlib import Path
-from collections import Counter
-import numpy as np
-from themes import verify, match, VOCAB, select
+"""Rebuild the display bundles and the published tables from the records of the analysis.
 
-parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('analysis',type=Path,help='SCALE output with prepared and results subdirectories')
-args=parser.parse_args()
-root=args.analysis
-out=Path(__file__).resolve().parents[1]/'docs/assets'
-def read(key):
-    with ((root/'results')/(key+'.csv')).open(encoding='utf8',newline='') as f:
-        return list(csv.DictReader(f))
-def js(file,name,data):
-    encoded=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')
-    (out/(file+'.js')).write_text('window.'+name+'='+encoded+';\n',encoding='utf8')
-for k in 'CD':
-    timing=read(k+'-timing')
-    assert {row['method'] for row in timing}=={'scale','uniform'}
-    assert all(float(row['pg'])<=3e-6 and abs(float(row['pg'])-float(row['replayed_pg']))<1e-10 for row in timing)
-authors=read('authors')
-idx={t['author_id']:i for i,t in enumerate(authors)}
-n=len(idx)
-assert n==len(authors)==30045 and all(k.startswith('author_') for k in idx)
-def position(t,r):
-    if not int(t[r+'_support']):return None
-    return [round(float(t[r+'_x']),6),round(float(t[r+'_y']),6),int(t[r+'_group'][1:]),
-            int(t[r+'_support']),int(t[r+'_distinct_peers'])]
-people=[[t['display'],t['author_id'][7:],int(t['appendix']=='True'),*[position(t,r) for r in 'ZUV']] for t in authors]
-assert [sum(bool(p[j]) for p in people) for j in range(3,6)]==[26298,17839,19165]
-assert sum(p[2] for p in people)==59
-groups=[[None] for r in 'ZUV']
-hub=read('hubs')
-labels={r['group']:r for r in read('theme-summary')}
-verify(root/'results', bilingual=False)
-titles=read('theme-titles')
-for row in titles:
-    assert ' | '.join(match(row['title'],labels[row['group']]['key'])) == row['matches']
-# Explain repeated first choices in both directions.
-refinements={}
-candidates=read('theme-scores')
-for role in 'ZUV':
-    options={g:[] for g in labels if g.startswith(role)}
-    for row in candidates:
-        if row['group'] in options:
-            numeric={k:float(row[k]) for k in ('h1','h2','total1','total2','score','lift','difference')}
-            options[row['group']].append(dict(numeric,key=row['key']))
-    broad=select(options,refine=False)
-    for g,key in broad.items():
-        others=[int(x[1:]) for x,k in broad.items() if k==key and x!=g]
-        if others:
-            refinements[g]=[VOCAB[key]['en'],VOCAB[key]['zh'],others,key!=labels[g]['key']]
-for t in read('topics'):
-    r='ZUV'.index(t['role'])
-    assert len(groups[r])==int(t['group'])
-    leaders=[idx[h['author_id']] for h in hub if h['role']==t['role'] and h['group']==t['group']]
-    assert len(leaders)==2
-    detail=labels[t['role']+t['group']]
-    assert detail['topic']==t['topic']
-    evidence=[int(detail[i]) for i in ['in_hits','in_total','out_hits','out_total','h1','total1','h2','total2']]
-    assert sum(bool(p[3+r]) and p[3+r][2]==int(t['group']) for p in people)==int(t['members'])
-    support=[]
-    for j,i in enumerate(leaders,1):
-        hits=[v for v in titles if v['group']==detail['group'] and int(v['hub'])==j]
-        assert len(hits)==evidence[5+(j-1)*2] and all(idx[v['author_id']]==i for v in hits)
-        docs=sorted([v for v in hits if v['matches']],key=lambda d:(-len(d['matches'].split(' | ')),d['title'].casefold(),d['paper']))
-        assert len(docs)==evidence[4+(j-1)*2]
-        support.append([[v['title'],v['matches'],v['doi']] for v in docs])
-    groups[r].append([t['topic'],int(t['members']),int(t['absent_cap2']),int(t['peers_cap2']),leaders,
-                      detail['key'],int(t['peers']),VOCAB[detail['key']]['zh'],evidence,support,
-                      [int(authors[i][t['role']+'_robust_peers']) for i in leaders]])
-assert len(groups[0])==13 and len(groups[1])==len(groups[2])
-q=len(groups[1])-1
-flows=[[int(v[str(i)]) for i in range(1,q+1)] for v in read('roles')]
-both=Counter((p[4][2],p[5][2]) for p in people if p[4] and p[5])
-assert flows==[[both[i,j] for j in range(1,q+1)] for i in range(1,q+1)]
-layout=[[idx[v['author_id']],round(float(v['x']),5),round(float(v['y']),5)] for v in read('layout')]
-assert len(layout)==len(set(t[0] for t in layout))==22020
-with np.load(root/'prepared/C.npz',allow_pickle=False) as g:
-    assert g['authors'].tolist()==list(idx)
-    teams=[e for k in range(2,11) for e in g[str(k)].tolist()]
-assert len(teams)==25718
-freq=Counter(i for team in teams for i in team)
-assert all(freq[i]==(p[3][3] if p[3] else 0) for i,p in enumerate(people))
-directed=[]
-visits=np.zeros(2*n,int)
-with np.load(root/'prepared/D.npz',allow_pickle=False) as g:
-    assert g['authors'].tolist()==list(idx)
-    for a in range(1,6):
-        for b in range(1,6):
-            e=g[f'{a}_{b}']
-            assert e.shape[1]==a+b and e[:,:a].max()<n<=e[:,a:].min()
-            visits+=np.bincount(e.ravel(),minlength=2*n)
-            payload=(e%n).astype('<u2').tobytes()
-            directed.append([a,b,len(e),base64.b64encode(payload).decode('ascii')])
-assert sum(v[2] for v in directed)==173360
-for j,v in enumerate(visits):
-    p=people[j%n][4+j//n]
-    assert v==(p[3] if p else 0)
-data=dict(display_name='CSCN V2',version='V2',frozen_on='2026-12-29',people=people,groups=groups,flows=flows,refinements=refinements,
-     caps=[[int(v[k]) for k in ['cited_cap','citing_cap','Hastie','Zou']] for v in read('caps')],
-     orders=[[int(v[k]) for k in ['order','edges','authors_up_to_m','largest']] for v in read('orders')])
-local={}
-positions=read('balanced-positions')
-fits=read('balanced-fits')
-assert len(fits)==2 and all(y['method']=='Full' and float(y['replayed_pg'])<=3e-6 for y in fits)
-for t in read('balanced-summary'):
-    label=t['role']
-    r='ZUV'.index(label)
-    cap=int(t['max_team'])
-    subset=[p for p in positions if p['role']==label]
-    times=sorted(float(y['seconds']) for y in fits if int(y['max_team'])==cap)
-    assert len(times)==1 and cap==(2 if r else 4)
-    assert len(subset)==int(t['n'])==(256 if r else 400)
-    sectors=Counter(int(p['sector']) for p in subset)
-    assert (len(sectors)==4 and min(sectors.values())>=32) if r else sorted(sectors.values())==[50]*8
-    in_both={idx[p['author_id']] for p in subset if int(p['small_incidence'])}
-    assert len(in_both)==int(t['common'])
-    selected={idx[p['author_id']] for p in subset}
-    peers={i:set() for i in selected}
-    if not r:
-        for team in teams:
-            for i in selected.intersection(team):peers[i].update(set(team)-{i})
+    python3 tools/build_data.py RECORDS [--hypergraphs DIR] [--partial]
+
+RECORDS holds the CSV records of the CSCN analysis, and DIR (by default RECORDS) holds hypergraph-C.npz and hypergraph-D.npz.
+The command writes docs/assets/{atlas-data,teams,validation-data}.js, results/*.csv and both SHA256SUMS files. The held-out
+comparison needs all five splits of every method and stops if a fit is missing. With --partial it leaves out the unfinished
+methods and marks the bundle as incomplete, and tools/check.cjs then fails."""
+import argparse
+import base64
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import scipy.sparse as sp
+
+import tables
+from themes import VOCAB, match, select
+
+HOME = Path(__file__).resolve().parents[1]
+ASSETS = HOME/"docs/assets"
+SPLITS = [4101, 4103, 4104, 4105, 4106]
+METHODS = [("scale", None), ("orderwise", 4), ("orderwise", 16), ("orderwise", 64), ("uniform", 4), ("uniform", 16), ("degree", None)]
+ACTIVE, TEAMS, CITATIONS = (26298, 17839, 19165), 25718, 173360
+
+
+def bundle(file, name, data):
+    text = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
+    (ASSETS/f"{file}.js").write_text(f"window.{name}={text};\n", encoding="utf8")
+
+
+def reader(folder):
+    return lambda name: pd.read_csv(folder/f"{name}.csv", keep_default_na=False, na_values=[""])
+
+
+def hypergraphs(folder):
+    """Hyperedges by size, in the rows of the registry. Citing authors keep their own numbering, so every row is an author."""
+    with np.load(folder/"hypergraph-C.npz", allow_pickle=False) as f:
+        ids = f["authors"].tolist(); teams = {k: f[str(k)] for k in range(2, 11)}
+    with np.load(folder/"hypergraph-D.npz", allow_pickle=False) as f:
+        n = len(ids)
+        if f["authors"].tolist() != ids:
+            raise ValueError("registries differ")
+        cites = {(a, b): f[f"{a}_{b}"] for a in range(1, 6) for b in range(1, 6)}
+    if any(E[:, :a].max() >= n or E[:, a:].min() < n for (a, _), E in cites.items()):
+        raise ValueError("roles are mixed")
+    cites = {k: E % n for k, E in cites.items()}
+    if sum(map(len, teams.values())) != TEAMS or sum(map(len, cites.values())) != CITATIONS:
+        raise ValueError("hyperedge counts differ")
+    return ids, teams, cites
+
+
+def contacts(n, teams=None, cites=None):
+    """0/1 matrix of distinct contacts: coauthors, or citing authors (columns) of each cited author (rows)."""
+    if teams is not None:
+        pairs = [E[:, [i, j]] for E in teams for i in range(E.shape[1]) for j in range(E.shape[1]) if i != j]
     else:
-        for a,b,size,enc in directed:
-            arr=np.frombuffer(base64.b64decode(enc),dtype='<u2').reshape((size,a+b))
-            for edge in arr.tolist():
-                focal,other=(edge[:a],edge[a:]) if r==1 else (edge[a:],edge[:a])
-                for i in selected.intersection(focal):peers[i].update(other)
-    evidence={}
-    for e in read('outside'):
-        if e['role']!=label:continue
-        i=idx[e['author_id']]
-        j=idx[e['neighbor_id']]
-        q=[int(e[x]) for x in ('small_shared','low_shared','large_shared','outside_shared')]
-        assert q[0]<=q[1]<=q[2] and q[3]<=q[2]
-        evidence[i,j]=q
-    assert len(evidence)==len(in_both)*5
-    persons=[]
-    missing=[]
-    for p in subset:
-        i=idx[p['author_id']]
-        if i not in in_both:
-            assert not p['full_x'] and not p['full_nn']
-            missing.append(i)
+        pairs = [E[:, [i, a+j]] for a, E in cites for i in range(a) for j in range(E.shape[1]-a)]
+    P = np.concatenate(pairs); A = sp.csr_matrix((np.ones(len(P), np.int32), (P[:, 0], P[:, 1])), (n, n)); A.data[:] = 1
+    return A
+
+
+def busiest(count, active, size):
+    """Authors with the largest counts, ties by identifier (the registry is sorted by identifier)."""
+    return np.sort(np.lexsort((np.arange(len(count)), -np.where(active, count, 0)))[:size])
+
+
+def shared(ids, teams, cites, table):
+    """The selected authors of each role, the shares of their pairs with a shared contact and one example per role."""
+    n = len(ids); out = {}; low = [E for k, E in teams.items() if k <= 4]; small = [(a, E) for (a, b), E in cites.items() if max(a, b) <= 2]; everything = [(a, E) for (a, _), E in cites.items()]
+    count = sum(np.bincount(E.ravel(), minlength=n) for E in low); roster = {"Z": busiest(count, count > 0, 400)}
+    side = [sum(np.bincount(E[:, part].ravel(), minlength=n) for a, E in small for part in [slice(0, a) if s == 0 else slice(a, None)]) for s in (0, 1)]
+    roster["U"] = roster["V"] = busiest(side[0]+side[1], (side[0] > 0) & (side[1] > 0), 256)
+    for role in "ZUV":
+        chosen = np.zeros(n, bool); chosen[roster[role]] = True; within = lambda E: E[chosen[E].all(axis=1)]
+        if role == "Z":
+            steps = [contacts(n, [within(E) for E in low]), contacts(n, low), contacts(n, list(teams.values()))]
+        else:
+            steps = [contacts(n, cites=c) for c in ([(a, within(E)) for a, E in small], small, everything)]
+            steps = [A.T.tocsr() if role == "V" else A for A in steps]
+        active = roster[role][steps[0][roster[role]].getnnz(axis=1) > 0]; i, j = np.triu_indices(len(active), 1)
+        both = [np.asarray((A[active]@A[active].T).todense())[i, j] for A in steps]; has = [int((v > 0).sum()) for v in both]
+        row = table[table.role == role].iloc[0]; new = int(((both[0] == 0) & (both[2] > 0)).sum()); early = int(((both[0] == 0) & (both[1] > 0)).sum())
+        if [len(roster[role]), len(active), len(i), *has, new, early] != [int(row[k]) for k in ("authors", "active", "pairs", "small", "all_authors", "all_orders", "new", "from_authors")]:
+            raise ValueError(f"shared contacts of {role} differ from the record")
+        # Example: no shared contact in the small network, more after both steps, and never on a common team.
+        ok = (both[0] == 0) & (both[1] > 0) & (both[2] > both[1])
+        if role == "Z":
+            ok &= np.asarray(steps[2][active][:, active].todense())[i, j] == 0
+        at = np.lexsort((j, i, -both[2], -both[1], ~ok))[0]
+        out[role] = dict(selected=roster[role].tolist(), active=active.tolist(), pairs=len(i), steps=has, new=new, early=early, example=[int(active[i[at]]), int(active[j[at]])], counts=[int(v[at]) for v in both])
+    return out
+
+
+def orders(n, teams):
+    rows, low = [], []
+    for k, E in teams.items():
+        low.append(E); A = contacts(n, low); parts = sp.csgraph.connected_components(A, directed=False)[1]; size = np.bincount(parts)
+        rows.append(dict(order=k, edges=len(E), authors_up_to_m=int((A.getnnz(axis=1) > 0).sum()), largest=int(size.max()), contact_pairs=A.nnz//2))
+    return pd.DataFrame(rows)
+
+
+def caps(n, cites, hastie, zou):
+    rows = []
+    for a in range(1, 6):
+        for b in range(1, 6):
+            part = [(k, E) for (k, l), E in cites.items() if k <= a and l <= b]; A = contacts(n, cites=part); cited = A.getnnz(axis=1)
+            rows.append(dict(cited_cap=a, citing_cap=b, edges=sum(len(E) for _, E in part), U=int((cited > 0).sum()), V=int((A.getnnz(axis=0) > 0).sum()), pairs=A.nnz, Hastie=int(cited[hastie]), Zou=int(cited[zou])))
+    return pd.DataFrame(rows)
+
+
+def agreement(read, sensitivity):
+    """Adjusted Rand indices between repeated partitions, and how often the labels stay the same."""
+    out = {}; upper = lambda M: M.to_numpy()[np.triu_indices(len(M), 1)]
+    for net in "CD":
+        a = read(f"communities-{net}-ari").set_index("Unnamed: 0"); fit = [k for k in a if not k.startswith("flat")]; flat = [k for k in a if k.startswith("flat")]; inside = upper(a.loc[fit, fit]); runs = read(f"communities-{net}")
+        out[net] = dict(lo=round(float(inside.min()), 2), hi=round(float(inside.max()), 2), single=round(float(runs[runs.weights != "flat"].single_run_ari.mean()), 2), flat=round(float(a.loc[flat, fit].to_numpy().mean()), 2))
+        if net == "D":
+            same = 100*runs.same/runs.both; out["same"] = [int(round(v)) for v in (same[runs.weights == "flat"].mean(), same[runs.weights != "flat"].min(), same[runs.weights != "flat"].max())]
+    d = sensitivity.fillna(""); d = d[d.standard != ""]; changed = d[[c for c in d if c not in ("group", "standard", "retained") and not c.startswith("omit_")]].ne(d.standard, axis=0).any(axis=1)
+    return out | dict(labels=[int(d.retained.sum()), 5*len(d)], moved=d.group[changed].tolist(), omitted=d.group[d.retained < 5].tolist())
+
+
+def validation(read, partial):
+    """Relative losses in percent of the loss under one probability per order, and fitting times."""
+    relative = lambda d, k="loss": round(float(100*d[k].sum()/d.constant.sum()), 2)
+    pick = lambda d, m, g: d[(d.method == m) & (True if g is None else d.gamma.eq(g))]
+    co, ci, nest = read("coauthor-loss"), read("citation-loss"), read("nested"); missing = []
+    try:
+        clock, small = read("timing"), read("small")
+    except FileNotFoundError as e:
+        missing.append(Path(e.filename).name); clock = small = pd.DataFrame(columns=["network", "data", "method", "gamma", "start", "seconds"])
+    whole = lambda d, name: sorted(set(d.split)) == SPLITS or missing.append(name)
+    seconds = lambda net, m, g: pick(clock[(clock.network == net) & (clock.data.astype(str) != "full")], m, g).seconds
+    minutes = {}
+    for net in "CD":
+        t = clock[(clock.network == net) & (clock.data.astype(str) == "full") & (clock.method == "scale")]
+        if sorted(t.start.astype(int)) == [0, 1, 2]:
+            minutes[net] = round(float(t.seconds[t.start.astype(int) == 0].iloc[0])/60, 1)
+        else:
+            missing.append(f"times {net} full")
+    coauthor = []
+    for m, g in METHODS:
+        d = pick(co, m, g)
+        if whole(d, f"coauthor {m} {g or ''}".strip()) is not True:
             continue
-        row=dict(i=i,h=int(float(p['example_rank']))<=2,rank=int(float(p['example_rank'])),counts=[int(p[n+'_incidence']) for n in ['small','low','large']])
-        assert row['counts'][2]==people[i][3+r][3]
-        for m in ['full','large']:
-            xy=[float(p[m+'_'+c]) for c in ['x','y']]
-            nn=[idx[a] for a in p[m+'_nn'].split('|')]
-            assert len(set(nn))==5 and i not in nn and set(nn)<=in_both
-            if m=='large':assert [round(a,6) for a in xy]==people[i][3+r][:2]
-            outside=[len((peers[i]&peers[v])-selected) for v in nn]
-            assert sum(outside)==int(float(p[m+'_shared_outside']))
-            row[m]=[xy,nn,outside]
-        row['trace']=[evidence[i,j] for j in row['large'][1]]
-        assert [a[3] for a in row['trace']]==row['large'][2]
-        persons.append(row)
-    result=dict(n=int(t['n']),people=persons,missing=missing,cap=cap,seconds=times[0],edges=[int(t[c]) for c in ['internal','incident','higher_incident']],
-                      possible=int(t['possible']),avg=float(t['full_large_nn5']))
-    # The coauthor example uses the paper's indirect tie rule. For each citation
-    # role, show the newly linked pair with the most outside contacts at low orders.
-    new=[v for v in read('outside') if v['role']==label and int(v['small_shared'])==0 and int(v['large_shared'])>0]
-    choices=new if r else [v for v in new if idx[v['neighbor_id']] not in peers[idx[v['author_id']]]]
-    pick=min(choices,key=lambda v:(-int(v['low_outside']),int(v['peer_rank']),int(v['neighbor_rank'])))
-    result.update(gain=len(new),affected=len(set(v['author_id'] for v in new)),example=[idx[pick['author_id']],idx[pick['neighbor_id']]],
-                  scale=next(float(t['seconds']) for t in read(('D' if r else 'C')+'-timing') if t['method']=='scale'))
-    assert sum(len(v['trace']) for v in persons)==5*len(in_both)
-    local[label]=result
-assert set(local)==set('ZUV')
-assert {p['author_id'] for p in positions if p['role']=='U'}=={p['author_id'] for p in positions if p['role']=='V'}
-data['local']=local
-js('atlas-data','CSCN',data)
-js('teams','LINKS',[layout,teams,directed])
-print('Verified displays, author IDs, group totals, role overlap, team and citation membership counts.')
+        t = seconds("C", m, g); timed = m == "degree" or len(t) == 5 or missing.append(f"time {m} {g or ''}".strip()) is not None
+        coauthor.append(dict(method=m, gamma=g, mean=relative(d), splits=[relative(d[d.split == s]) for s in SPLITS], orders=[relative(d[d.order.isin(k)]) for k in ([2], [3], [4], range(5, 11))],
+                             seconds=round(float(t.mean()), 1) if timed and m != "degree" else None))
+    citation = [dict(method=m, mean=relative(d), splits=[relative(d[d.split == s]) for s in SPLITS]) for m in ("scale", "uniform") for d in [pick(ci, m, None)] if whole(d, f"citation {m}") is True]
+    c, d = nest[nest.network == "C"], nest[nest.network == "D"]; training = None
+    if whole(c, "nested C") is True and whole(d, "nested D") is True:
+        inside, every = c[c.target == "small"], c[(c.target == "all") & (c.order.astype(int) == 2)]
+        training = dict(test=int(round(inside.groupby("split").test.sum().mean())), small=[dict(mean=relative(inside, k), splits=[relative(inside[inside.split == s], k) for s in SPLITS]) for k in ("small", "authors", "orders")],
+                        pairs=[relative(every, k) for k in ("pairs", "authors", "orders")], citation=[relative(d, k) for k in ("small", "authors", "orders")])
+    full = {net: sorted(small[(small.network == net) & (small.method == "Full")].start.astype(int)) for net in "CD"} if len(small) else {}
+    if any(len(v) != 3 for v in full.values()) or not full:
+        missing.append("small")
+    if missing and not partial:
+        raise SystemExit("Unfinished records: "+", ".join(missing)+". Use --partial to leave them out.")
+    first = pick(co, "scale", None)
+    held = [int(first[first.split == s].test.sum()) for s in SPLITS]
+    print("Held-out comparison", "complete." if not missing else "INCOMPLETE, without: "+", ".join(missing)+".")
+    return dict(complete=not missing, held=[min(held), max(held)], constant=int(round(first.constant.sum()/5)), coauthor=coauthor, citation=citation, training=training, minutes=minutes)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("records", type=Path); p.add_argument("--hypergraphs", type=Path); p.add_argument("--partial", action="store_true"); arg = p.parse_args()
+    read = reader(arg.records); check = validation(read, arg.partial); ids, teams, cites = hypergraphs(arg.hypergraphs or arg.records); n = len(ids); index = {a: i for i, a in enumerate(ids)}
+    registry, C, D = read("registry"), read("C-authors"), read("D-authors")
+    if n != 30045 or any(d.author_id.tolist() != ids for d in (registry, C, D)) or not all(a.startswith("author_") for a in ids) or registry.display.str.contains("[\u4e00-\u9fff]").any():
+        raise ValueError("unexpected registry")
+    frames = {"Z": C, "U": D, "V": D}; merged = {k: pd.concat([read(f"C-{k}"), read(f"D-{k}")], ignore_index=True) for k in ("hubs", "topics", "theme-summary", "theme-titles", "theme-scores", "theme-sensitivity")}
+    # Counts of the records against the hypergraphs.
+    A, B = contacts(n, list(teams.values())), contacts(n, cites=[(a, E) for (a, _), E in cites.items()]); full = dict(Z=A.getnnz(axis=1), U=B.getnnz(axis=1), V=B.getnnz(axis=0))
+    visits = dict(Z=sum(np.bincount(E.ravel(), minlength=n) for E in teams.values()), U=sum(np.bincount(E[:, :a].ravel(), minlength=n) for (a, _), E in cites.items()), V=sum(np.bincount(E[:, a:].ravel(), minlength=n) for (a, _), E in cites.items()))
+    for r, total in zip("ZUV", ACTIVE):
+        d = frames[r]; np.testing.assert_array_equal(d[r+"_contacts"], full[r]); np.testing.assert_array_equal(d[r+"_hyperedges"], visits[r])
+        if (d[r+"_hyperedges"] > 0).sum() != total or (registry[r+"_hyperedges"] != d[r+"_hyperedges"]).any():
+            raise ValueError(f"active authors of {r} differ")
+    group = {r: np.array([int(g[1:]) if isinstance(g, str) else 0 for g in frames[r][r+"_group"]]) for r in "ZUV"}
+    def place(r, i):
+        d = frames[r]
+        return [round(float(d[r+"_x"][i]), 5), round(float(d[r+"_y"][i]), 5), int(group[r][i]), int(d[r+"_hyperedges"][i]), int(d[r+"_contacts"][i])] if d[r+"_hyperedges"][i] else None
+    appendix = registry.appendix.astype(str).eq("True"); people = [[registry.display[i], ids[i][7:], int(appendix[i]), *[place(r, i) for r in "ZUV"]] for i in range(n)]
+    if appendix.sum() != 59:
+        raise ValueError("list of authors with high citation counts differs")
+    labels = merged["theme-summary"].set_index("group"); titles = merged["theme-titles"]; titles["matches"] = titles.matches.fillna("")
+    for t in titles.itertuples():
+        key = labels.key[t.group]
+        if (" | ".join(match(t.title, key)) if isinstance(key, str) else "") != t.matches:
+            raise ValueError(f"title match differs: {t.title}")
+    # Communities whose first choice of a subject is also the first choice of another community in the same role.
+    refinements = {}
+    for r in "ZUV":
+        options = {g: d.to_dict("records") for g, d in merged["theme-scores"].groupby("group") if g[0] == r}; first = select(options, refine=False)
+        for g, key in first.items():
+            others = [int(x[1:]) for x in options if x != g and first[x] == key]
+            if key and others:
+                refinements[g] = [VOCAB[key]["en"], VOCAB[key]["zh"], sorted(others), key != labels.key[g]]
+    groups = []
+    for r in "ZUV":
+        d, part = frames[r], [None]; top = merged["topics"][merged["topics"].role == r].sort_values("group")
+        if top.group.tolist() != list(range(1, len(top)+1)):
+            raise ValueError("communities are not numbered in order")
+        for t in top.itertuples():
+            g = f"{r}{t.group}"; inside = group[r] == t.group; few = d[r+"_contacts_small"][inside]; row = labels.loc[g]; key = row.key if isinstance(row.key, str) else ""
+            hubs = [index[a] for a in merged["hubs"][(merged["hubs"].role == r) & (merged["hubs"].group == t.group)].sort_values("rank").author_id]
+            if inside.sum() != t.members or (few == 0).sum() != t.only_larger or row.members != t.members or len(hubs) != 2 or row.topic != (VOCAB[key]["en"] if key else "Mixed themes"):
+                raise ValueError(f"record of {g} differs")
+            support = []
+            for k, h in enumerate(hubs, 1):
+                own = titles[(titles.group == g) & (titles.hub == k)]
+                if set(own.author_id) != {ids[h]} or len(own) != row[f"total{k}"] or (own.matches != "").sum() != row[f"h{k}"]:
+                    raise ValueError(f"titles of {g} differ")
+                support.append([[v.title, v.matches, v.doi if isinstance(v.doi, str) else ""] for v in sorted((v for v in own.itertuples() if v.matches), key=lambda v: (-len(v.matches.split(" | ")), v.title.casefold(), v.paper))])
+            part.append([row.topic, int(t.members), int(t.only_larger), int(few.sum()), hubs, key, int(d[r+"_contacts"][inside].sum()), VOCAB[key]["zh"] if key else "混合主题",
+                         [int(row[k]) for k in ("in_hits", "in_total", "out_hits", "out_total", "h1", "total1", "h2", "total2")], support, [int(d[r+"_robust_contacts"][h]) for h in hubs]])
+        groups.append(part)
+    q = len(groups[1])-1
+    if len(groups[2])-1 != q:
+        raise ValueError("the citation roles show different communities")
+    bands, bands22 = (Counter(zip(group["U"][keep].tolist(), group["V"][keep].tolist())) for keep in (np.ones(n, bool), ((D.U_contacts_small > 0) & (D.V_contacts_small > 0)).to_numpy()))
+    square = lambda c: [[c[u, v] for v in range(1, q+1)] for u in range(1, q+1)]
+    coverage = pd.DataFrame([dict(cited=f"U{u}", citing=f"V{v}", both55=int(m.sum()), both22=int((m & (D.U_contacts_small > 0) & (D.V_contacts_small > 0)).sum()), cited22=int((m & (D.U_contacts_small > 0)).sum()), citing22=int((m & (D.V_contacts_small > 0)).sum()))
+                             for u in range(1, q+1) for v in range(1, q+1) for m in [(group["U"] == u) & (group["V"] == v)]])
+    shown = C.Z_shown.astype(str).eq("True").to_numpy(); layout = [[int(i), round(float(C.Z_map_x[i]), 5), round(float(C.Z_map_y[i]), 5)] for i in np.flatnonzero(shown)]
+    if C.Z_map_x[shown].isna().any() or shown.sum() != sum(g[1] for g in groups[0][1:]):
+        raise ValueError("map positions are incomplete")
+    name = {re.sub(r" \[.*", "", v): i for i, v in reversed(list(enumerate(registry.display)))}; by_order, by_cap = orders(n, teams), caps(n, cites, name["Trevor Hastie"], name["Hui Zou"]); selected = shared(ids, teams, cites, read("shared"))
+    flat = [abs(D[r+"_y"][D[r+"_hyperedges"] > 0]) for r in "UV"]
+    bundle("atlas-data", "CSCN", dict(display_name="CSCN V2", version="V2", frozen_on="2026-12-29", people=people, groups=groups, flows=square(bands), flows22=square(bands22), refinements=refinements,
+                                      caps=by_cap[["cited_cap", "citing_cap", "Hastie", "Zou"]].values.tolist(), orders=by_order[["order", "edges", "authors_up_to_m", "largest"]].values.tolist(), shared=selected, second=[round(float((v > .05).mean()), 4) for v in flat], agreement=agreement(read, merged["theme-sensitivity"])))
+    bundle("teams", "LINKS", [layout, [e for E in teams.values() for e in E.tolist()], [[a, b, len(E), base64.b64encode(E.astype("<u2").tobytes()).decode("ascii")] for (a, b), E in cites.items()]])
+    bundle("validation-data", "CSCNValidation", check)
+    tables.export(arg.records, read, registry, frames, group, merged, dict(coverage=coverage, orders=by_order, caps=by_cap), selected, ids, complete=check["complete"])
+    print({r: (selected[r]["steps"], [registry.display[i] for i in selected[r]["example"]], selected[r]["counts"]) for r in "ZUV"})
+    print("Second citation coordinate beyond 0.05 from zero:", [f"{100*(v > .05).mean():.2f}%" for v in flat])
+    print("Rebuilt the display bundles, the published tables and both checksum files.")
+
+
+if __name__ == "__main__":
+    main()

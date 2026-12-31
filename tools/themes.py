@@ -45,7 +45,7 @@ def select(groups, gap=.05, share=.10, minimum=2, lift=1.4, refine=True):
     counts = Counter(first.values())
     result = first.copy()
     # When two first choices coincide, try the best qualifying alternative
-    # for each group. Reserve all original first choices, visit larger groups first.
+    # for each group. Reserve all original first choices, visit groups by number.
     used = set(first.values())
     for g in sorted(first, key=lambda k: int(k[1:])):
         if first[g] and counts[first[g]] > 1:
@@ -55,7 +55,9 @@ def select(groups, gap=.05, share=.10, minimum=2, lift=1.4, refine=True):
                 used.add(alternative)
     return result
 
-def verify(folder, *, bilingual=True):
+MIXED = ("", "Mixed themes", "混合主题")
+
+def verify(folder):
     def read(name):
         with (folder / (name + ".csv")).open(encoding="utf8", newline="") as f:
             return list(csv.DictReader(f))
@@ -91,21 +93,19 @@ def verify(folder, *, bilingual=True):
                 assert tests[g][mode] == k, (mode, g, k)
                 if mode != "standard":
                     continue
-                assert k and {r["key"] for r in groups[g]} == set(VOCAB)
-                assert [r["key"] for r in groups[g] if int(r["selected"])] == [k]
+                assert {r["key"] for r in groups[g]} == set(VOCAB)
+                assert [r["key"] for r in groups[g] if int(r["selected"])] == ([k] if k else [])
                 row = summary[g]
-                assert (row["key"],row["topic"]) == (k,VOCAB[k]["en"])
-                if bilingual or "chinese" in row:
-                    assert row["chinese"] == VOCAB[k]["zh"]
-                selected = next(x for x in groups[g] if x["key"] == k)
-                for name, count in selected.items():
-                    if isinstance(count,int):
-                        assert int(row[name]) == count
+                # A community without a qualifying subject has an empty key.
+                assert (row["key"], row["topic"], row["chinese"]) == ((k, VOCAB[k]["en"], VOCAB[k]["zh"]) if k else MIXED)
+                for selected in (x for x in groups[g] if x["key"] == k):
+                    for name, count in selected.items():
+                        if isinstance(count, int):
+                            assert int(row[name]) == count
                 assert int(tests[g]["retained"]) == sum(tests[g][f"omit_{j}"] == k for j in range(1,6))
-        for col in (("topic","chinese") if bilingual else ("topic",)):
+        for col in ("topic", "chinese"):
             assert len({" ".join(summary[g][col].split()).casefold() for g in groups}) == n, (role, col)
-    language = "bilingual" if bilingual else "English"
-    print(f"Verified {len(scores)} scores, {len(summary)} {language} labels and {len(SETTINGS)-1} threshold checks.")
+    print(f"Verified {len(scores)} scores, {len(summary)} bilingual labels and {len(SETTINGS)-1} threshold checks.")
 
 if __name__ == "__main__":
     verify(HERE.parent / "results")

@@ -1,29 +1,32 @@
-role,group,members,absent_cap2,peers,peers_cap2,topic
-Z,1,3604,2305,22564,2298,Machine learning
-Z,2,3257,1961,23804,2805,Longitudinal data & measurement error
-Z,3,2713,1179,16626,3503,High-dimensional data
-Z,4,2686,2080,26240,881,Computational biology
-Z,5,1883,1168,13619,1375,Biostatistics
-Z,6,1625,759,8722,1879,Nonparametric methods
-Z,7,1440,766,8755,1393,Bayesian modeling
-Z,8,1222,815,8243,710,Bayesian health studies
-Z,9,1070,484,5448,1196,Statistical theory
-Z,10,903,507,4926,811,Spatial data & forecasting
-Z,11,878,526,4770,637,Surveys & epidemiology
-Z,12,739,496,5120,426,Imaging & signals
-U,1,3194,1849,108160,17985,Bayesian modeling
-U,2,2827,1728,96383,13342,Biostatistics
-U,3,2033,1124,157664,28331,High-dimensional data
-U,4,2159,1248,67708,11449,Machine learning
-U,5,1930,1052,52345,9901,Spatial data & forecasting
-U,6,1420,923,41545,4194,Computational biology
-U,7,1670,616,69085,20818,Econometrics
-U,8,1520,883,63409,10344,Functional data
-V,1,3097,1406,109029,19040,Bayesian modeling
-V,2,3005,1607,100617,13487,Biostatistics
-V,3,2572,950,157534,26993,High-dimensional data
-V,4,1938,942,60751,10988,Machine learning
-V,5,2029,885,52561,10020,Spatial data & forecasting
-V,6,2050,1269,41303,4259,Computational biology
-V,7,1748,445,71831,21427,Time series & change points
-V,8,1668,722,63645,10767,Functional data
+role,group,members,only_larger,topic,chinese
+Z,1,3292,2078,Machine learning,机器学习
+Z,2,2817,2183,Computational biology,计算生物学
+Z,3,1999,1208,Longitudinal data & measurement error,纵向数据与测量误差
+Z,4,1894,1199,Causal inference,因果推断
+Z,5,1698,812,High-dimensional data,高维数据
+Z,6,1326,611,Statistical theory,统计理论
+Z,7,1226,514,Nonparametric methods,非参数方法
+Z,8,1210,654,Bayesian computation,贝叶斯计算
+Z,9,1111,684,Bayesian modeling,贝叶斯建模
+Z,10,789,505,Functional data,函数型数据
+Z,11,778,485,Spatial & longitudinal data,空间与纵向数据
+Z,12,679,356,Testing & confidence sets,检验与置信集
+Z,13,677,169,Econometrics,计量经济学
+U,1,3356,1908,High-dimensional data,高维数据
+U,2,3340,1968,Bayesian modeling,贝叶斯建模
+U,3,2764,1682,Biostatistics,生物统计
+U,4,1696,912,Spatial data & forecasting,空间数据与预测
+U,5,1391,909,Computational biology,计算生物学
+U,6,1654,973,Functional data,函数型数据
+U,7,1318,428,Econometrics,计量经济学
+U,8,729,388,Mixed themes,混合主题
+U,9,510,250,Time series & change points,时间序列与变点
+V,1,3651,1453,High-dimensional data,高维数据
+V,2,3293,1574,Bayesian modeling,贝叶斯建模
+V,3,2965,1566,Biostatistics,生物统计
+V,4,1828,812,Spatial data & forecasting,空间数据与预测
+V,5,2036,1273,Computational biology,计算生物学
+V,6,1763,783,Functional data,函数型数据
+V,7,1448,346,Econometrics,计量经济学
+V,8,700,310,Survey sampling,调查抽样
+V,9,429,120,Time series & change points,时间序列与变点
