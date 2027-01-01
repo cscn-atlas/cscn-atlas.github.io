@@ -10,13 +10,13 @@ The atlas shows coauthorship and citation roles in a revision of the Cross-Stati
 * Select a community to see its two hubs, title coverage and the titles supporting its label. An available DOI opens in a new tab.
 * Select an author and choose **Compare team sizes**. Change the limits on the present teams with the fitted positions and communities held fixed.
 * Citation ribbons connect the same people in their cited and citing roles. Choose a ribbon and use **2 × 2 only** to see who remains active in both roles. Compare [genomics](https://cscn-atlas.github.io/#citations?r=U&flow=5-5) and [econometrics and time series](https://cscn-atlas.github.io/#citations?r=U&flow=7-7).
-* The **Cited** and **Citing** views give every community its own row. The horizontal position is the first fitted coordinate, because the second coordinate is within 0.05 of zero for 99% of the authors in either role.
+* The [cited](https://cscn-atlas.github.io/#citations?r=U&view=space) and [citing](https://cscn-atlas.github.io/#citations?r=V&view=space) views show the fitted positions of all active authors. The fields of statistics surround the origin in the same order in both roles. Codes mark the communities, and a click on a code selects the community.
 
 ## Data and fits
 
 The coauthorship hypergraph has 25,718 distinct teams of two to ten authors. For citations we keep the full linked team of the cited paper, remove shared authors from the citing team, require one to five authors per side and count each ordered pair of teams once. This leaves 173,360 pairs.
 
-Coauthorship follows an inner-product model with a degree parameter and a two-dimensional position for each author. SCALE maximizes its likelihood over all possible teams. Citations follow a tensor model with one two-dimensional position per role and no degree parameters. For this model SCALE sums a known part over all possible hyperedges and samples only the difference (difference sampling). Both fits use ridge penalties, and the atlas shows the best of three starts. The positions describe this corpus.
+Coauthorship follows an inner-product model with a degree parameter and a two-dimensional position for each author. SCALE maximizes its likelihood over all possible teams. Citations follow a tensor model with a degree parameter and a two-dimensional position for each author and role. The odds of a citation are a sum over 12 directions in the plane of products with one positive coordinate per author, so SCALE maximizes this likelihood over all possible citations without draws as well. Both fits use ridge penalties, and the atlas shows the best of three starts. The positions describe this corpus.
 
 Communities come from repeated runs of the [Leiden algorithm](https://doi.org/10.1038/s41598-019-41695-z) on the present hyperedges, weighted by the fitted interaction. The atlas shows the ten coauthorship and 12 citation communities with at least 1% of the active vertices. The [about page](https://cscn-atlas.github.io/#about) describes the procedure and its stability. The citation communities reflect the citations more than the tensor model.
 
@@ -26,7 +26,7 @@ A contact of an author is a coauthor, a citing author or a cited author, dependi
 
 ## Held-out comparison
 
-The [held-out section](https://cscn-atlas.github.io/#about?section=validation) compares SCALE with order-by-order sampling, uniform sampling and a model without positions, and compares SCALE fits to three training sets. Each of five splits holds out a random tenth of the possible hyperedges. The relative loss is the held-out negative log likelihood as a percentage of its value under one constant probability per order. For citations, SCALE and uniform sampling tie. [One file](docs/assets/validation-data.js) supplies the values in both languages. These fits are separate from those behind the maps.
+The [held-out section](https://cscn-atlas.github.io/#about?section=validation) compares SCALE with order-by-order sampling, uniform sampling and a model without positions, and compares SCALE fits to three training sets. Each of five splits holds out a random tenth of the possible hyperedges. The relative loss is the held-out negative log likelihood as a percentage of its value under one constant probability per order. SCALE has the smallest loss in every split for both networks. [One file](docs/assets/validation-data.js) supplies the values in both languages. These fits are separate from those behind the maps.
 
 ## Community labels
 

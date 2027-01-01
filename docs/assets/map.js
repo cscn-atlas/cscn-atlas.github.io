@@ -53,9 +53,7 @@ function sharedLink(r,id){
  const opt={r:'ZUV'[r]};if(id!=null)opt.author=P[id][1];
  return '<a class="tour" href="'+addr('shared',opt)+'">'+ic('network',16)+L('Shared contacts','共同联系人')+ic('arrow',16)+'</a>'
 }
-// Most citation positions lie close to one axis, so the citation views give each community a row.
-const spread=i=>((Math.imul(i+1,2654435761)>>>0)/4294967296-.5)*.8;
-const rowOf=(i,r)=>Math.min(info(i,r)[2],G[r].length)-1;
+const middle=v=>{const a=Float64Array.from(v).sort(),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 function rail(){
  const {r,k,id,flow,space}=view,flowMap=r&&!space,group=G[r][k];
  let str='';
@@ -66,7 +64,7 @@ function rail(){
  str+='<a class="tour" href="'+exampleLink(r)+'">'+ic('play',16)+L('Shared contacts as the network grows','播放网络扩展与共同联系人')+ic('arrow',16)+'</a>';
  if(flowMap)str+='<div class="seg roleSwitch">'+[1,2].map(j=>'<button data-rr="'+j+'" class="'+(r===j?'chosen':'')+'">'+role(j)+'</button>').join('')+'</div>';
  str+='<div class="between tablehead"><span>'+L('Community','社区主题')+'</span><span>'+L('Authors','作者数')+'</span></div><div class="groupList">'+G[r].slice(1).map((g,i)=>groupRow(r,i+1,g[1])).join('')+'</div>';
- str+='<p class="note">'+(space?(r?L('Rows are communities, and the horizontal position is the first fitted coordinate. The second coordinate is within 0.05 of zero for '+pc(1-window.CSCN.second[r-1])+' of the authors. Heights within a row carry no information.','每行一个社区，横坐标为第一拟合坐标。'+pc(1-window.CSCN.second[r-1])+' 的作者第二坐标与零相差不到 0.05。行内的高低没有含义。'):L('Gray points belong to smaller communities.','灰点属于其余小社区。')):flowMap?L('The list counts all members. The bands count only authors shown on both sides. Select a band to see their names.','列表统计每个社区的全部成员，色带只统计在两侧都展示的作者。点击色带查看姓名。'):L('Showing '+fmt(total)+' authors in the '+(G[0].length-1)+' largest communities.','展示 '+(G[0].length-1)+' 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
+ str+='<p class="note">'+(space?L('Codes mark the communities, near the median position of the members with at least '+(r?'20 citations':'five teams')+'. Gray points belong to smaller communities.'+(r?' A citation is likely when the positions of its authors point in the same direction. Zoom out for the few authors beyond the first view.':''),'编号标出各社区，位于至少有 '+(r?'20 条引用':'5 个团队')+'的成员的位置中位数附近。灰点属于其余小社区。'+(r?'一条引用所含作者的位置方向相同时，引用更可能出现。少数作者在初始视野之外，缩小即可看到。':'')):flowMap?L('The list counts all members. The bands count only authors shown on both sides. Select a band to see their names.','列表统计每个社区的全部成员，色带只统计在两侧都展示的作者。点击色带查看姓名。'):L('Showing '+fmt(total)+' authors in the '+(G[0].length-1)+' largest communities.','展示 '+(G[0].length-1)+' 个主要社区中的 '+fmt(total)+' 位作者。'))+'</p>';
  str+='<button id="tour" class="tour">'+ic('play',14)+L('Take a guided tour','跟随导览')+ic('arrow',17)+'</button>';
  }else{
  str='<button class="back" id="return">'+ic('back',16)+L('All communities','全部社区')+'</button>';
@@ -174,9 +172,11 @@ function scatter(){
  canvas.setAttribute('aria-label',L('Author map. Use the author search to select a point by name.','作者地图，可用作者搜索按姓名选点。'));
  host.append(canvas);
  const ctx=canvas.getContext('2d'),ids=space?full[r]:layout.map(a=>a[0]),hubs=G[r].slice(1).flatMap(g=>g[4]);
- const kOf=i=>info(i,r)?.[2],strip=space&&r>0,rows=G[r].length;
- const frame=space?Math.ceil(2*Math.max(...ids.flatMap(i=>[Math.abs(info(i,r)[0]),strip?0:Math.abs(info(i,r)[1])])))/2+.15:0;
- let allPos=space&&!strip?P.map(a=>a[3+r]):coord,step1=1,rowH=1,inset=0,rise=0;
+ const kOf=i=>info(i,r)?.[2];
+ const reach=space?Float64Array.from(ids,i=>Math.max(Math.abs(info(i,r)[0]),Math.abs(info(i,r)[1]))).sort():[];
+ const frame=space?Math.ceil(2*reach[Math.floor((r?.995:1)*(reach.length-1))])/2+.15:0;
+ const allPos=space?P.map(a=>a[3+r]):coord;
+ const medians=space?G[r].map((g,j)=>{const own=j?ids.filter(i=>kOf(i)===j&&info(i,r)[3]>=(r?20:5)).map(i=>allPos[i]):[];return j&&[middle(own.map(v=>v[0])),middle(own.map(v=>v[1]))]}):[];
  const nodeScale=ids.map(i=>Math.sqrt(info(i,r)[4]));
  let W,H,b,originX,originY,inspect,drag,points=[],pads=[],hover=0,booking,disposed=false,skip=false,box;
  function request(){if(!booking&&!disposed)booking=requestAnimationFrame(paint)}
@@ -185,11 +185,6 @@ function scatter(){
    const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
    b=space?Math.min(W-40,H-116)/(frame*2):Math.min((W-4)/1070,(H-92)/685);
    b=Math.max(.05,b);
-   if(strip){
-    // Rows from top to bottom, with room for the row names on wide screens.
-    b=1;rise=W<660?-3:-13;inset=W<660?0:14;step1=(W-(W<660?34:70)-inset)/(2*frame);rowH=(H-(W<660?178:192))/rows;allPos=[];
-    for(const i of ids)allPos[i]=[inset+info(i,r)[0]*step1,((rows-1)/2-rowOf(i,r)-spread(i))*rowH-rise];
-   }
    request()
  }
  const color=i=>cols(r,kOf(i));
@@ -203,18 +198,9 @@ function scatter(){
   const centers=spots.map(c=>c&&xy(c)),pts=[];
   for(let i of ids)pts[i]=xy(allPos[i]);
   const a=ctx;
-  const near=mark?new Set(strip?ids.filter(i=>rowOf(i,r)===rowOf(id,r)):adj[id].keys()):null;
+  const near=mark?new Set(r?ids.filter(i=>kOf(i)===kOf(id)):adj[id].keys()):null;
   const ok=i=>mark?(near.has(i)||i===id):!k||k===kOf(i);
-  if(strip){
-    a.lineWidth=.8;a.font=(W<660?10.5:12)+'px system-ui';a.textBaseline='alphabetic';
-    const at=j=>originY-(((rows-1)/2-j)*rowH-rise)*scale,line=x=>originX+(inset+x*step1)*scale,unit=view.z>2.5?.5:1;
-    for(let j=0;j<rows;j++){const y=at(j);a.fillStyle=j%2?'#0f1c3055':'#14253c66';a.fillRect(0,y-rowH*scale/2,W,rowH*scale)}
-    a.fillStyle='#8595ad';
-    for(let x=-Math.floor(frame/unit)*unit;x<=frame;x+=unit){
-      a.strokeStyle=x?'#8ab3cd24':'#a0c0d970';a.beginPath();a.moveTo(line(x),at(0)-rowH*scale/2);a.lineTo(line(x),at(rows-1)+rowH*scale/2);a.stroke();
-      a.fillText(x,line(x)-4,Math.min(H-52,at(rows-1)+rowH*scale/2+15))
-    }
-  }else if(space){
+  if(space){
     a.strokeStyle='#8ab3cd31';a.fillStyle='#8595ad';a.lineWidth=.8;a.font='11px system-ui';a.setLineDash([3,5]);
     const step=view.z>4?.5:view.z>1.5?1:2;
     for(let m=-Math.floor(frame/step)*step;m<=frame;m+=step){
@@ -255,24 +241,36 @@ function scatter(){
   }
   a.globalCompositeOperation='source-over';
   if(mark&&!space){const [x,y]=pts[id];a.lineWidth=1.3;for(const j of near){if(!pts[j])continue;a.strokeStyle=hex(color(j),.66);a.beginPath();a.moveTo(x,y);a.lineTo(...pts[j]);a.stroke()}}
-  const dotSize=Math.min(3.9,Math.pow(z,.58))*(strip?(W<660?.62:.86):space?Math.min(1.0,Math.max(.56,b/56)):Math.max(.7,Math.min(1.14,b)));
+  const dotSize=Math.min(3.9,Math.pow(z,.58))*(space?Math.min(1.0,Math.max(.56,b/56)):Math.max(.7,Math.min(1.14,b)));
   points=[];pads=[];
   for(let j=0;j<ids.length;j++){
    const i=ids[j],[x,y]=pts[i];if(cutoff(i)>cap&&!space)continue;if(x<0||y<0||x>W||y>H)continue;
    const on=ok(i),rad=(.53+(space?.105:.19)*nodeScale[j]+.33*(.5+.5*Math.sin(i*1234)))*dotSize;
    if(on)points.push([x,y,i]);
-   a.fillStyle=color(i);a.globalAlpha=on?(mark&&!strip?1:space?(k||mark?.79:.52):.84):.115;
-   const rr=mark&&on&&!strip?Math.max(rad,3.25):rad;
+   a.fillStyle=color(i);a.globalAlpha=on?(mark&&!r?1:space?(k||mark?.79:.52):.84):.115;
+   const rr=mark&&on&&!r?Math.max(rad,3.25):rad;
    if(rr<1.02)a.fillRect(x-rr,y-rr,rr*2,rr*2);
    else{a.beginPath();a.arc(x,y,rr,0,Math.PI*2);a.fill()}
   }
   a.globalAlpha=1;
-  if(strip){
-    a.font='600 '+(W<660?10.5:12)+'px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
-    for(let j=0;j<rows;j++){
-      const c=j+1<rows?j+1:rows,y=originY-(((rows-1)/2-j)*rowH-rise)*scale-rowH*scale/2+(W<660?12:16),name=c<rows?('UV'[r-1]+c+(W<660?'':'  '+(zh?G[r][c][7]:G[r][c][0]))):L('Other','其他');
-      a.lineWidth=4;a.strokeStyle='#0b1524d9';a.strokeText(name,9,y);a.fillStyle=cols(r,c);a.fillText(name,9,y)
+  // Codes of the communities near their median positions, moved apart where they would overlap.
+  a.font='700 '+(W<660?10.5:12.5)+'px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+  const h=W<660?17:21,codes=space&&!mark?medians.flatMap((m,j)=>{
+    if(!j||k&&j!==k)return [];
+    const [x,y]=xy(m),t='ZUV'[r]+j;return [{x,y,t,j,w:a.measureText(t).width+(W<660?9:13)}]}):[];
+  for(let step=0,moved=true;moved&&step<80;step++){
+    moved=false;
+    for(const p of codes)for(const q of codes)if(p.j<q.j){
+      const dx=q.x-p.x,dy=q.y-p.y,ox=(p.w+q.w)/2+3-Math.abs(dx),oy=h+3-Math.abs(dy);
+      if(ox<=0||oy<=0)continue;
+      moved=true;
+      if(ox<oy){const s=(dx<0?-1:1)*(ox/2+.1);p.x-=s;q.x+=s}else{const s=(dy<0?-1:1)*(oy/2+.1);p.y-=s;q.y+=s}
     }
+  }
+  for(const {x,y,w,t,j} of codes){
+    a.beginPath();a.roundRect(x-w/2,y-h/2,w,h,5);a.fillStyle=cols(r,j);a.fill();a.strokeStyle='#f4f8ffd9';a.lineWidth=1.1;a.stroke();
+    a.fillStyle='#07101c';a.textAlign='center';a.textBaseline='middle';a.fillText(t,x,y+.5);a.textAlign='left';a.textBaseline='alphabetic';
+    pads.push({x:x-w/2,y:y-h/2,w,h,k:j})
   }
   function beacon(i){
     let [x,y]=pts[i],c=color(i);
@@ -299,13 +297,13 @@ function scatter(){
    }
   }
   if(mark){beacon(id);if(!view.hide)label(id,-.8,true);
-    if(!view.hide&&z>1.65&&!strip)[...near].sort((i,j)=>info(j,r)[4]-info(i,r)[4]).slice(0,10).forEach((i,a)=>label(i,a*2.31))
+    if(!view.hide&&z>1.65&&!r)[...near].sort((i,j)=>info(j,r)[4]-info(i,r)[4]).slice(0,10).forEach((i,a)=>label(i,a*2.31))
   }else{
     for(let j=1;j<G[r].length;j++){
      if(k&&j!==k)continue;
      const [h,q]=G[r][j][4];if(!space&&cutoff(h)>cap)continue;beacon(h);
-     if(!view.hide&&(W>530||!strip&&j<5||z>1.35||k))label(h,strip?-.35:angles[j]);
-     if((z>1.47||k)&&(space||cutoff(q)<=cap)){beacon(q);if(!view.hide)label(q,strip?2.8:angles[j]+Math.PI)}
+     if(!view.hide&&(W>530||j<5||z>1.35||k))label(h,angles[j]);
+     if((z>1.47||k)&&(space||cutoff(q)<=cap)){beacon(q);if(!view.hide)label(q,angles[j]+Math.PI)}
     }
   }
   $('reset').textContent=Math.round(z*100)+'%';
@@ -316,7 +314,7 @@ function scatter(){
  }
  function point(e){
   const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
-  for(const q of pads)if(x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h)return q.i;
+  for(const q of pads)if(x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h)return q.k?-q.k:q.i;
   let near=null,d=e.pointerType==='touch'?240:78;
   for(const [a,b,i] of points){let v=(a-x)**2+(b-y)**2;if(v<d){d=v;near=i}}
   return near
@@ -335,9 +333,10 @@ function scatter(){
     if(skip){view.dx=drag[2]+(e.clientX-drag[0])/W;view.dy=drag[3]+(e.clientY-drag[1])/H;request()}return
   }
   const i=point(e);canvas.style.cursor=i==null?'grab':'pointer';
+  if(i<0){const g=G[r][-i];showTip(e,'<b>'+topic(r,-i)+'</b><span>'+nameOf(g[4][0])+' · '+nameOf(g[4][1])+'</span>');return}
   const d=info(i,r);showTip(e,i==null?'':'<b>'+nameOf(i)+'</b><span>'+dot(r,d[2])+topic(r,d[2])+'</span><span>'+fmt(d[4])+' '+roleN(r)+'</span>')
  };
- canvas.onpointerup=e=>{const click=drag&&!skip;touches.delete(e.pointerId);drag=null;canvas.style.cursor='grab';if(click){const i=point(e);if(i!=null){showTip(e);view.id=i;view.k=0;if(!space&&view.n<10){view.n=10;toast(L('Author profiles use the full network','作者详情展示完整网络'))}syncUrl(false);return}if(id!=null||view.k){resetSelection();return}}syncUrl()};
+ canvas.onpointerup=e=>{const click=drag&&!skip;touches.delete(e.pointerId);drag=null;canvas.style.cursor='grab';if(click){const i=point(e);if(i<0){showTip();groupSelect(r,-i);return}if(i!=null){showTip(e);view.id=i;view.k=0;if(!space&&view.n<10){view.n=10;toast(L('Author profiles use the full network','作者详情展示完整网络'))}syncUrl(false);return}if(id!=null||view.k){resetSelection();return}}syncUrl()};
  canvas.onpointercancel=e=>{drag=null;touches.clear()};canvas.onpointerleave=()=>showTip();
  canvas.addEventListener('wheel',e=>{e.preventDefault();showTip();box=canvas.getBoundingClientRect();change(Math.exp(-e.deltaY*.0026),e.clientX-box.left,e.clientY-box.top)},{passive:false});
  $('in').onclick=()=>change(1.32);$('out').onclick=()=>change(.76);

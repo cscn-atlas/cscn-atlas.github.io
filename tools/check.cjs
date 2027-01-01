@@ -127,29 +127,31 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
  // Citation roles.
  await nav('citations');await wait('[data-flow]');
  assert.equal(await text('#rail .stat strong'),'22,863');
- assert.deepEqual(await p.evaluate(()=>[flows.flat().reduce((s,v)=>s+v,0),flows.reduce((s,row,i)=>s+row[i],0)]),[13981,9778]);
+ assert.deepEqual(await p.evaluate(()=>[flows.flat().reduce((s,v)=>s+v,0),flows.reduce((s,row,i)=>s+row[i],0)]),[13854,9826]);
  assert.equal(await p.locator('path[data-flow]').count(),await p.evaluate(()=>flows.flat().filter(Boolean).length));
  await click('[data-diag="5"]');await wait('#subsetSize');
- assert.equal(await text('#subsetSize'),'309 / 1,066');
- assert.match(await text('.route+p'),/1,249.*U5.*85\.3%.*V5/);
+ assert.equal(await text('#subsetSize'),'326 / 1,126');
+ assert.match(await text('.route+p'),/1,312.*U5.*85\.8%.*V5/);
  assert.deepEqual(await p.locator('.route .groupCode').allTextContents(),['U5','V5']);
- await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),309);
- await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),309);
+ await click('[data-subset="1"]');assert.equal(await p.evaluate(()=>window.flowMembers.length),326);
+ await click('#lang');await wait('#subsetSize');assert.equal(await p.evaluate(()=>window.flowMembers.length),326);
  await click('#lang');await wait('#subsetSize');await click('[data-subset="0"]');
- assert.equal(await p.evaluate(()=>window.flowMembers.length),1066);
- await click('[data-diag="7"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='638 / 856');
- await click('[data-diag="1"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='875 / 1,818');
- assert.equal(await text('#rail h2'),'1,818 authors');
+ assert.equal(await p.evaluate(()=>window.flowMembers.length),1126);
+ await click('[data-diag="7"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='646 / 872');
+ await click('[data-diag="1"]');await p.waitForFunction(()=>document.getElementById('subsetSize')?.textContent==='886 / 1,772');
+ assert.equal(await text('#rail h2'),'1,772 authors');
  await click('#morePeople');assert.equal(await p.locator('#memberList .person').count(),60);
  await click('#memberList .person');await wait('#plot canvas');await wait('.coords');
  await click('[data-mode="2"]');await wait('#plot canvas');
- // The note on the citation axis agrees with the fitted positions.
+ // The citation positions use both coordinates, and the fields follow the same order around the origin in both roles.
  await click('#return');await wait('.groupList');
- for(const r of [1,2]){
-   await click('[data-mode="'+r+'"]');await wait('.groupList');
-   const share=await p.evaluate(r=>{const v=P.filter(t=>t[3+r]).map(t=>Math.abs(t[3+r][1])<=.05);return (100*v.filter(Boolean).length/v.length).toFixed(1)+'%'},r);
-   await p.waitForFunction(s=>document.getElementById('rail').textContent.includes(s),share);
- }
+ const order=await p.evaluate(()=>[1,2].map(r=>{
+   const mid=v=>{v.sort((a,b)=>a-b);return (v[(v.length-1)>>1]+v[v.length>>1])/2};
+   const turn=G[r].map((g,k)=>{const own=P.map(t=>t[3+r]).filter(t=>k&&t&&t[2]===k&&t[3]>=20);return k&&Math.atan2(mid(own.map(t=>t[1])),mid(own.map(t=>t[0])))});
+   const full=2*Math.PI;return turn.map((a,k)=>[(a-turn[1]+2*full)%full,k]).slice(1).sort((a,b)=>a[0]-b[0]).map(v=>v[1])
+ }));
+ assert.deepEqual(order[0],order[1]);assert.equal(order[0].length,12);
+ for(const r of [1,2]){await click('[data-mode="'+r+'"]');await wait('.groupList');await wait('#plot canvas');assert.match(await text('#rail .note'),/at least 20 citations/)}
  await click('[data-mode="1"]');await click('.groupRow[data-k="8"]');await wait('#return');
  assert.equal(await text('#rail h2'),'Survey sampling & ecology');assert.equal(await p.locator('.evidence').count(),1);
 
@@ -239,6 +241,8 @@ const pooled=(rows,column)=>100*rows.reduce((s,t)=>s+ +t[column],0)/rows.reduce(
      const rows=loss.filter(v=>v.method===t.method&&(t.gamma===null||+v.gamma===t.gamma)),value=relative(rows,'loss');
      assert.equal(value.length,5);near(t.splits,value);near([t.mean],[pooled(rows,'loss')]);
    }
+   const best=(v,w)=>v.splits.every((x,i)=>x<w.splits[i]);
+   assert(held.coauthor.slice(1).every(t=>best(held.coauthor[0],t)));assert(best(held.citation[0],held.citation[1]));
    for(const t of held.citation){const value=relative(cited.filter(v=>v.method===t.method),'loss');assert.equal(value.length,5);near(t.splits,value)}
    const nested=table('nested.csv').filter(t=>t.network==='C'&&t.target==='small');
    assert.equal(held.training.small.length,3);

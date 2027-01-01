@@ -134,11 +134,11 @@ def validation(read, partial):
         missing.append(Path(e.filename).name); clock = small = pd.DataFrame(columns=["network", "data", "method", "gamma", "start", "seconds"])
     whole = lambda d, name: sorted(set(d.split)) == SPLITS or missing.append(name)
     seconds = lambda net, m, g: pick(clock[(clock.network == net) & (clock.data.astype(str) != "full")], m, g).seconds
-    minutes = {}
+    first = {}
     for net in "CD":
         t = clock[(clock.network == net) & (clock.data.astype(str) == "full") & (clock.method == "scale")]
         if sorted(t.start.astype(int)) == [0, 1, 2]:
-            minutes[net] = round(float(t.seconds[t.start.astype(int) == 0].iloc[0])/60, 1)
+            first[net] = round(float(t.seconds[t.start.astype(int) == 0].iloc[0]), 1)
         else:
             missing.append(f"times {net} full")
     coauthor = []
@@ -160,10 +160,10 @@ def validation(read, partial):
         missing.append("small")
     if missing and not partial:
         raise SystemExit("Unfinished records: "+", ".join(missing)+". Use --partial to leave them out.")
-    first = pick(co, "scale", None)
-    held = [int(first[first.split == s].test.sum()) for s in SPLITS]
+    d = pick(co, "scale", None)
+    held = [int(d[d.split == s].test.sum()) for s in SPLITS]
     print("Held-out comparison", "complete." if not missing else "INCOMPLETE, without: "+", ".join(missing)+".")
-    return dict(complete=not missing, held=[min(held), max(held)], constant=int(round(first.constant.sum()/5)), coauthor=coauthor, citation=citation, training=training, minutes=minutes)
+    return dict(complete=not missing, held=[min(held), max(held)], constant=int(round(d.constant.sum()/5)), coauthor=coauthor, citation=citation, training=training, seconds=first)
 
 
 def main():
@@ -221,14 +221,12 @@ def main():
     if C.Z_map_x[shown].isna().any() or shown.sum() != sum(g[1] for g in groups[0][1:]):
         raise ValueError("map positions are incomplete")
     name = {re.sub(r" \[.*", "", v): i for i, v in reversed(list(enumerate(registry.display)))}; by_order, by_cap = orders(n, teams), caps(n, cites, name["Trevor Hastie"], name["Hui Zou"]); selected = shared(ids, teams, cites, read("shared"))
-    flat = [abs(D[r+"_y"][D[r+"_hyperedges"] > 0]) for r in "UV"]
     bundle("atlas-data", "CSCN", dict(display_name="CSCN V2", version="V2", frozen_on="2026-12-29", people=people, groups=groups, flows=square(bands), flows22=square(bands22), 
-                                      caps=by_cap[["cited_cap", "citing_cap", "Hastie", "Zou"]].values.tolist(), orders=by_order[["order", "edges", "authors_up_to_m", "largest"]].values.tolist(), shared=selected, second=[round(float((v > .05).mean()), 4) for v in flat], agreement=agreement(read)))
+                                      caps=by_cap[["cited_cap", "citing_cap", "Hastie", "Zou"]].values.tolist(), orders=by_order[["order", "edges", "authors_up_to_m", "largest"]].values.tolist(), shared=selected, agreement=agreement(read)))
     bundle("teams", "LINKS", [layout, [e for E in teams.values() for e in E.tolist()], [[a, b, len(E), base64.b64encode(E.astype("<u2").tobytes()).decode("ascii")] for (a, b), E in cites.items()]])
     bundle("validation-data", "CSCNValidation", check)
     tables.export(arg.records, read, registry, frames, group, merged, dict(coverage=coverage, orders=by_order, caps=by_cap), selected, ids, complete=check["complete"])
     print({r: (selected[r]["steps"], [registry.display[i] for i in selected[r]["example"]], selected[r]["counts"]) for r in "ZUV"})
-    print("Second citation coordinate beyond 0.05 from zero:", [f"{100*(v > .05).mean():.2f}%" for v in flat])
     print("Rebuilt the display bundles, the published tables and both checksum files.")
 
 

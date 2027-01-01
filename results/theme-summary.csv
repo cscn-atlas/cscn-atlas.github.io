@@ -9,27 +9,27 @@ Z7,bayes+clustering,Bayesian modeling & clustering,贝叶斯建模与聚类,998,
 Z8,longitudinal+survey,Longitudinal data & survey sampling,纵向数据与抽样调查,518,174,518,2447,25780,Geert Molenberghs,18,40,Geert Verbeke,20,27
 Z9,infectious+health,Infectious diseases & public health,传染病与公共卫生,516,279,516,2378,25782,Marc A. Suchard,16,41,M. Elizabeth Halloran,22,33
 Z10,design,Experimental design,试验设计,273,126,273,392,26025,C. F. Jeff Wu,11,30,Derek Bingham,8,14
-U1,high+learning,High-dimensional data & machine learning,高维数据与机器学习,3356,2085,3356,3774,14483,Robert Tibshirani,26,78,Trevor Hastie,20,53
-U2,bayes+computing,Bayesian modeling & statistical computing,贝叶斯建模与统计计算,3340,1958,3340,2542,14499,David B. Dunson,104,172,David M. Blei,36,73
-U3,survival+causal,Survival analysis & causal inference,生存分析与因果推断,2764,1422,2764,1684,15075,Donglin Zeng,54,133,Tianxi Cai,27,101
-U4,spatial+environment,Spatial data & environmental statistics,空间数据与环境统计,1696,724,1696,1631,16143,Brian J. Reich,51,80,Tilmann Gneiting,8,27
-U5,genomics,Genomics,基因组学,1391,1224,1391,1689,16448,Matthew Stephens,28,39,Rafael A. Irizarry,23,32
-U6,functional+dimension,Functional data & dimension reduction,函数型数据与降维,1654,670,1654,1924,16185,Hans-Georg Müller,46,87,Jane-Ling Wang,20,41
-U7,econometrics+time,Econometrics & time series,计量经济与时间序列,1318,777,1318,1753,16521,Joël L. Horowitz,9,24,Xiaohong Chen,17,43
-U8,survey+ecology,Survey sampling & ecology,抽样调查与生态学,729,194,729,954,17110,J. N. K. Rao,24,29,Alessio Farcomeni,7,28
-U9,change+nonparametric,Change points & nonparametric estimation,变点与非参数估计,510,201,510,2021,17329,Piotr Fryźlewicz,23,36,Axel Munk,17,48
-U10,multiple,Multiple testing,多重检验,403,174,403,591,17436,Rina Foygel Barber,11,40,Yoav Benjamini,9,18
-U11,design,Experimental design,试验设计,275,162,275,267,17564,Holger Dette,40,136,C. F. Jeff Wu,11,30
-U12,networks+privacy,Networks & data privacy,网络数据与数据隐私,189,128,189,1426,17650,Eric P. Xing,12,38,Mark S. Handcock,14,26
-V1,high+learning,High-dimensional data & machine learning,高维数据与机器学习,3651,2220,3651,3461,15514,Jianqing Fan,47,139,Runze Li,69,117
-V2,bayes+computing,Bayesian modeling & statistical computing,贝叶斯建模与统计计算,3293,2018,3293,2718,15872,David B. Dunson,104,172,Faming Liang,31,54
-V3,survival+causal,Survival analysis & causal inference,生存分析与因果推断,2965,1573,2965,1908,16200,Donglin Zeng,54,133,Rui Song,23,57
-V4,spatial+environment,Spatial data & environmental statistics,空间数据与环境统计,1828,829,1828,1795,17337,Brian J. Reich,51,80,Marc G. Genton,39,96
-V5,genomics,Genomics,基因组学,2036,1805,2036,1722,17129,Xihong Lin,29,74,Matthew Stephens,28,39
-V6,functional+dimension,Functional data & dimension reduction,函数型数据与降维,1763,753,1763,2026,17402,Hongtu Zhu,27,108,Hans-Georg Müller,46,87
-V7,econometrics+time,Econometrics & time series,计量经济与时间序列,1448,823,1448,1834,17717,Wei Biao Wu,25,51,Oliver Linton,21,56
-V8,survey+ecology,Survey sampling & ecology,抽样调查与生态学,700,220,700,1034,18465,Shonosuke Sugasawa,6,23,Alessio Farcomeni,7,28
-V9,change+nonparametric,Change points & nonparametric estimation,变点与非参数估计,429,209,429,2045,18736,Paul Fearnhead,21,57,Axel Munk,17,48
-V10,multiple,Multiple testing,多重检验,406,200,406,601,18759,Aaditya Ramdas,14,47,Lihua Lei,5,14
-V11,design,Experimental design,试验设计,229,145,229,280,18936,Weng Kee Wong,17,30,Fasheng Sun,11,16
-V12,networks+privacy,Networks & data privacy,网络数据与数据隐私,219,136,219,1379,18946,Charles Bouveyron,6,18,Pierre Latouche,9,14
+U1,high+learning,High-dimensional data & machine learning,高维数据与机器学习,3256,2044,3256,3815,14583,Robert Tibshirani,26,78,Trevor Hastie,20,53
+U2,bayes+computing,Bayesian modeling & statistical computing,贝叶斯建模与统计计算,3295,1916,3295,2584,14544,David B. Dunson,104,172,David M. Blei,36,73
+U3,survival+causal,Survival analysis & causal inference,生存分析与因果推断,2712,1403,2712,1703,15127,Donglin Zeng,54,133,Tianxi Cai,27,101
+U4,spatial+environment,Spatial data & environmental statistics,空间数据与环境统计,1743,730,1743,1625,16096,Brian J. Reich,51,80,Tilmann Gneiting,8,27
+U5,genomics,Genomics,基因组学,1480,1281,1480,1632,16359,Matthew Stephens,28,39,Rafael A. Irizarry,23,32
+U6,functional+dimension,Functional data & dimension reduction,函数型数据与降维,1560,663,1560,1931,16279,Hans-Georg Müller,46,87,Jane-Ling Wang,20,41
+U7,econometrics+time,Econometrics & time series,计量经济与时间序列,1334,789,1334,1741,16505,Joël L. Horowitz,9,24,Xiaohong Chen,17,43
+U8,survey+ecology,Survey sampling & ecology,抽样调查与生态学,778,221,778,927,17061,J. N. K. Rao,24,29,Alessio Farcomeni,7,28
+U9,change+nonparametric,Change points & nonparametric estimation,变点与非参数估计,471,200,471,2022,17368,Piotr Fryźlewicz,23,36,Axel Munk,17,48
+U10,multiple,Multiple testing,多重检验,373,171,373,594,17466,Rina Foygel Barber,11,40,Yoav Benjamini,9,18
+U11,design,Experimental design,试验设计,281,163,281,266,17558,Holger Dette,40,136,C. F. Jeff Wu,11,30
+U12,networks+privacy,Networks & data privacy,网络数据与数据隐私,216,133,216,1421,17623,Eric P. Xing,12,38,Mark S. Handcock,14,26
+V1,high+learning,High-dimensional data & machine learning,高维数据与机器学习,3518,2189,3518,3492,15647,Jianqing Fan,47,139,Runze Li,69,117
+V2,bayes+computing,Bayesian modeling & statistical computing,贝叶斯建模与统计计算,3238,1999,3238,2737,15927,David B. Dunson,104,172,Faming Liang,31,54
+V3,survival+causal,Survival analysis & causal inference,生存分析与因果推断,2888,1568,2888,1913,16277,Donglin Zeng,54,133,Rui Song,23,57
+V4,spatial+environment,Spatial data & environmental statistics,空间数据与环境统计,1860,822,1860,1802,17305,Brian J. Reich,51,80,Marc G. Genton,39,96
+V5,genomics,Genomics,基因组学,2112,1860,2112,1667,17053,Xihong Lin,29,74,Jin Liu,6,16
+V6,functional+dimension,Functional data & dimension reduction,函数型数据与降维,1740,745,1740,2034,17425,Hongtu Zhu,27,108,Hans-Georg Müller,46,87
+V7,econometrics+time,Econometrics & time series,计量经济与时间序列,1458,840,1458,1817,17707,Xiaofeng Shao,17,51,Wei Biao Wu,25,51
+V8,survey+ecology,Survey sampling & ecology,抽样调查与生态学,775,248,775,1006,18390,Shonosuke Sugasawa,6,23,Alessio Farcomeni,7,28
+V9,change+nonparametric,Change points & nonparametric estimation,变点与非参数估计,414,203,414,2051,18751,Paul Fearnhead,21,57,Axel Munk,17,48
+V10,multiple,Multiple testing,多重检验,374,187,374,614,18791,Aaditya Ramdas,14,47,Lihua Lei,5,14
+V11,design,Experimental design,试验设计,246,151,246,274,18919,C. F. Jeff Wu,11,30,Weng Kee Wong,17,30
+V12,networks+privacy,Networks & data privacy,网络数据与数据隐私,214,132,214,1383,18951,Sofia C. Olhede [877f9],3,8,Charles Bouveyron,6,18

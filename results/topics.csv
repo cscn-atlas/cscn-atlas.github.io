@@ -9,27 +9,27 @@ Z,7,998,619,Bayesian modeling & clustering,贝叶斯建模与聚类
 Z,8,518,332,Longitudinal data & survey sampling,纵向数据与抽样调查
 Z,9,516,365,Infectious diseases & public health,传染病与公共卫生
 Z,10,273,144,Experimental design,试验设计
-U,1,3356,1908,High-dimensional data & machine learning,高维数据与机器学习
-U,2,3340,1968,Bayesian modeling & statistical computing,贝叶斯建模与统计计算
-U,3,2764,1682,Survival analysis & causal inference,生存分析与因果推断
-U,4,1696,912,Spatial data & environmental statistics,空间数据与环境统计
-U,5,1391,909,Genomics,基因组学
-U,6,1654,973,Functional data & dimension reduction,函数型数据与降维
-U,7,1318,428,Econometrics & time series,计量经济与时间序列
-U,8,729,388,Survey sampling & ecology,抽样调查与生态学
-U,9,510,250,Change points & nonparametric estimation,变点与非参数估计
-U,10,403,197,Multiple testing,多重检验
-U,11,275,138,Experimental design,试验设计
-U,12,189,105,Networks & data privacy,网络数据与数据隐私
-V,1,3651,1453,High-dimensional data & machine learning,高维数据与机器学习
-V,2,3293,1574,Bayesian modeling & statistical computing,贝叶斯建模与统计计算
-V,3,2965,1566,Survival analysis & causal inference,生存分析与因果推断
-V,4,1828,812,Spatial data & environmental statistics,空间数据与环境统计
-V,5,2036,1273,Genomics,基因组学
-V,6,1763,783,Functional data & dimension reduction,函数型数据与降维
-V,7,1448,346,Econometrics & time series,计量经济与时间序列
-V,8,700,310,Survey sampling & ecology,抽样调查与生态学
-V,9,429,120,Change points & nonparametric estimation,变点与非参数估计
-V,10,406,145,Multiple testing,多重检验
-V,11,229,69,Experimental design,试验设计
-V,12,219,92,Networks & data privacy,网络数据与数据隐私
+U,1,3256,1817,High-dimensional data & machine learning,高维数据与机器学习
+U,2,3295,1935,Bayesian modeling & statistical computing,贝叶斯建模与统计计算
+U,3,2712,1682,Survival analysis & causal inference,生存分析与因果推断
+U,4,1743,932,Spatial data & environmental statistics,空间数据与环境统计
+U,5,1480,968,Genomics,基因组学
+U,6,1560,904,Functional data & dimension reduction,函数型数据与降维
+U,7,1334,419,Econometrics & time series,计量经济与时间序列
+U,8,778,430,Survey sampling & ecology,抽样调查与生态学
+U,9,471,237,Change points & nonparametric estimation,变点与非参数估计
+U,10,373,178,Multiple testing,多重检验
+U,11,281,135,Experimental design,试验设计
+U,12,216,132,Networks & data privacy,网络数据与数据隐私
+V,1,3518,1363,High-dimensional data & machine learning,高维数据与机器学习
+V,2,3238,1536,Bayesian modeling & statistical computing,贝叶斯建模与统计计算
+V,3,2888,1535,Survival analysis & causal inference,生存分析与因果推断
+V,4,1860,823,Spatial data & environmental statistics,空间数据与环境统计
+V,5,2112,1310,Genomics,基因组学
+V,6,1740,773,Functional data & dimension reduction,函数型数据与降维
+V,7,1458,346,Econometrics & time series,计量经济与时间序列
+V,8,775,349,Survey sampling & ecology,抽样调查与生态学
+V,9,414,121,Change points & nonparametric estimation,变点与非参数估计
+V,10,374,130,Multiple testing,多重检验
+V,11,246,72,Experimental design,试验设计
+V,12,214,96,Networks & data privacy,网络数据与数据隐私
