@@ -134,11 +134,11 @@ def validation(read, partial):
         missing.append(Path(e.filename).name); clock = small = pd.DataFrame(columns=["network", "data", "method", "gamma", "start", "seconds"])
     whole = lambda d, name: sorted(set(d.split)) == SPLITS or missing.append(name)
     seconds = lambda net, m, g: pick(clock[(clock.network == net) & (clock.data.astype(str) != "full")], m, g).seconds
-    first = {}
+    best = {}  # time of the reported fit, the one with the smallest objective
     for net in "CD":
         t = clock[(clock.network == net) & (clock.data.astype(str) == "full") & (clock.method == "scale")]
         if sorted(t.start.astype(int)) == [0, 1, 2]:
-            first[net] = round(float(t.seconds[t.start.astype(int) == 0].iloc[0]), 1)
+            best[net] = round(float(t.seconds[t.objective.idxmin()]), 1)
         else:
             missing.append(f"times {net} full")
     coauthor = []
@@ -163,7 +163,7 @@ def validation(read, partial):
     d = pick(co, "scale", None)
     held = [int(d[d.split == s].test.sum()) for s in SPLITS]
     print("Held-out comparison", "complete." if not missing else "INCOMPLETE, without: "+", ".join(missing)+".")
-    return dict(complete=not missing, held=[min(held), max(held)], constant=int(round(d.constant.sum()/5)), coauthor=coauthor, citation=citation, training=training, seconds=first)
+    return dict(complete=not missing, held=[min(held), max(held)], constant=int(round(d.constant.sum()/5)), coauthor=coauthor, citation=citation, training=training, seconds=best)
 
 
 def main():
